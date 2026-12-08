@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Статистика просмотров — Napominanie Shop</title>
+<link rel="icon" href="img/logo.webp">
+<style>
+:root{--night:#141a2e;--gold:#d6a84f;--gold2:#f0cf86;--cream:#faf6ee;--ink:#2a2420;--muted:#7a6f63;--line:#ece3d3}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--night);color:#fff;padding:18px}
+header .wrap{display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold)}
+header h1{margin:0;font:normal 22px Georgia,serif;color:var(--gold2)}
+header a{margin-left:auto;color:#fff;font-size:14px}
+.wrap{max-width:900px;margin:0 auto}
+main{padding:18px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.tot b{display:block;font-size:26px}
+.tot span{color:var(--muted);font-size:13px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.controls input,.controls select{flex:1 1 180px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font:16px inherit;font-family:inherit;background:#fff}
+.row{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;text-decoration:none;color:inherit}
+.row .n{color:var(--muted);font-size:13px;text-align:right}
+.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.row .t{font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row .s{color:var(--muted);font-size:13px;margin-top:2px}
+.row .v{font-size:20px;font-weight:700;text-align:right;white-space:nowrap}
+.row .v small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.5}
+@media(max-width:520px){.totals b{font-size:21px}.row{grid-template-columns:48px minmax(0,1fr) auto}.row .n{display:none}.row img{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="img/logo.webp" alt=""><h1>Статистика просмотров</h1><a href="./">← На сайт</a></div></header>
+<main class="wrap">
+  <div class="totals">
+    <div class="tot"><b id="tViews">—</b><span>просмотров всего</span></div>
+    <div class="tot"><b id="tSeen">—</b><span>товаров смотрели</span></div>
+    <div class="tot"><b id="tAll">—</b><span>товаров на сайте</span></div>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Поиск товара…" autocomplete="off">
+    <select id="cat"><option value="">Все категории</option></select>
+    <select id="sort"><option value="top">Самые популярные</option><option value="low">Меньше всего просмотров</option><option value="new">Сначала новые</option></select>
+  </div>
+  <div id="list"><div class="msg">Загружаю…</div></div>
+</main>
+<script>
+/* Адрес базы берётся из index.html (CONFIG.firebase) — менять здесь не нужно. */
+</script>
+<script src="products.js"></script>
+<script>
+{
+  const P = window.PRODUCTS, CATS = window.CATEGORIES;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = n => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+  let V = {};
+  $('#cat').innerHTML += Object.keys(CATS).map(c => `<option value="${c}">${esc(CATS[c])}</option>`).join('');
+
+  function render() {
+    const q = $('#q').value.trim().toLowerCase(), c = $('#cat').value, s = $('#sort').value;
+    let r = P.filter(p => (!c || p.c === c) && (!q || p.t.toLowerCase().includes(q)));
+    if (s === 'top') r.sort((a, b) => (V[b.id] || 0) - (V[a.id] || 0) || b.id - a.id);
+    if (s === 'low') r.sort((a, b) => (V[a.id] || 0) - (V[b.id] || 0) || b.id - a.id);
+    if (s === 'new') r.sort((a, b) => b.id - a.id);
+    const max = Math.max(1, ...P.map(p => V[p.id] || 0));
+    $('#list').innerHTML = r.map((p, k) => {
+      const v = V[p.id] || 0;
+      return `<a class="row" href="./#p${p.id}" target="_blank" rel="noopener">
+        <span class="n">${k + 1}</span>
+        <img src="${esc(p.i[0])}" alt="" loading="lazy">
+        <div><div class="t">${esc(p.t)}</div><div class="s">${esc(CATS[p.c] || '')} · ${p.m ? 'от ' : ''}${fmt(p.p)} ₽</div>
+          <div class="bar"><i style="width:${(v / max * 100).toFixed(1)}%"></i></div></div>
+        <div class="v">${fmt(v)}<small>${v % 10 === 1 && v % 100 !== 11 ? 'просмотр' : 'просм.'}</small></div>
+      </a>`;
+    }).join('') || '<div class="msg">Ничего не найдено.</div>';
+  }
+  function totals() {
+    const ids = new Set(P.map(p => String(p.id)));
+    let sum = 0, cnt = 0;
+    for (const k in V) if (ids.has(k) && V[k] > 0) { sum += V[k]; cnt++; }
+    $('#tViews').textContent = fmt(sum); $('#tSeen').textContent = fmt(cnt); $('#tAll').textContent = fmt(P.length);
+  }
+  ['#q', '#cat', '#sort'].forEach(id => $(id).addEventListener('input', render));
+
+  // адрес базы читаем из index.html, чтобы он хранился в одном месте
+  fetch('./').then(r => r.text()).then(html => {
+    const m = html.match(/firebase:\s*"([^"]*)"/);
+    const DB = m ? m[1].replace(/\/+$/, '') : '';
+    if (!DB) { $('#list').innerHTML = '<div class="msg">База просмотров ещё не подключена. Впишите её адрес в <b>index.html</b> → <b>CONFIG.firebase</b>.</div>'; return; }
+    return fetch(DB + '/views.json').then(r => r.json()).then(v => { V = v && typeof v === 'object' ? v : {}; totals(); render(); });
+  }).catch(() => { $('#list').innerHTML = '<div class="msg">Не удалось загрузить просмотры. Проверьте интернет и обновите страницу.</div>'; });
+}
+</script>
+</body>
+</html>
