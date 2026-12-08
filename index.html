@@ -292,6 +292,7 @@ const CONFIG = {
   const priceHtml = p => (p.m ? '<small>от </small>' : '') + fmt(p.p);
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const hasWA = !!CONFIG.whatsapp;
+  const NEW_SINCE = (() => { const d = new Date(Date.now() - 21 * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
   const msg = p => p
     ? `Ассаляму алейкум! Интересует товар: «${p.t}» (${p.m?'от ':''}${fmt(p.p)}).\nhttps://t.me/${CONFIG.channel}/${p.id}`
     : 'Ассаляму алейкум! Хочу сделать заказ.';
@@ -341,7 +342,7 @@ const CONFIG = {
       <article class="card" data-id="${p.id}">
         <div class="ph">
           <img src="${p.i[0]}" alt="${esc(p.t)}" loading="lazy">
-          ${p.dt >= '2026-11-20' ? '<span class="badge">Новинка</span>' : ''}
+          ${p.dt >= NEW_SINCE ? '<span class="badge">Новинка</span>' : ''}
           ${p.i.length > 1 ? `<span class="nphoto">📷 ${p.i.length}</span>` : ''}
         </div>
         <div class="body">
