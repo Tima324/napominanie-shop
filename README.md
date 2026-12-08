@@ -11,7 +11,7 @@
 ## Контакты
 В `index.html` в блоке `CONFIG`:
 - `telegram` — ник для заказов (сейчас `timaev_e`);
-- `whatsapp` — номер WhatsApp только цифрами, например `79991234567`. Пока он пуст, кнопки WhatsApp скрыты.
+- `whatsapp` — номер WhatsApp только цифрами, например `79991234567`. Если оставить пустым, кнопки WhatsApp скрываются.
 
 ## Публикация (GitHub Pages)
 Settings → Pages → Source: *Deploy from a branch* → выбрать ветку и папку `/ (root)`.
