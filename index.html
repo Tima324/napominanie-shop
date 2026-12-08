@@ -1,30 +1,424 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Я люблю тебя ради Аллаха</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      background: radial-gradient(circle, #fefefe, #ccc);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', sans-serif;
-      font-size: 2em;
-      color: #444;
-      text-align: center;
-    }
-    .heart {
-      color: crimson;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Napominanie Shop — исламские книги, декор к Рамадану, посуда и подарки</title>
+<meta name="description" content="Каталог Napominanie Shop: исламские книги, декор к Рамадану, посуда, бахурницы, коврики для намаза и подарки. Заказ в Telegram или WhatsApp.">
+<meta property="og:title" content="Napominanie Shop">
+<meta property="og:description" content="Исламские книги, декор к Рамадану, посуда и подарки. Заказ в Telegram или WhatsApp.">
+<meta property="og:image" content="img/logo.webp">
+<link rel="icon" href="img/logo.webp">
+<style>
+:root{
+  --night:#141a2e; --night2:#1d2540; --gold:#d6a84f; --gold2:#f0cf86;
+  --cream:#faf6ee; --card:#fff; --ink:#2a2420; --muted:#7a6f63; --line:#ece3d3;
+  --tg:#229ED9; --wa:#25D366; --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(20,26,46,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(214,168,79,.25)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold)}
+.brand b{font-family:Georgia,serif;font-size:20px;color:var(--gold2);letter-spacing:.3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .12s,filter .12s;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-tg{background:var(--tg);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e08}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.top .btn{padding:9px 14px;font-size:14px}
+@media (max-width:560px){.top .btn span{display:none}.top .btn{padding:9px 11px}.brand b{font-size:17px}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:
+  radial-gradient(ellipse at 75% 20%,rgba(214,168,79,.28),transparent 55%),
+  radial-gradient(ellipse at 10% 90%,rgba(80,110,200,.25),transparent 50%),
+  linear-gradient(180deg,var(--night),var(--night2));overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.4px);background-size:90px 90px;opacity:.18;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(32px,5vw,54px);line-height:1.08;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{font-size:18px;line-height:1.55;color:#d9dcea;margin:0 0 26px;max-width:520px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:#c9cde0;font-size:14px}
+.hero .facts div{display:flex;align-items:center;gap:7px}
+.hero .facts i{font-style:normal;color:var(--gold2)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-2deg)}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px solid rgba(240,207,134,.35)}
+.mosaic img:nth-child(2){transform:translateY(26px)}
+.mosaic img:nth-child(4){transform:translateY(26px)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:44px}.mosaic{display:none}}
+
+/* catalog controls */
+.catalog{padding:34px 0 60px}
+.cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.cat-head h2{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin:0}
+.cat-head .count{color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:13px 16px 13px 42px;border-radius:12px;border:1px solid var(--line);background:#fff;font:16px inherit;font-family:inherit;outline:none}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,168,79,.18)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:15px inherit;font-family:inherit;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;position:sticky;top:64px;z-index:10;background:var(--cream)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:500 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--night);border-color:var(--night);color:var(--gold2)}
+.chip small{opacity:.6;margin-left:4px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(60,40,10,.12)}
+.card .ph{position:relative;aspect-ratio:1;background:#f1ebe0;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .badge{position:absolute;left:10px;top:10px;background:rgba(20,26,46,.82);color:var(--gold2);font-size:12px;padding:4px 9px;border-radius:999px}
+.card .nphoto{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;font-weight:600;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .price{font-size:18px;font-weight:700;margin-top:auto}
+.card .price small{font-weight:500;color:var(--muted);font-size:13px}
+.card .order{display:flex;gap:6px}
+.card .order a{flex:1;padding:9px 6px;font-size:13px}
+@media (max-width:520px){.card .body{padding:10px}.card h3{font-size:14px}.card .price{font-size:16px}.card .order.two a span{display:none}}
+.empty{padding:50px 0;text-align:center;color:var(--muted)}
+.more{display:flex;justify-content:center;margin-top:26px}
+.more button{background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* how to order */
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:50px 0}
+.how h2{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:0 0 24px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--cream);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--night);color:var(--gold2);display:grid;place-items:center;font-family:Georgia,serif;font-size:18px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
+
+/* footer */
+footer{background:var(--night);color:#c9cde0;padding:44px 0 30px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:var(--gold2);font-family:Georgia,serif;font-weight:normal;font-size:19px;margin:0 0 12px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{color:var(--gold2)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer .ayah{font-family:Georgia,serif;font-style:italic;line-height:1.5}
+footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:13px;color:#8d93ab}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,12,22,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:20px;max-width:980px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;position:relative}
+.close{position:absolute;right:12px;top:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.gal{background:#f1ebe0;position:relative}
+.gal .main{aspect-ratio:1;width:100%;object-fit:contain;background:#f1ebe0}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);font-size:22px;cursor:pointer}
+.gal .prev{left:10px}.gal .next{right:10px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--gold)}
+.info{padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.info .ctg{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.info h2{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:27px;line-height:1.2}
+.info .price{font-size:26px;font-weight:700}
+.info .desc{white-space:pre-line;line-height:1.55;color:#4a423b;font-size:15px;background:var(--cream);border-radius:12px;padding:14px 16px;max-height:260px;overflow:auto}
+.info .buy{display:grid;gap:10px}
+.info .buy .btn{padding:14px 18px;font-size:16px}
+.info .note{font-size:13px;color:var(--muted);line-height:1.45}
+.info .post{font-size:14px;color:var(--tg);text-decoration:none}
+@media (max-width:760px){.modal{padding:0;align-items:flex-end}.sheet{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:94vh}.info{padding:20px 18px 26px}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;font-size:14px;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.float-cta{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.float-cta a{width:54px;height:54px;border-radius:50%;padding:0;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.float-cta svg{width:26px;height:26px}
+</style>
 </head>
 <body>
-  <div>
-    Я люблю тебя ради Аллаха <span class="heart">🫀</span>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.5c-1.1-.3-1.1-1.1.2-1.6L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="M12.8 17.5C6.7 17.5 3.2 13.3 3 6.4h3c.1 5 2.4 7.2 4.2 7.6V6.4h2.9v4.3c1.8-.2 3.6-2.2 4.2-4.3h2.9a8.6 8.6 0 0 1-3.9 5.6 8.9 8.9 0 0 1 4.6 5.5h-3.2a5.6 5.6 0 0 0-4.6-4.1v4.1h-.3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.webp" alt=""><b>Napominanie Shop</b></a>
+    <a class="btn btn-tg js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span>Telegram</span></a>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
   </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Всё для дома, <em>Рамадана</em> и&nbsp;душевных подарков</h1>
+      <p class="lead">Исламские книги, декор и светильники к Рамадану, посуда, бахурницы, коврики для намаза и подарочные наборы. Выберите товар — и напишите нам в Telegram или WhatsApp.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
+        <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
+      </div>
+      <div class="facts">
+        <div><i>✦</i> <span id="factCount">200+ товаров</span></div>
+        <div><i>✦</i> Отправка по всей России</div>
+        <div><i>✦</i> Хасавюрт и Астрахань</div>
+      </div>
+    </div>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<main class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2>Каталог</h2>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="controls">
+      <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Поиск: бахурница, коран, светильник…" autocomplete="off"></label>
+      <select id="sort" aria-label="Сортировка">
+        <option value="new">Сначала новинки</option>
+        <option value="cheap">Сначала дешевле</option>
+        <option value="exp">Сначала дороже</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Ничего не нашлось. Напишите нам — подскажем, есть ли нужный товар в наличии.</div>
+    <div class="more"><button class="btn" id="more" hidden>Показать ещё</button></div>
+  </div>
+</main>
+
+<section class="how">
+  <div class="wrap">
+    <h2 class="serif">Как заказать</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Выберите товар</h3><p>Откройте карточку, посмотрите фото и описание. Цены указаны на момент публикации.</p></div>
+      <div class="step"><div class="n">2</div><h3>Напишите нам</h3><p>Нажмите «Заказать» — откроется Telegram или WhatsApp с готовым сообщением о товаре.</p></div>
+      <div class="step"><div class="n">3</div><h3>Получите заказ</h3><p>Уточним наличие и цвет, оформим отправку по России (в т.ч. через Озон) или самовывоз.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Napominanie Shop</h4>
+        <p class="ayah">«Воистину, за каждой тягостью наступает облегчение»<br><small>Коран, сура Аш-Шарх, 94:5</small></p>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <ul>
+          <li><a class="js-tg" href="#" target="_blank" rel="noopener">Telegram: <span id="tgName"></span></a></li>
+          <li class="js-wa-li"><a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Наши каналы</h4>
+        <ul>
+          <li><a href="https://t.me/napominanie_shop" target="_blank" rel="noopener">Telegram — товары</a></li>
+          <li><a href="https://t.me/napominanie444" target="_blank" rel="noopener">Telegram — «تذكير» напоминания</a></li>
+          <li><a href="https://vk.ru/napominanie444" target="_blank" rel="noopener">ВКонтакте</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© Napominanie Shop. Наличие и актуальную цену уточняйте при заказе.</div>
+  </div>
+</footer>
+
+<div class="float-cta">
+  <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+  <a class="btn btn-tg js-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <div class="gal">
+      <img class="main" id="mImg" alt="">
+      <button class="nav prev" id="prev" aria-label="Предыдущее фото">‹</button>
+      <button class="nav next" id="next" aria-label="Следующее фото">›</button>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="info">
+      <div class="ctg" id="mCat"></div>
+      <h2 id="mTitle"></h2>
+      <div class="price" id="mPrice"></div>
+      <div class="desc" id="mDesc"></div>
+      <div class="buy">
+        <a class="btn btn-tg" id="mTg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Заказать в Telegram</a>
+        <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Заказать в WhatsApp</a>
+      </div>
+      <div class="note">Сообщение с названием товара скопируется автоматически — просто вставьте его в чат.</div>
+      <a class="post" id="mPost" target="_blank" rel="noopener">Открыть пост в Telegram-канале →</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== НАСТРОЙКИ: контакты ===== */
+const CONFIG = {
+  telegram: "timaev_e",      // ник в Telegram без @
+  whatsapp: "",              // номер WhatsApp только цифрами, например 79991234567
+  channel:  "napominanie_shop"
+};
+</script>
+<script src="products.js"></script>
+<script>
+(() => {
+  const P = window.PRODUCTS, CATS = window.CATEGORIES;
+  const $ = s => document.querySelector(s);
+  const fmt = n => n.toLocaleString('ru-RU').replace(/,/g,' ') + ' ₽';
+  const priceHtml = p => (p.m ? '<small>от </small>' : '') + fmt(p.p);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const hasWA = !!CONFIG.whatsapp;
+  const msg = p => p
+    ? `Ассаляму алейкум! Интересует товар: «${p.t}» (${p.m?'от ':''}${fmt(p.p)}).\nhttps://t.me/${CONFIG.channel}/${p.id}`
+    : 'Ассаляму алейкум! Хочу сделать заказ.';
+  const tgLink = p => `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(msg(p))}`;
+  const waLink = p => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg(p))}`;
+
+  // contacts
+  document.querySelectorAll('.js-tg').forEach(a => a.href = tgLink());
+  document.querySelectorAll('.js-wa').forEach(a => hasWA ? a.href = waLink() : a.remove());
+  if (!hasWA) document.querySelectorAll('.js-wa-li').forEach(e => e.remove());
+  $('#tgName').textContent = '@' + CONFIG.telegram;
+  $('#factCount').textContent = P.length + ' товаров в каталоге';
+
+  // hero mosaic
+  const heroIds = [4503, 4368, 4471, 3744];
+  $('#mosaic').innerHTML = heroIds.map(id => P.find(p => p.id === id)).filter(Boolean)
+    .map(p => `<img src="${p.i[0]}" alt="${esc(p.t)}">`).join('');
+
+  // state
+  const st = { cat: 'all', q: '', sort: 'new', limit: 24 };
+  const counts = P.reduce((a, p) => (a[p.c] = (a[p.c] || 0) + 1, a), {});
+  const order = Object.keys(CATS).filter(c => counts[c]);
+  $('#chips').innerHTML = [`<button class="chip on" data-c="all">Все<small>${P.length}</small></button>`]
+    .concat(order.map(c => `<button class="chip" data-c="${c}">${CATS[c]}<small>${counts[c]}</small></button>`)).join('');
+  $('#chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    st.cat = b.dataset.c; st.limit = 24; render();
+  };
+  let t; $('#q').oninput = e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim().toLowerCase(); st.limit = 24; render(); }, 150); };
+  $('#sort').onchange = e => { st.sort = e.target.value; render(); };
+  $('#more').onclick = () => { st.limit += 24; render(); };
+
+  function list() {
+    let r = P.filter(p => (st.cat === 'all' || p.c === st.cat) &&
+      (!st.q || (p.t + ' ' + p.d).toLowerCase().includes(st.q)));
+    if (st.sort === 'cheap') r = r.slice().sort((a, b) => a.p - b.p);
+    if (st.sort === 'exp') r = r.slice().sort((a, b) => b.p - a.p);
+    return r;
+  }
+  function render() {
+    const r = list();
+    $('#count').textContent = r.length + ' ' + plural(r.length, ['товар', 'товара', 'товаров']);
+    $('#empty').hidden = r.length > 0;
+    $('#more').hidden = r.length <= st.limit;
+    $('#grid').innerHTML = r.slice(0, st.limit).map(p => `
+      <article class="card" data-id="${p.id}">
+        <div class="ph">
+          <img src="${p.i[0]}" alt="${esc(p.t)}" loading="lazy">
+          ${p.dt >= '2026-11-20' ? '<span class="badge">Новинка</span>' : ''}
+          ${p.i.length > 1 ? `<span class="nphoto">📷 ${p.i.length}</span>` : ''}
+        </div>
+        <div class="body">
+          <h3>${esc(p.t)}</h3>
+          <div class="price">${priceHtml(p)}</div>
+          <div class="order${hasWA ? ' two' : ''}">
+            <a class="btn btn-tg" href="${tgLink(p)}" target="_blank" rel="noopener" data-copy><svg><use href="#i-tg"/></svg><span>Заказать</span></a>
+            ${hasWA ? `<a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>` : ''}
+          </div>
+        </div>
+      </article>`).join('');
+  }
+  function plural(n, f) { n = Math.abs(n) % 100; const n1 = n % 10;
+    return n > 10 && n < 20 ? f[2] : n1 > 1 && n1 < 5 ? f[1] : n1 === 1 ? f[0] : f[2]; }
+
+  // copy message on Telegram click (Telegram may ignore ?text= for personal chats)
+  function copy(p) {
+    navigator.clipboard?.writeText(msg(p)).then(() => toast('Сообщение скопировано — вставьте его в чат'), () => {});
+  }
+  function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2600); }
+
+  $('#grid').onclick = e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const p = P.find(x => x.id == card.dataset.id);
+    if (e.target.closest('a')) { if (e.target.closest('[data-copy]')) copy(p); return; }
+    open(p);
+  };
+
+  // modal
+  let cur = null, idx = 0;
+  function open(p, push = true) {
+    cur = p; idx = 0;
+    $('#mCat').textContent = CATS[p.c];
+    $('#mTitle').textContent = p.t;
+    $('#mPrice').innerHTML = priceHtml(p);
+    $('#mDesc').textContent = p.d;
+    $('#mTg').href = tgLink(p); $('#mTg').onclick = () => copy(p);
+    if (hasWA) $('#mWa').href = waLink(p); else $('#mWa').style.display = 'none';
+    $('#mPost').href = `https://t.me/${CONFIG.channel}/${p.id}`;
+    $('#thumbs').innerHTML = p.i.length > 1 ? p.i.map((s, k) => `<img src="${s}" data-k="${k}" alt="">`).join('') : '';
+    $('#prev').hidden = $('#next').hidden = p.i.length < 2;
+    show(0);
+    $('#modal').classList.add('open'); document.body.style.overflow = 'hidden';
+    if (push) history.pushState({ id: p.id }, '', '#p' + p.id);
+  }
+  function show(k) {
+    idx = (k + cur.i.length) % cur.i.length;
+    $('#mImg').src = cur.i[idx]; $('#mImg').alt = cur.t;
+    document.querySelectorAll('#thumbs img').forEach((im, j) => im.classList.toggle('on', j === idx));
+  }
+  function close(pop = false) {
+    $('#modal').classList.remove('open'); document.body.style.overflow = '';
+    if (!pop && location.hash.startsWith('#p')) history.back();
+  }
+  $('#thumbs').onclick = e => { const k = e.target.dataset.k; if (k != null) show(+k); };
+  $('#prev').onclick = () => show(idx - 1);
+  $('#next').onclick = () => show(idx + 1);
+  $('#close').onclick = () => close();
+  $('#modal').onclick = e => { if (e.target.id === 'modal') close(); };
+  document.addEventListener('keydown', e => {
+    if (!$('#modal').classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let sx = 0;
+  $('#mImg').addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  $('#mImg').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) show(idx + (d < 0 ? 1 : -1)); });
+  window.addEventListener('popstate', () => {
+    const m = location.hash.match(/^#p(\d+)/);
+    if (m) { const p = P.find(x => x.id == m[1]); if (p) open(p, false); }
+    else if ($('#modal').classList.contains('open')) close(true);
+  });
+
+  render();
+  const m = location.hash.match(/^#p(\d+)/);
+  if (m) { const p = P.find(x => x.id == m[1]); if (p) { history.replaceState(null, '', location.pathname); history.pushState({}, '', '#p' + p.id); open(p, false); } }
+})();
+</script>
 </body>
 </html>
