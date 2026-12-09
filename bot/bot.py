@@ -39,7 +39,9 @@ SITE = "https://tima324.github.io/napominanie-shop/"
 FIRST_RUN_PER_SOURCE = 2             # сколько последних постов прислать при самом первом запуске
 MARKUPS = [30, 50, 100]              # кнопки наценки, %
 
-TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+_raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
+_m = re.search(r"\d{5,}:[A-Za-z0-9_-]{30,}", _raw)   # токен, даже если скопировали с лишним текстом/пробелами
+TOKEN = _m.group(0) if _m else _raw
 STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "state.json"))
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
 UA = "Mozilla/5.0 (compatible; napominanie-shop-bot)"
