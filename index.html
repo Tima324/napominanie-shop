@@ -321,7 +321,9 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
 }
 
 /* stories */
-.stories{display:flex;gap:14px;margin:0 0 18px}
+.stories{display:flex;gap:14px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:80px}
 .story{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:inherit}
 .story .ring{width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#f3d58f,#c9973f,#8c1432,#f3d58f);animation:ringspin 4s linear infinite;display:block}
 .story .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #2a0c16;display:block;animation:ringspin 4s linear infinite reverse}
@@ -333,7 +335,8 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
 .sv{position:fixed;inset:0;z-index:9999;background:#0d0508;display:flex;align-items:center;justify-content:center}
 .sv[hidden]{display:none}
 .sv-in{position:relative;width:min(100vw,480px);height:100%;max-height:100dvh;display:flex;flex-direction:column;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
-.sv-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.sv-bar{display:flex;gap:4px;height:3px}
+.sv-bar span{flex:1;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
 .sv-bar i{display:block;height:100%;width:0;background:#fff}
 .sv-head{display:flex;align-items:center;gap:10px;color:#fff;padding:10px 2px}
 .sv-head img{width:34px;height:34px;border-radius:50%}
@@ -419,7 +422,6 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
   <div class="wrap">
     <div>
       <div class="stories" id="stories" hidden>
-        <button class="story" id="storyBtn" type="button"><span class="ring"><img id="storyThumb" alt=""></span><small id="storyLbl">Акция</small></button>
       </div>
       <h1>Всё для дома, <em>Рамадана</em> и&nbsp;душевных подарков</h1>
       <p class="lead">Исламские книги, декор и светильники к Рамадану, посуда, бахурницы, коврики для намаза и подарочные наборы. Выберите товар — и напишите нам в Telegram или WhatsApp.</p>
@@ -580,7 +582,7 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
   <div class="sv-in">
     <div class="sv-bar"><i id="svProg"></i></div>
     <div class="sv-head"><img src="img/icon.png" alt=""><b>Napominanie Shop</b><span id="svWhen"></span><button id="svX" aria-label="Закрыть">✕</button></div>
-    <div class="sv-img"><img id="svImg" alt="Подарочный набор «Рамадан для неё»"><div class="sv-soon" id="svSoon"><b>🔒 Скоро акция</b><span>Откроется 15 декабря</span><div class="sv-cd" id="svCd"></div></div></div>
+    <div class="sv-img"><img id="svImg" alt=""><div class="sv-soon" id="svSoon"><b>🔒 Скоро акция</b><span id="svSoonT">Откроется 15 декабря</span><div class="sv-cd" id="svCd"></div></div></div>
     <div class="sv-cta" id="svCta">
       <a class="btn btn-tg" id="svTg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Заказать в Telegram</a>
       <a class="btn btn-wa" id="svWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
@@ -1043,39 +1045,53 @@ const CONFIG = {
   run();
 })();
 
-// ===== Сторис «Акция»: до START — закрыто (тизер), с START до END — акция, после — скрыто =====
+// ===== Сторис «Акции»: до START — закрыто (тизер), с START до END — акции, после — скрыто =====
 (function(){
   const START=Date.parse('2026-12-15T00:00:00+03:00'), END=Date.parse('2026-12-31T00:00:00+03:00');
   const force=(location.search.match(/promo=(soon|live)/)||[])[1];
   const now=Date.now();
   const mode=force||(now>=END?'off':now>=START?'live':'soon');
   if(mode==='off') return;
-  const box=document.getElementById('stories'), btn=document.getElementById('storyBtn'), sv=document.getElementById('sv');
   const soon=mode==='soon';
-  box.hidden=false; btn.classList.toggle('soon',soon);
-  document.getElementById('storyThumb').src=soon?'img/promo/nabor-thumb-soon.jpg':'img/promo/nabor-thumb.jpg';
-  document.getElementById('storyLbl').textContent=soon?'Скоро':'Акция';
-  const text='Ассаляму алейкум! Хочу заказать подарочный набор «Рамадан для неё» по акции за 4 290 ₽.';
+  const S=[
+    {k:'',     lbl:'Для неё',  soonT:'Набор к Рамадану',  name:'Подарочный набор «Рамадан для неё»', price:'4 290'},
+    {k:'-him', lbl:'Для него', soonT:'Набор для мужчины', name:'Подарочный набор «Для него»',        price:'4 890'},
+    {k:'-kids',lbl:'Детям',    soonT:'Набор для детей',   name:'Набор для детей «Учим алфавит»',     price:'2 490'},
+    {k:'-home',lbl:'Для дома', soonT:'Набор для дома',    name:'Набор для дома «Уют Рамадана»',      price:'3 790'}];
+  const box=document.getElementById('stories'), sv=document.getElementById('sv');
+  box.hidden=false;
+  box.innerHTML=S.map((x,i)=>`<button class="story${soon?' soon':''}" type="button" data-i="${i}"><span class="ring"><img alt="" src="img/promo/nabor${x.k}-thumb${soon?'-soon':''}.jpg"></span><small>${soon?'Скоро':x.lbl}</small></button>`).join('');
+  const img=document.getElementById('svImg'), when=document.getElementById('svWhen'), cd=document.getElementById('svCd');
   const tg=document.getElementById('svTg'), wa=document.getElementById('svWa');
-  tg.href=`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
-  if(CONFIG.whatsapp) wa.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`; else wa.remove();
-  const img=document.getElementById('svImg'), prog=document.getElementById('svProg'), when=document.getElementById('svWhen'), cd=document.getElementById('svCd');
-  let t0, raf, tick;
+  if(!CONFIG.whatsapp) wa.remove();
+  let t0, raf, tick, cur=0;
+  const DUR=soon?6000:12000;
   const pad=n=>String(n).padStart(2,'0');
   const count=()=>{let ms=Math.max(0,START-Date.now());const d=Math.floor(ms/864e5);ms%=864e5;const h=Math.floor(ms/36e5);ms%=36e5;const m=Math.floor(ms/6e4);
     cd.innerHTML=`<div><b>${d}</b><small>дн</small></div><div><b>${pad(h)}</b><small>ч</small></div><div><b>${pad(m)}</b><small>мин</small></div>`;};
   const close=()=>{sv.hidden=true;cancelAnimationFrame(raf);clearInterval(tick);document.body.style.overflow='';};
-  const step=()=>{const k=Math.min(1,(performance.now()-t0)/(soon?8000:15000));prog.style.width=k*100+'%';if(k<1) raf=requestAnimationFrame(step); else if(soon) close();};
-  btn.addEventListener('click',()=>{
-    sv.classList.toggle('soon',soon); img.src=soon?'img/promo/nabor-soon.jpg':'img/promo/nabor.jpg';
+  const show=i=>{
+    if(i<0) i=0; if(i>=S.length) return close();
+    cur=i; const x=S[i];
+    img.src=`img/promo/nabor${x.k}${soon?'-soon':''}.jpg`; img.alt=x.name;
+    document.getElementById('svSoonT').textContent=x.soonT+' · откроется 15 декабря';
     when.textContent=soon?'· откроется 15.12':'· до 30 декабря';
-    if(soon){count();tick=setInterval(count,30000);}
-    sv.hidden=false;document.body.style.overflow='hidden';t0=performance.now();step();
+    const text=`Ассаляму алейкум! Хочу заказать ${x.name} по акции за ${x.price} ₽.`;
+    tg.href=`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
+    if(CONFIG.whatsapp) wa.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    document.querySelector('.sv-bar').innerHTML=S.map((_,j)=>`<span><i style="width:${j<i?100:0}%"></i></span>`).join('');
+    t0=performance.now(); cancelAnimationFrame(raf); step();
+  };
+  const step=()=>{const k=Math.min(1,(performance.now()-t0)/DUR);const bars=sv.querySelectorAll('.sv-bar i');if(bars[cur]) bars[cur].style.width=k*100+'%';if(k<1) raf=requestAnimationFrame(step); else show(cur+1);};
+  box.addEventListener('click',e=>{const b=e.target.closest('.story');if(!b) return;
+    sv.classList.toggle('soon',soon); if(soon){count();clearInterval(tick);tick=setInterval(count,30000);}
+    sv.hidden=false;document.body.style.overflow='hidden';show(+b.dataset.i);
     try{if(window.ym&&CONFIG.metrika) ym(CONFIG.metrika,'reachGoal','story_'+mode);}catch(e){}
   });
   document.getElementById('svX').addEventListener('click',close);
-  sv.addEventListener('click',e=>{if(e.target===sv||e.target.classList.contains('sv-img')) close();});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!sv.hidden) close();});
+  // тап по левой/правой части картинки — назад/вперёд, как в сторис
+  document.querySelector('.sv-img').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();show(e.clientX-r.left<r.width/3?cur-1:cur+1);});
+  addEventListener('keydown',e=>{if(sv.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1);});
 })();
 
 // ===== Приложение на экране «Домой» + уведомления о новинках =====

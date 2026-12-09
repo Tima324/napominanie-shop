@@ -1287,30 +1287,44 @@ def site_stats(st):
 
 
 # ---------- акция: анонс (закрытое фото) → в день старта удалить и выложить саму акцию ----------
-PROMO = {
-    "key": "nabor-2026-12",
-    "start": "2026-12-15T00:00:00+03:00",
-    "end": "2026-12-31T00:00:00+03:00",
-    "teaser_img": "img/promo/tg-teaser.jpg",
-    "img": "img/promo/nabor.jpg",
-    "teaser": ("🔒 <b>Скоро акция!</b>\n\n"
-               "Мы собрали для вас особенный подарочный набор к Рамадану 🤍\n"
-               "Что внутри и какая будет цена — откроем <b>15.12.2026</b>.\n\n"
-               "🔔 Включите уведомления канала, чтобы не пропустить.\n\n"
-               "<a href=\"https://napominanie-shop.ru\">napominanie-shop.ru</a>"),
-    "post": ("🎁 <b>АКЦИЯ! Подарочный набор «Рамадан для неё»</b>\n\n"
-             "6 подарков в красивой упаковке — уже собрано за вас:\n"
-             "• Коврик-гобелен для намаза\n"
-             "• Книга «Будь сподвижницей»\n"
-             "• Аромасвеча Artemis с бантом\n"
-             "• Дуа и зикры на каждый день\n"
-             "• Открытка Eid Mubarak\n"
-             "• Пакет-конверт с лентой\n\n"
-             "<s>4 950 ₽</s> → <b>4 290 ₽</b> (выгода 660 ₽)\n"
-             "⏳ Акция действует с 15 по 30 декабря.\n\n"
-             "Заказать: {tg}{wa} 🤍\n"
-             "<a href=\"https://napominanie-shop.ru\">napominanie-shop.ru</a>"),
-}
+PROMO_START = "2026-12-15T00:00:00+03:00"
+PROMO_END = "2026-12-31T00:00:00+03:00"
+PROMO_FOOT = ("<s>{old} ₽</s> → <b>{new} ₽</b> (выгода {save} ₽)\n"
+              "⏳ Акция действует с 15 по 30 декабря.\n\n"
+              "Заказать: {tg}{wa} 🤍\n"
+              "<a href=\"https://napominanie-shop.ru\">napominanie-shop.ru</a>")
+
+
+def _teaser(what):
+    return ("🔒 <b>Скоро акция!</b>\n\n"
+            f"Мы собрали для вас особенный набор {what} 🤍\n"
+            "Что внутри и какая будет цена — откроем <b>15.12.2026</b>.\n\n"
+            "🔔 Включите уведомления канала, чтобы не пропустить.\n\n"
+            "<a href=\"https://napominanie-shop.ru\">napominanie-shop.ru</a>")
+
+
+PROMOS = [
+    {"key": "nabor-2026-12", "teaser_img": "img/promo/tg-teaser.jpg", "img": "img/promo/nabor.jpg",
+     "teaser": _teaser("к Рамадану"), "old": "4 950", "new": "4 290", "save": "660",
+     "head": "🎁 <b>АКЦИЯ! Подарочный набор «Рамадан для неё»</b>\n\n6 подарков в красивой упаковке — уже собрано за вас:",
+     "items": ["Коврик-гобелен для намаза", "Книга «Будь сподвижницей»", "Аромасвеча Artemis с бантом",
+               "Дуа и зикры на каждый день", "Открытка Eid Mubarak", "Пакет-конверт с лентой"]},
+    {"key": "nabor-him-2026-12", "teaser_img": "img/promo/tg-teaser-him.jpg", "img": "img/promo/nabor-him.jpg",
+     "teaser": _teaser("для мужчины"), "old": "5 650", "new": "4 890", "save": "760",
+     "head": "🎁 <b>АКЦИЯ! Подарочный набор «Для него»</b>\n\n6 нужных вещей для мужчины — уже собрано за вас:",
+     "items": ["Кольцо-счётчик для зикра Zikr Ring", "Книга «Будь сподвижником»", "Арафатка с бубенчиками",
+               "Тюбетейка вязаная", "Чётки", "Мисвак"]},
+    {"key": "nabor-kids-2026-12", "teaser_img": "img/promo/tg-teaser-kids.jpg", "img": "img/promo/nabor-kids.jpg",
+     "teaser": _teaser("для детей"), "old": "2 890", "new": "2 490", "save": "400",
+     "head": "🎁 <b>АКЦИЯ! Набор для детей «Учим алфавит»</b>\n\nРазвивающие игры с арабским алфавитом — радость и польза:",
+     "items": ["Магнитный пазл «Алфавит»", "Книга-алфавит с фломастером", "Деревянная доска с арабским алфавитом",
+               "Пазлы 4 в 1 в футляре", "Деревянное домино", "Сумка-коробка «Рамадан / Ид»"]},
+    {"key": "nabor-home-2026-12", "teaser_img": "img/promo/tg-teaser-home.jpg", "img": "img/promo/nabor-home.jpg",
+     "teaser": _teaser("для уютного дома"), "old": "4 420", "new": "3 790", "save": "630",
+     "head": "🎁 <b>АКЦИЯ! Набор для дома «Уют Рамадана»</b>\n\nСвет, тепло и праздничное настроение в каждой комнате:",
+     "items": ["Светильник «Луна» с мечетью", "Неоновая луна со звездой", "Подушки «Ramadan Kareem», 2 шт.",
+               "Конфетница «Луна»", "Подвеска «Рамадан» 3 в 1", "Гирлянда-фонарики 2,5 м"]},
+]
 
 
 def _ts(iso):
@@ -1327,42 +1341,52 @@ def promo_photo(path, cap):
 def promo_tick(st):
     if not st.get("owner"):
         return
-    p = st.setdefault("promo", {}).setdefault(PROMO["key"], {})
     now = time.time()
-    start, end = _ts(PROMO["start"]), _ts(PROMO["end"])
-    if now >= end or p.get("live"):
+    start, end = _ts(PROMO_START), _ts(PROMO_END)
+    if now >= end:
         return
+    allp = st.setdefault("promo", {})
     if now < start:
-        if not p.get("teaser"):
-            p["teaser"] = promo_photo(PROMO["teaser_img"], PROMO["teaser"])
+        posted = []
+        for pr in PROMOS:
+            p = allp.setdefault(pr["key"], {})
+            if not p.get("teaser"):
+                p["teaser"] = promo_photo(pr["teaser_img"], pr["teaser"])
+                posted.append(pr["key"])
+        if posted:
             safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
-                 text="🔒 Анонс акции выложен в канал. <b>15 декабря в 00:00</b> я удалю его и выложу саму акцию с фото набора.")
+                 text=f"🔒 Анонсы акций выложены в канал ({len(posted)}). <b>15 декабря в 00:00</b> я удалю их "
+                      "и выложу сами акции с фото наборов.")
         return
-    # настала дата старта
     wa = contacts()
     try:
         tg = "@" + re.search(r'telegram:\s*"([\w_]+)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()).group(1)
     except Exception:  # noqa: BLE001
         tg = "в личные сообщения"
-    p["live"] = promo_photo(PROMO["img"], PROMO["post"].format(tg=tg, wa=f" или WhatsApp {wa}" if wa else ""))
-    note = "🎁 Акция опубликована в канале!"
-    if p.get("teaser"):
-        try:
-            api("deleteMessage", chat_id=CHANNEL, message_id=p["teaser"])
-            note += " Анонс с замком удалил."
-        except Exception as e:  # noqa: BLE001
-            note += (" Анонс с замком удалить не получилось (у бота нет права удалять сообщения) — "
-                     "удалите его вручную, пожалуйста.")
-            print("  ! promo delete:", e, file=sys.stderr)
-    safe(api, "sendMessage", chat_id=st["owner"], text=note)
-
-HELP = ("Ассаляму алейкум! Я помогаю выкладывать товары в канал.\n\n"
-        "• Сам слежу за каналами оптовиков и присылаю новые товары на проверку.\n"
-        "• Перешлите мне пост из любого канала (даже закрытого) или пришлите фото с подписью — "
-        "я оформлю его как пост для канала.\n"
-        "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
-        "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов в канал\n/sajt — отзывы, опубликованные на сайте (можно убрать)")
+    done, failed = 0, 0
+    for pr in PROMOS:
+        p = allp.setdefault(pr["key"], {})
+        if p.get("live"):
+            continue
+        cap = (pr["head"] + "\n" + "\n".join("• " + html.escape(i) for i in pr["items"]) + "\n\n" +
+               PROMO_FOOT.format(old=pr["old"], new=pr["new"], save=pr["save"], tg=tg,
+                                 wa=f" или WhatsApp {wa}" if wa else ""))
+        p["live"] = promo_photo(pr["img"], cap)
+        done += 1
+        if p.get("teaser"):
+            try:
+                api("deleteMessage", chat_id=CHANNEL, message_id=p["teaser"])
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                print("  ! promo delete:", e, file=sys.stderr)
+    if done:
+        note = f"🎁 Акции опубликованы в канале ({done})!"
+        if failed:
+            note += (f" Анонсы с замком ({failed}) удалить не получилось — у бота нет права удалять "
+                     "сообщения. Удалите их вручную, пожалуйста.")
+        else:
+            note += " Анонсы с замком удалил."
+        safe(api, "sendMessage", chat_id=st["owner"], text=note)
 
 
 def is_owner(st, user):
