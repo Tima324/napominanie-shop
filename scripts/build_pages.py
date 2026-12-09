@@ -367,9 +367,7 @@ def vk_feed(prods, cats, base):
         out.append("</offer>")
     out += ["</offers>", "</shop>", "</yml_catalog>", ""]
     (ROOT / "vk.xml").write_text("\n".join(out), encoding="utf-8")
-    for f in vdir.glob("*.jpg"):
-        if f.name not in keep:
-            f.unlink()
+    # старые фото не удаляем: VK мог взять их по ссылке для уже загруженных товаров
 
 
 def main():
