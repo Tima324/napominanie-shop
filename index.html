@@ -414,8 +414,8 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
       <label>Ваша оценка</label>
       <div class="rstars" id="rStars"></div>
       <div class="rhint" id="rHint"></div>
-      <label for="rName">Ваше имя</label>
-      <input id="rName" maxlength="40" autocomplete="given-name" placeholder="Например, Амина">
+      <label for="rName">Ваше имя <span style="font-weight:400;color:var(--muted)">(по желанию)</span></label>
+      <input id="rName" maxlength="40" autocomplete="given-name" placeholder="Можно оставить пустым — будет «Покупатель»">
       <label for="rProd">Товар <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label>
       <div class="ppick" id="pPick">
         <input id="rProd" autocomplete="off" placeholder="Начните вводить название…">
@@ -890,9 +890,8 @@ const CONFIG = {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#revM').classList.contains('open')) closeReview(); });
   $('#revF').onsubmit = async e => {
     e.preventDefault();
-    const name = $('#rName').value.trim(), text = $('#rText').value.trim();
+    const name = $('#rName').value.trim() || 'Покупатель', text = $('#rText').value.trim();
     if ($('#rWeb').value || Date.now() - rOpenedAt < 3000) return;           // защита от спам-ботов
-    if (!name) { $('#rName').focus(); return toast('Напишите, пожалуйста, ваше имя'); }
     if (text.length < 10) { $('#rText').focus(); return toast('Напишите хотя бы пару слов об отзыве'); }
     try { if (+localStorage.getItem('revAt') > Date.now() - 60e3) return toast('Отзыв уже отправлен, спасибо!'); } catch (e2) {}
     $('#rSend').disabled = true;
