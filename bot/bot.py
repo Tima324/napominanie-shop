@@ -565,7 +565,16 @@ def main():
     save_state(st)
     if not st["owner"]:
         print(f"Владелец ещё не написал боту. Откройте t.me/{me['username']} и нажмите «Старт».")
-    poll(st, RUN_SECONDS)
+    if st["owner"]:
+        poll(st, RUN_SECONDS)
+    else:
+        # ждём, пока владелец нажмёт «Старт», и сразу присылаем товары
+        end = time.time() + RUN_SECONDS
+        while time.time() < end and not st["owner"]:
+            poll(st, 20)
+        if st["owner"]:
+            check_sources(st)
+            poll(st, max(0, end - time.time()))
     if st.pop("publish_happened", False):
         trigger_site_update()
     save_state(st)
