@@ -66,7 +66,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdr
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .hero p.lead{font-size:18px;line-height:1.55;color:var(--lead);margin:0 0 26px;max-width:520px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.quote{position:relative;overflow:hidden;margin:30px 0 0;max-width:520px;padding:22px 22px 16px 58px;border-radius:22px;cursor:pointer;
+.quote{position:relative;overflow:hidden;margin:30px 0 0;max-width:520px;padding:18px 20px 14px;border-radius:22px;cursor:pointer;
   background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.10));
   -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
   border:1px solid rgba(255,255,255,.22);
@@ -74,15 +74,18 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdr
 .quote::before{content:"";position:absolute;left:-20%;top:-60%;width:90%;height:120%;background:radial-gradient(ellipse at center,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
 .quote::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:qsheen 8s ease-in-out infinite;pointer-events:none}
 @keyframes qsheen{0%,60%{left:-60%}100%{left:130%}}
-.quote .qmark{position:absolute;left:18px;top:14px;font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--gold2)}
-.quote blockquote{margin:0;font-family:Georgia,serif;font-size:19px;line-height:1.45;min-height:4.35em;transition:opacity .5s;
+.qlist{transition:opacity .5s}
+.quote.fade .qlist{opacity:0}
+.qi{display:flex;gap:10px;padding:10px 0}
+.qi+.qi{border-top:1px solid rgba(255,255,255,.12)}
+.qi>i{font-style:normal;color:var(--gold2);line-height:1.5}
+.qi p{margin:0;font-family:Georgia,serif;font-size:17px;line-height:1.4;
   background:linear-gradient(100deg,#b8862f,var(--gold2) 45%,#c9973f 60%,var(--gold2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-.quote figcaption{margin-top:8px;font-size:13px;color:rgba(255,255,255,.7);transition:opacity .5s}
-.quote.fade blockquote,.quote.fade figcaption{opacity:0}
+.qi small{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.65)}
 .qdots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .qdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28);transition:.3s}
 .qdots i.on{background:var(--gold2);width:16px;border-radius:3px}
-@media (prefers-reduced-motion:reduce){.quote::after,.quote blockquote{animation:none}}
+@media (prefers-reduced-motion:reduce){.quote::after,.qi p{animation:none}}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-2deg)}
 .mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px solid rgba(240,207,134,.35)}
 .mosaic img:nth-child(2){transform:translateY(26px)}
@@ -370,12 +373,10 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
         <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
         <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
       </div>
-      <figure class="quote" id="quote">
-        <span class="qmark">❝</span>
-        <blockquote id="qText"></blockquote>
-        <figcaption id="qSrc"></figcaption>
+      <div class="quote" id="quote">
+        <div class="qlist" id="qList"></div>
         <div class="qdots" id="qDots"></div>
-      </figure>
+      </div>
     </div>
     <div class="mosaic" id="mosaic"></div>
   </div>
@@ -949,14 +950,18 @@ const CONFIG = {
     ['Господь твой непременно одарит тебя, и ты будешь доволен.','Коран, 93:5']
   ];
   const box=document.getElementById('quote'); if(!box) return;
-  const t=document.getElementById('qText'), c=document.getElementById('qSrc'), d=document.getElementById('qDots');
-  d.innerHTML=Q.map(()=>'<i></i>').join('');
-  let k=Math.floor(Math.random()*Q.length), timer;
-  const show=n=>{k=(n+Q.length)%Q.length;t.textContent=Q[k][0];c.textContent=Q[k][1];[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));};
-  const next=()=>{box.classList.add('fade');setTimeout(()=>{show(k+1);box.classList.remove('fade');},500);};
-  const run=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(next,8000);};
+  const L=document.getElementById('qList'), d=document.getElementById('qDots'), N=3, G=Math.ceil(Q.length/N);
+  d.innerHTML='<i></i>'.repeat(G);
+  let g=Math.floor(Math.random()*G), timer;
+  const show=n=>{g=(n+G)%G;L.innerHTML='<div class="qi"><i>✦</i><div><p></p><small></small></div></div>'.repeat(N);
+    [...L.children].forEach((el,j)=>{const q=Q[(g*N+j)%Q.length];el.querySelector('p').textContent=q[0];el.querySelector('small').textContent=q[1];});
+    [...d.children].forEach((e,i)=>e.classList.toggle('on',i===g));};
+  const next=()=>{box.classList.add('fade');setTimeout(()=>{show(g+1);box.classList.remove('fade');},500);};
+  const run=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(next,10000);};
   box.addEventListener('click',()=>{next();run();});
-  show(k); run();
+  const fit=()=>{L.style.minHeight='';let h=0;for(let i=0;i<G;i++){show(i);h=Math.max(h,L.offsetHeight);}L.style.minHeight=h+'px';};
+  const cur=g; fit(); show(cur); addEventListener('resize',()=>{const c=g;fit();show(c);});
+  run();
 })();
 </script>
 </body>
