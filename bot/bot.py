@@ -579,8 +579,21 @@ def vk_text(d):
             f"Telegram-канал: t.me/{CHANNEL.lstrip('@')}")
 
 
+def as_jpeg(data):
+    """VK отклоняет часть файлов из Telegram — пересохраняем в обычный JPEG."""
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        im.thumbnail((1600, 1600))
+        b = io.BytesIO()
+        im.save(b, "JPEG", quality=90)
+        return b.getvalue()
+    except Exception:  # noqa: BLE001
+        return data
+
+
 def vk_upload(url, data, field="photo"):
-    body, ctype = multipart({}, {field: data})
+    body, ctype = multipart({}, {field: as_jpeg(data)})
     req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read())
@@ -1402,8 +1415,11 @@ def main():
         for did, d in st["drafts"].items():
             if d.get("status") == "published" and (d.get("post") or 0) >= 4517 and not d.get("vk"):
                 st.setdefault("vk_queue", {})[did] = 1
-    if VK_TOKEN:
-        safe(vk_diag)
+    if not st.get("vk_seed2"):   # после исправления фото — дать очереди новые попытки
+        st["vk_seed2"] = True
+        for did, d in st["drafts"].items():
+            if d.get("status") == "published" and (d.get("post") or 0) >= 4517 and not d.get("vk"):
+                st.setdefault("vk_queue", {})[did] = 1
     safe(vk_retry, st)
     daily_digest(st)
     save_state(st)
