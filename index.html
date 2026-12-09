@@ -10,7 +10,9 @@
 <meta name="description" content="Каталог Napominanie Shop: исламские книги, декор к Рамадану, посуда, бахурницы, коврики для намаза и подарки. Заказ в Telegram или WhatsApp.">
 <meta property="og:title" content="Napominanie Shop">
 <meta property="og:description" content="Исламские книги, декор к Рамадану, посуда и подарки. Заказ в Telegram или WhatsApp.">
-<meta property="og:image" content="img/logo.webp">
+<meta property="og:url" content="https://tima324.github.io/napominanie-shop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tima324.github.io/napominanie-shop/img/og/site.jpg">
 <link rel="icon" href="img/logo.webp">
 <meta name="yandex-verification" content="800f86f8cf205e67">
 <link rel="canonical" href="https://tima324.github.io/napominanie-shop/">
@@ -716,7 +718,7 @@ const CONFIG = {
   // ===== Поделиться =====
   $('#mShare').onclick = async () => {
     if (!cur) return;
-    const url = location.origin + location.pathname + '#p' + cur.id;
+    const url = new URL('tovar/' + cur.id + '.html', location.href).href;
     if (navigator.share) { try { await navigator.share({ title: cur.t, text: cur.t + ' — Napominanie Shop', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(url); toast('Ссылка на товар скопирована'); } catch (e) { toast(url); }
   };
@@ -740,6 +742,8 @@ const CONFIG = {
   paintCart();
   const m = location.hash.match(/^#p(\d+)/);
   if (m) { const p = P.find(x => x.id == m[1]); if (p) { history.replaceState(null, '', location.pathname); history.pushState({}, '', '#p' + p.id); open(p, false); } }
+  const mc = location.hash.match(/^#cat-(\w+)/);
+  if (mc) { const b = document.querySelector(`.chip[data-c="${mc[1]}"]`); if (b) { b.click(); history.replaceState(null, '', location.pathname); setTimeout(() => document.querySelector('.catalog').scrollIntoView(), 50); } }
 })();
 </script>
 </body>

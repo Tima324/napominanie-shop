@@ -29,6 +29,9 @@ jobs:
       - name: Добавить новые товары
         run: python scripts/update_catalog.py
 
+      - name: Собрать страницы товаров
+        run: python scripts/build_pages.py
+
       - name: Сохранить изменения
         id: commit
         run: |
@@ -39,7 +42,7 @@ jobs:
           fi
           git config user.name "catalog-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A products.js reviews.js img
+          git add -A products.js reviews.js img tovar sitemap.xml robots.txt index.html
           git commit -m "Обновление каталога из Telegram-канала"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
