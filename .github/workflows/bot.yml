@@ -29,6 +29,9 @@ jobs:
           key: bot-state-${{ github.run_id }}
           restore-keys: bot-state-
 
+      - name: Установить Pillow (сравнение фото)
+        run: pip install --quiet pillow
+
       - name: Запустить бота
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}

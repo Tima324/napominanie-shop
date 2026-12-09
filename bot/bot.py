@@ -13,7 +13,9 @@
   RUN_SECONDS — сколько секунд слушать кнопки (по умолчанию 240)
   GH_TOKEN, GITHUB_REPOSITORY — чтобы после публикации сразу обновить сайт
 """
+import difflib
 import html
+import io
 import json
 import math
 import os
@@ -39,12 +41,26 @@ SITE = "https://napominanie-shop.ru/"
 FIRST_RUN_PER_SOURCE = 2             # сколько последних постов прислать при самом первом запуске
 MARKUPS = [30, 50, 100]              # кнопки наценки, %
 
+# Как бот считает рекомендуемую цену от оптовой (закупочной):
+TIERS = [            # (опт до, наценка) — дешёвым товарам наценка больше, дорогим меньше
+    (100, 1.00),     # до 100 ₽ — ×2
+    (300, 0.60),     # до 300 ₽ — +60%
+    (1000, 0.45),    # до 1000 ₽ — +45%
+    (3000, 0.35),    # до 3000 ₽ — +35%
+    (10**9, 0.25),   # дороже — +25%
+]
+MIN_PROFIT = 50      # не меньше стольких рублей прибыли с товара (если позволяет рынок)
+RETAIL_CAP = 1.05    # не дороже розницы поставщика больше чем на 5% — чтобы покупателям было честно
+DUP_DISTANCE = 6     # насколько похожими должны быть фото, чтобы считать товар повтором (0–64)
+
 _raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
 _m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)   # токен, даже если скопировали с лишним текстом/пробелами
 TOKEN = _m.group(0) if _m else _raw
 STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "state.json"))
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
 UA = "Mozilla/5.0 (compatible; napominanie-shop-bot)"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMG_CACHE = {}
 
 
 # ---------- Telegram API ----------
@@ -202,8 +218,126 @@ def clean_text(text):
 
 
 def round_price(v):
-    step = 50 if v >= 1000 else 10
+    step = 10 if v < 1000 else (50 if v < 5000 else 100)
     return int(math.ceil(v / step) * step)
+
+
+def suggest(opt, retail):
+    """Рекомендуемая цена и пояснение."""
+    if opt:
+        mk = next(m for lim, m in TIERS if opt <= lim)
+        t = max(opt * (1 + mk), opt + MIN_PROFIT)
+        why = f"закупка {fmt(opt)} + наценка"
+        if retail and t > retail * RETAIL_CAP:
+            t = max(retail * RETAIL_CAP, opt + min(MIN_PROFIT, opt * 0.5))
+            why += f", но не сильно дороже их розницы ({fmt(retail)})"
+        v = round_price(t)
+        if retail and v > retail * RETAIL_CAP:          # после округления не вылезать за потолок
+            step = 10 if v < 1000 else (50 if v < 5000 else 100)
+            v = max(int(retail * RETAIL_CAP // step * step), opt + 1)
+        return v, why
+    if retail:
+        return round_price(retail), "закупка неизвестна — предлагаю как в рознице у поставщика"
+    return None, ""
+
+
+def profit_line(d):
+    if not (d.get("opt") and d.get("price")):
+        return ""
+    p = d["price"] - d["opt"]
+    pct = round(p * 100 / d["opt"])
+    if p <= 0:
+        return f"⚠️ <b>Убыток {fmt(-p)}</b> — цена ниже закупки!\n"
+    warn = " ⚠️ маловато" if p < 30 or pct < 12 else ""
+    return f"Прибыль: <b>{fmt(p)}</b> (+{pct}%){warn}\n"
+
+
+# ---------- поиск повторов ----------
+def dhash(data):
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)).convert("L").resize((9, 8))
+    except Exception:  # noqa: BLE001
+        return None
+    px = list(im.getdata())
+    h = 0
+    for r in range(8):
+        for c in range(8):
+            h = (h << 1) | (px[r * 9 + c] > px[r * 9 + c + 1])
+    return h
+
+
+def norm_title(t):
+    t = re.sub(r"[^a-zа-яё0-9 ]", " ", (t or "").lower().replace("ё", "е"))
+    return " ".join(w for w in t.split() if len(w) > 1)
+
+
+_CATALOG = None
+
+
+def catalog():
+    """Товары, уже опубликованные в канале (из products.js сайта) + хэши их фото."""
+    global _CATALOG
+    if _CATALOG is not None:
+        return _CATALOG
+    _CATALOG = []
+    try:
+        src = open(os.path.join(ROOT, "products.js"), encoding="utf-8").read()
+        prods = json.loads(re.search(r"window\.PRODUCTS\s*=\s*(\[.*\]);", src, re.S).group(1))
+    except Exception as e:  # noqa: BLE001
+        print("  ! каталог:", e, file=sys.stderr)
+        return _CATALOG
+    for p in prods:
+        hs = []
+        for rel in p.get("i", [])[:2]:
+            try:
+                with open(os.path.join(ROOT, rel), "rb") as f:
+                    h = dhash(f.read())
+                if h is not None:
+                    hs.append(h)
+            except OSError:
+                pass
+        _CATALOG.append({"title": p["t"], "n": norm_title(p["t"]), "price": p.get("p"), "id": p["id"], "h": hs})
+    return _CATALOG
+
+
+def hd(a, b):
+    return bin(a ^ b).count("1")
+
+
+def find_dup(st, hashes, title, skip_id=None):
+    """(причина, название, ссылка) если товар уже был; иначе None."""
+    ch = CHANNEL.lstrip("@")
+    for h in hashes:
+        for p in catalog():
+            if any(hd(h, x) <= DUP_DISTANCE for x in p["h"]):
+                return "уже есть в канале", p["title"], f"https://t.me/{ch}/{p['id']}"
+        for d in st["drafts"].values():
+            if d["id"] == skip_id or not d.get("h"):
+                continue
+            if any(hd(h, x) <= DUP_DISTANCE for x in d["h"]):
+                reason = {"published": "уже опубликован", "skipped": "вы его уже пропускали",
+                          "new": "уже ждёт решения"}[d["status"]]
+                link = f"https://t.me/{ch}/{d['post']}" if d.get("post") else None
+                return reason, first_line(d["text"]), link
+    return None
+
+
+def similar_titles(title, limit=2):
+    n = norm_title(title)
+    if len(n) < 4:
+        return []
+    out = []
+    for p in catalog():
+        r = difflib.SequenceMatcher(None, n, p["n"]).ratio()
+        if r >= 0.72:
+            out.append((r, p))
+    out.sort(key=lambda x: -x[0])
+    return [p for _, p in out[:limit]]
+
+
+def first_line(t):
+    return (t or "").strip().split("\n")[0][:60]
 
 
 def fmt(v):
@@ -247,7 +381,9 @@ def keyboard(d):
     rows = []
     base = d.get("opt") or d.get("retail")
     pr = []
-    if d.get("retail") and d.get("opt"):
+    if d.get("sug"):
+        pr.append({"text": f"💡 {fmt(d['sug'])}", "callback_data": f"p:{d['id']}:{d['sug']}"})
+    if d.get("retail") and d.get("opt") and d["retail"] != d.get("sug"):
         pr.append({"text": f"= рознице {fmt(d['retail'])}", "callback_data": f"p:{d['id']}:{d['retail']}"})
     if base:
         for m in MARKUPS:
@@ -275,6 +411,15 @@ def control_text(d):
     if info:
         head += "У поставщика: " + ", ".join(info) + "\n"
     head += f"Ваша цена: <b>{fmt(d['price']) if d.get('price') else 'не указана — выберите ниже'}</b>\n"
+    head += profit_line(d)
+    if d.get("why"):
+        head += f"💡 Предложил {fmt(d['sug'])}: {e(d['why'])}\n"
+    if not d.get("opt"):
+        head += "<i>Знаете закупку? Ответьте «опт 600» — пересчитаю цену и прибыль.</i>\n"
+    for p in d.get("sim", []):
+        head += f"🔎 У вас похожий: «{e(p['title'])}»" + (f" — {fmt(p['price'])}" if p.get('price') else '') + "\n"
+    if d.get("dup"):
+        head += f"⚠️ <b>Возможно, повтор</b>: {e(d['dup'])}\n"
     head += "\n<i>Так пост будет выглядеть в канале:</i>\n"
     body = f"<blockquote>{e(caption(d)) or '(пусто)'}</blockquote>"
     tail = ("\n\nЧтобы поменять цену или текст — нажмите кнопку или просто ответьте на это "
@@ -291,7 +436,7 @@ def send_draft(st, d):
             if ph.get("file_id"):
                 media.append({"type": "photo", "media": ph["file_id"]})
             else:
-                data = safe(fetch, ph["url"], True)
+                data = IMG_CACHE.get(ph["url"]) or safe(fetch, ph["url"], True)
                 if not data:
                     continue
                 files[f"p{i}"] = data
@@ -319,16 +464,34 @@ def refresh(st, d, note=None):
          parse_mode="HTML", disable_web_page_preview=True, reply_markup=kb)
 
 
-def new_draft(st, text, photos, src=None):
+def new_draft(st, text, photos, src=None, hashes=None, dup=None):
     did = str(st["next"])
     st["next"] += 1
     opt, retail = find_prices(text)
-    price = retail if retail else (round_price(opt * 1.3) if opt else None)
-    d = {"id": did, "src": src, "text": clean_text(text), "opt": opt, "retail": retail,
-         "price": price, "photos": photos, "status": "new", "t": int(time.time())}
+    sug, why = suggest(opt, retail)
+    body = clean_text(text)
+    d = {"id": did, "src": src, "text": body, "opt": opt, "retail": retail,
+         "price": sug, "sug": sug, "why": why, "photos": photos, "status": "new",
+         "t": int(time.time()), "h": hashes or [], "dup": dup,
+         "sim": [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(body))]}
     st["drafts"][did] = d
     send_draft(st, d)
     return d
+
+
+def tg_photo_hash(file_id):
+    f = safe(api, "getFile", file_id=file_id)
+    if not isinstance(f, dict) or not f.get("file_path"):
+        return None
+    data = safe(fetch, f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", True)
+    return dhash(data) if data else None
+
+
+def draft_from_forward(st, text, photos, src):
+    hs = [h for h in (tg_photo_hash(p["file_id"]) for p in photos[:2]) if h is not None]
+    dup = find_dup(st, hs, first_line(clean_text(text)))
+    note = f"{dup[0]} — «{dup[1]}»" + (f" ({dup[2]})" if dup and dup[2] else "") if dup else None
+    return new_draft(st, text, photos, src, hs, note)
 
 
 def publish(st, d):
@@ -441,6 +604,15 @@ def handle_message(st, msg):
         else:
             d = draft_by_ctrl(st, reply["message_id"])
         if d and d["status"] == "new":
+            mo = re.match(r"^\s*(опт|закуп\w*)\s*:?\s*(\d[\d\s]*)", text, re.I)
+            if mo:
+                d["opt"] = int(re.sub(r"\D", "", mo.group(2)))
+                d["sug"], d["why"] = suggest(d["opt"], d.get("retail"))
+                d["price"] = d["sug"]
+                refresh(st, d)
+                safe(api, "sendMessage", chat_id=st["owner"], disable_notification=True,
+                     text=f"Закупка {fmt(d['opt'])} — предлагаю {fmt(d['price'])} 👆")
+                return
             digits = re.sub(r"[\s₽рруб.]", "", text, flags=re.I)
             if kind != "text" and digits.isdigit():
                 d["price"] = int(digits)
@@ -464,7 +636,7 @@ def handle_message(st, msg):
             a["src"] = a["src"] or fwd_src(msg)
             a["t"] = time.time()
         else:
-            new_draft(st, text, [photo], fwd_src(msg))
+            draft_from_forward(st, text, [photo], fwd_src(msg))
         return
 
     if text.startswith("/list"):
@@ -493,7 +665,7 @@ def flush_albums(st, force=False):
     for gid, a in list(st["albums"].items()):
         if force or time.time() - a["t"] > 3:
             del st["albums"][gid]
-            new_draft(st, a["text"], a["photos"], a["src"])
+            draft_from_forward(st, a["text"], a["photos"], a["src"])
 
 
 def poll(st, seconds):
@@ -517,6 +689,7 @@ def poll(st, seconds):
 
 
 # ---------- каналы поставщиков ----------
+DUPS = []
 def check_sources(st):
     if not st["owner"]:
         return
@@ -535,10 +708,34 @@ def check_sources(st):
             new = [p for p in cand if p["id"] > last]
         if posts:
             st["seen"][key] = max([p["id"] for p in posts] + [last or 0])
+        sent = 0
         for p in new[-10:]:
-            safe(new_draft, st, p["text"], [{"url": u} for u in p["imgs"]], f"{p['chan']}/{p['id']}")
+            hs = []
+            for u in p["imgs"][:2]:
+                data = safe(fetch, u, True)
+                if data:
+                    IMG_CACHE[u] = data
+                    h = dhash(data)
+                    if h is not None:
+                        hs.append(h)
+            dup = find_dup(st, hs, "")
+            if dup:
+                DUPS.append((dup, f"{p['chan']}/{p['id']}"))
+                continue
+            safe(new_draft, st, p["text"], [{"url": u} for u in p["imgs"]], f"{p['chan']}/{p['id']}", hs)
+            IMG_CACHE.clear()
+            sent += 1
             save_state(st)
-        print(f"  {name}: новых товаров {len(new)}")
+        print(f"  {name}: новых товаров {len(new)}, отправлено {sent}")
+    if DUPS:
+        lines = []
+        for (reason, title, link), src in DUPS[:15]:
+            t = html.escape(title or "товар")
+            t = f'<a href="{link}">{t}</a>' if link else t
+            lines.append(f"• {t} — {reason} (<a href=\"https://t.me/{src}\">у поставщика</a>)")
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
+             disable_notification=True, text="🔁 Не стал присылать повторы:\n" + "\n".join(lines))
+        DUPS.clear()
 
 
 def trigger_site_update():
