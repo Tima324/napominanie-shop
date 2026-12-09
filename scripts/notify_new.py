@@ -20,7 +20,10 @@ def products():
     a = s.index("window.PRODUCTS = ") + len("window.PRODUCTS = ")
     return json.loads(s[a:s.rindex("]") + 1])
 
-old = set(open(sys.argv[1]).read().split())
+if sys.argv[1] == "--test":
+    P = products(); old = {str(p["id"]) for p in P[1:]}
+else:
+    old = set(open(sys.argv[1]).read().split())
 new = [p for p in products() if str(p["id"]) not in old]
 if not old or not new:
     sys.exit(f"новых товаров для уведомления нет ({len(new)})")
