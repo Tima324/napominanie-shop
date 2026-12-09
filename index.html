@@ -66,11 +66,14 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdr
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .hero p.lead{font-size:18px;line-height:1.55;color:var(--lead);margin:0 0 26px;max-width:520px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.hero .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;max-width:520px;border:1px solid rgba(243,213,143,.22);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(4px);overflow:hidden}
-.hero .facts div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 8px}
-.hero .facts div+div{border-left:1px solid rgba(243,213,143,.16)}
-.hero .facts b{font-family:Georgia,serif;font-weight:normal;font-size:30px;line-height:1;color:var(--gold2)}
-.hero .facts span{font-size:12px;line-height:1.35;color:var(--soft)}
+.quote{position:relative;margin:30px 0 0;max-width:520px;padding:22px 22px 16px 58px;border:1px solid rgba(243,213,143,.22);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(4px);cursor:pointer}
+.quote .qmark{position:absolute;left:18px;top:14px;font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--gold2)}
+.quote blockquote{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.45;color:#fff;min-height:4.35em;transition:opacity .5s}
+.quote figcaption{margin-top:8px;font-size:13px;color:var(--gold2);transition:opacity .5s}
+.quote.fade blockquote,.quote.fade figcaption{opacity:0}
+.qdots{display:flex;gap:6px;margin-top:12px}
+.qdots i{width:6px;height:6px;border-radius:50%;background:rgba(243,213,143,.3);transition:.3s}
+.qdots i.on{background:var(--gold2);width:18px;border-radius:3px}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-2deg)}
 .mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px solid rgba(240,207,134,.35)}
 .mosaic img:nth-child(2){transform:translateY(26px)}
@@ -358,11 +361,12 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
         <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
         <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
       </div>
-      <div class="facts">
-        <div><b id="factCount">200+</b><span>товаров<br>в каталоге</span></div>
-        <div><b>РФ</b><span>доставка<br>по всей России</span></div>
-        <div><b>2</b><span>города:<br>Хасавюрт, Астрахань</span></div>
-      </div>
+      <figure class="quote" id="quote" aria-live="polite">
+        <span class="qmark">❝</span>
+        <blockquote id="qText"></blockquote>
+        <figcaption id="qSrc"></figcaption>
+        <div class="qdots" id="qDots"></div>
+      </figure>
     </div>
     <div class="mosaic" id="mosaic"></div>
   </div>
@@ -588,7 +592,6 @@ const CONFIG = {
   document.querySelectorAll('.js-wanum').forEach(e => e.textContent = waPretty || '—');
   try { if (!localStorage.getItem('cookieOk')) $('#cookie').hidden = false; } catch (e) {}
   $('#cookieOk').onclick = () => { $('#cookie').hidden = true; try { localStorage.setItem('cookieOk', '1'); } catch (e) {} };
-  $('#factCount').textContent = P.length;
 
   // hero mosaic
   const heroIds = [4503, 4368, 4471, 3744];
@@ -911,6 +914,26 @@ const CONFIG = {
   if (m) { const p = P.find(x => x.id == m[1]); if (p) { history.replaceState(null, '', location.pathname); history.pushState({}, '', '#p' + p.id); open(p, false); } }
   const mc = location.hash.match(/^#cat-(\w+)/);
   if (mc) { const b = document.querySelector(`.chip[data-c="${mc[1]}"]`); if (b) { b.click(); history.replaceState(null, '', location.pathname); setTimeout(() => document.querySelector('.catalog').scrollIntoView(), 50); } }
+})();
+
+(function(){
+  const Q=[
+    ['Напоминай, ведь напоминание приносит пользу верующим.','Коран, 51:55'],
+    ['Разве не поминанием Аллаха утешаются сердца?','Коран, 13:28'],
+    ['Обменивайтесь подарками — и будете любить друг друга.','Хадис, аль-Бухари, «аль-Адаб аль-муфрад»'],
+    ['Поистине, Аллах прекрасен и любит прекрасное.','Хадис, Муслим'],
+    ['Поистине, за тягостью — облегчение.','Коран, 94:6'],
+    ['Лучший из вас — тот, кто лучше всех к своей семье.','Хадис, ат-Тирмизи']
+  ];
+  const box=document.getElementById('quote'); if(!box) return;
+  const t=document.getElementById('qText'), c=document.getElementById('qSrc'), d=document.getElementById('qDots');
+  d.innerHTML=Q.map(()=>'<i></i>').join('');
+  let k=Math.floor(Math.random()*Q.length), timer;
+  const show=n=>{k=(n+Q.length)%Q.length;t.textContent=Q[k][0];c.textContent=Q[k][1];[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));};
+  const next=()=>{box.classList.add('fade');setTimeout(()=>{show(k+1);box.classList.remove('fade');},500);};
+  const run=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(next,8000);};
+  box.addEventListener('click',()=>{next();run();});
+  show(k); run();
 })();
 </script>
 </body>
