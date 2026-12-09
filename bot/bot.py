@@ -861,6 +861,14 @@ def vk_check():
         m = str(e)
         ok = " 100 " in m or "empty" in m.lower()
         out.append("✅ Стена: доступ есть." if ok else f"⚠️ Стена: {html.escape(m[:160])}")
+    # пустой товар: ничего не создаёт, но показывает, можно ли добавлять в «Товары»
+    try:
+        vk("market.add", owner_id=-g["id"])
+        out.append("✅ Раздел «Товары»: доступ есть.")
+    except Exception as e:  # noqa: BLE001
+        m = str(e)
+        ok = " 100 " in m
+        out.append("✅ Раздел «Товары»: доступ есть." if ok else f"⚠️ Раздел «Товары»: {html.escape(m[:120])}")
     try:
         vk("photos.getWallUploadServer", group_id=g["id"])
         out.append("✅ Фото на стену: доступно.")
