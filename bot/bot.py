@@ -578,19 +578,40 @@ def vk_text(d):
             f"Telegram-канал: t.me/{CHANNEL.lstrip('@')}")
 
 
+def vk_upload(url, data):
+    body, ctype = multipart({}, {"photo": data})
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
 def vk_photos(gid, d):
-    """Загружает фото товара на стену группы. Возвращает вложения photo<owner>_<id>."""
-    att = []
-    srv = vk("photos.getWallUploadServer", group_id=gid)
+    """Загружает фото товара в VK. Возвращает вложения photo<owner>_<id>[_<key>].
+    Ключ сообщества не умеет грузить фото на стену, поэтому при отказе
+    используем загрузку «для сообщений» — такие фото тоже можно приложить к посту."""
+    files = []
     for p in (d.get("photos") or [])[:6]:
         f = api("getFile", file_id=p["file_id"])
-        data = fetch(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", True)
-        body, ctype = multipart({}, {"photo": data})
-        req = urllib.request.Request(srv["upload_url"], data=body, headers={"Content-Type": ctype})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            up = json.loads(r.read())
-        saved = vk("photos.saveWallPhoto", group_id=gid, photo=up["photo"], server=up["server"], hash=up["hash"])
-        att.append(f"photo{saved[0]['owner_id']}_{saved[0]['id']}")
+        files.append(fetch(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", True))
+    if not files:
+        return []
+    att = []
+    try:
+        srv = vk("photos.getWallUploadServer", group_id=gid)
+        for data in files:
+            up = vk_upload(srv["upload_url"], data)
+            sv = vk("photos.saveWallPhoto", group_id=gid, photo=up["photo"], server=up["server"], hash=up["hash"])[0]
+            att.append(f"photo{sv['owner_id']}_{sv['id']}")
+        return att
+    except VkError as e:
+        if " 27 " not in str(e) and " 15 " not in str(e):
+            raise
+    srv = vk("photos.getMessagesUploadServer", peer_id=0)
+    for data in files:
+        up = vk_upload(srv["upload_url"], data)
+        sv = vk("photos.saveMessagesPhoto", photo=up["photo"], server=up["server"], hash=up["hash"])[0]
+        key = f"_{sv['access_key']}" if sv.get("access_key") else ""
+        att.append(f"photo{sv['owner_id']}_{sv['id']}{key}")
     return att
 
 
@@ -628,11 +649,23 @@ def vk_check():
     except Exception as e:  # noqa: BLE001
         return f"⚠️ VK: ключ не работает — {html.escape(str(e)[:200])}"
     out = [f"✅ VK подключён: группа «{html.escape(g.get('name', ''))}» (vk.com/{g.get('screen_name', '')})"]
+    # пустой пост: ничего не публикует, но показывает, есть ли право на стену
+    try:
+        vk("wall.post", owner_id=-g["id"], from_group=1)
+        out.append("✅ Стена: доступ есть.")
+    except Exception as e:  # noqa: BLE001
+        m = str(e)
+        ok = " 100 " in m or "empty" in m.lower()
+        out.append("✅ Стена: доступ есть." if ok else f"⚠️ Стена: {html.escape(m[:160])}")
     try:
         vk("photos.getWallUploadServer", group_id=g["id"])
-        out.append("✅ Загрузка фото на стену доступна.")
+        out.append("✅ Фото на стену: доступно.")
     except Exception as e:  # noqa: BLE001
-        out.append(f"⚠️ Загрузка фото: {html.escape(str(e)[:200])}")
+        try:
+            vk("photos.getMessagesUploadServer", peer_id=0)
+            out.append("✅ Фото: загружу обходным путём.")
+        except Exception as e2:  # noqa: BLE001
+            out.append(f"⚠️ Фото: {html.escape(str(e)[:120])}; обход: {html.escape(str(e2)[:120])}")
     return "\n".join(out)
 
 
