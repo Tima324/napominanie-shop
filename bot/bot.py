@@ -67,6 +67,7 @@ STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "st
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
 VK_TOKEN = re.sub(r"\s+", "", os.environ.get("VK_TOKEN", ""))
 VK_V = "5.199"
+VK_POST = False      # публиковать товары на стену VK (выключено по просьбе владельца)
 UA = "Mozilla/5.0 (compatible; napominanie-shop-bot)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG_CACHE = {}
@@ -637,7 +638,7 @@ def vk_photos(gid, d):
 def vk_publish(st, d, retry=False):
     """Публикует товар в группу VK. Возвращает строку для отчёта владельцу.
     Если фото не загрузились — товар ставится в очередь и публикуется позже."""
-    if not VK_TOKEN:
+    if not VK_TOKEN or not VK_POST:
         return None
     try:
         g = vk_group()
@@ -672,6 +673,9 @@ def vk_publish(st, d, retry=False):
 
 def vk_retry(st):
     """Повторяет публикацию в VK для товаров из очереди."""
+    if not VK_POST:
+        st.pop("vk_queue", None)
+        return
     for did in list(st.get("vk_queue", {})):
         d = st["drafts"].get(did)
         if not d or d.get("vk") or d.get("status") != "published":
