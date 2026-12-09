@@ -344,6 +344,21 @@ def fmt(v):
     return f"{v:,}".replace(",", " ") + " ₽"
 
 
+def caption_html(d):
+    """Как в канале магазина: название жирным, подписи «Длина:», «Цена:» жирным."""
+    lines = caption(d).split("\n")
+    out = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^([А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z .()-]{0,30}):\s*(.*)$", l)
+        if m:
+            out.append(f"<b>{html.escape(m.group(1))}:</b> {html.escape(m.group(2))}")
+        elif i == 0:
+            out.append(f"<b>{html.escape(l)}</b>")
+        else:
+            out.append(html.escape(l))
+    return "\n".join(out)
+
+
 def caption(d):
     t = d["text"].strip()
     return (t + "\n" if t else "") + (f"Цена: {fmt(d['price'])}" if d.get("price") else "")
@@ -500,11 +515,14 @@ def publish(st, d):
         cap = cap[:1000].rsplit("\n", 1)[0] + "\n" + f"Цена: {fmt(d['price'])}"
     if d.get("photos"):
         media = [{"type": "photo", "media": p["file_id"]} for p in d["photos"][:10]]
-        media[0]["caption"] = cap
+        media[0]["caption"] = caption_html(d) if len(caption(d)) <= 1024 else cap
+        media[0]["parse_mode"] = "HTML" if len(caption(d)) <= 1024 else None
+        if not media[0]["parse_mode"]:
+            del media[0]["parse_mode"]
         res = api("sendMediaGroup", chat_id=CHANNEL, media=media)
         mid = res[0]["message_id"]
     else:
-        mid = api("sendMessage", chat_id=CHANNEL, text=cap)["message_id"]
+        mid = api("sendMessage", chat_id=CHANNEL, text=caption_html(d), parse_mode="HTML")["message_id"]
     d["status"] = "published"
     d["post"] = mid
     ch = CHANNEL.lstrip("@")
