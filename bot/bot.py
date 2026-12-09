@@ -674,7 +674,7 @@ def review_kb(key, r, state="new"):
     if state == "new":
         row = [{"text": "🗑 Удалить", "callback_data": f"rdl:{key}"}]
         if int(r.get("stars") or 5) >= 4:
-            row.insert(0, {"text": "✅ Опубликовать на сайте", "callback_data": f"rok:{key}"})
+            row.insert(0, {"text": "✅ Опубликовать", "callback_data": f"rok:{key}"})
         return {"inline_keyboard": [row]}
     if state == "ok":
         return {"inline_keyboard": [[{"text": "🗑 Убрать с сайта", "callback_data": f"rrm:{key}"}]]}
