@@ -195,17 +195,37 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-t
 .btn-line{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .btn-line.on{background:var(--gold);border-color:var(--gold);color:#2a1e08}
 /* reviews */
-.reviews{padding:50px 0 10px}
-.reviews .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.reviews h2{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:0}
-.reviews .arrows{display:flex;gap:8px}
-.reviews .arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
-.rscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.rv{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.rv img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--ph)}
-.rv .tx{padding:12px 14px;font-size:14px;line-height:1.45;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.rv .ft{padding:0 14px 12px;margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.rv .ft a{color:var(--tg);text-decoration:none;padding:8px 0;margin:-8px 0}
+.reviews{position:relative;overflow:hidden;margin-top:40px;padding:56px 0 44px;color:#fbf3ea;
+  background:radial-gradient(120% 90% at 15% 0%,#8c2342 0%,#5c1228 40%,#24090f 100%)}
+.reviews::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23f3d58f' stroke-width='1.1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E")}
+.reviews .wrap{position:relative}
+.reviews .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.reviews .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f3d58f;margin-bottom:8px}
+.reviews h2{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin:0;color:#fff}
+.reviews .sub{margin:8px 0 0;color:rgba(251,243,234,.75);font-size:15px}
+.reviews .arrows{display:flex;gap:8px;flex:none}
+.reviews .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,213,143,.45);background:rgba(255,255,255,.06);font-size:22px;cursor:pointer;color:#f3d58f}
+.reviews .arrows button:hover{background:rgba(243,213,143,.16)}
+.rscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(243,213,143,.4) transparent}
+.rv{scroll-snap-align:start;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(243,213,143,.28);
+  box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.rv .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#12070a;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.rv .ph .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.2)}
+.rv .ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.rv .tag{position:absolute;top:12px;left:12px;z-index:1;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:#3a1220;
+  background:linear-gradient(100deg,#d9a94f,#f6dc9a 55%,#e5bd6c);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.rv .body{padding:14px 16px 4px}
+.rv .stars{color:#f3d58f;letter-spacing:2px;font-size:15px}
+.rv .tx{margin-top:6px;font-size:14.5px;line-height:1.45;color:rgba(251,243,234,.88);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rv .ft{padding:10px 16px 14px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(251,243,234,.6)}
+.rv .ft a{color:#f3d58f;text-decoration:none;padding:8px 0;margin:-8px 0}
+.rbox{position:fixed;inset:0;z-index:80;background:rgba(10,4,6,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.rbox[hidden]{display:none}
+.rbox img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.rbox button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
+@media (max-width:600px){.reviews h2{font-size:26px}.reviews .arrows{display:none}.rscroll{grid-auto-columns:78%}}
 /* delivery */
 .deliv{padding:50px 0}
 .deliv h2{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:0 0 22px;text-align:center}
@@ -342,12 +362,17 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
 <section class="reviews" id="reviews" hidden>
   <div class="wrap">
     <div class="head">
-      <h2>Отзывы и заказы клиентов</h2>
+      <div>
+        <div class="kicker">★ Отзывы покупателей</div>
+        <h2>Что говорят наши клиенты</h2>
+        <p class="sub" id="rSub">Настоящие сообщения и фото от тех, кто уже получил заказ</p>
+      </div>
       <div class="arrows"><button id="rPrev" aria-label="Назад">‹</button><button id="rNext" aria-label="Вперёд">›</button></div>
     </div>
     <div class="rscroll" id="rList"></div>
   </div>
 </section>
+<div class="rbox" id="rBox" hidden><button aria-label="Закрыть">×</button><img alt="Отзыв клиента"></div>
 
 <section class="deliv" id="delivery">
   <div class="wrap">
@@ -730,12 +755,23 @@ const CONFIG = {
   if (R.length) {
     $('#reviews').hidden = false;
     const dfmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
-    $('#rList').innerHTML = R.map(r => `
+    const kind = r => /заказ|забира|отправк/i.test(r.d) && !/отзыв/i.test(r.d) ? '📦 Заказ клиента' : '⭐ Отзыв';
+    const clean = t => (t || '').replace(/^\s*(отзыв|заказ)\s+клиент\S*/i, '').split('\n').filter(l => /[a-zа-яё]/i.test(l)).join('\n').trim();
+    $('#rSub').textContent = `${R.length} ${R.length % 10 === 1 && R.length % 100 !== 11 ? 'отзыв' : (R.length % 10 >= 2 && R.length % 10 <= 4 && (R.length % 100 < 10 || R.length % 100 >= 20)) ? 'отзыва' : 'отзывов'} и фото от тех, кто уже получил заказ`;
+    $('#rList').innerHTML = R.map((r, k) => `
       <article class="rv">
-        <img src="${r.i[0]}" alt="Фото отзыва" loading="lazy">
-        <div class="tx">${esc(r.d)}</div>
+        <button class="ph" data-k="${k}" aria-label="Открыть фото отзыва">
+          <span class="bg" style="background-image:url('${r.i[0]}')"></span>
+          <span class="tag">${kind(r)}</span>
+          <img src="${r.i[0]}" alt="Отзыв клиента" loading="lazy">
+        </button>
+        <div class="body"><div class="stars">★★★★★</div>${clean(r.d) ? `<div class="tx">${esc(clean(r.d))}</div>` : ''}</div>
         <div class="ft"><span>${dfmt(r.dt)}</span><a href="https://t.me/${CONFIG.channel}/${r.id}" target="_blank" rel="noopener">В Telegram →</a></div>
       </article>`).join('');
+    const box = $('#rBox');
+    $('#rList').addEventListener('click', e => { const b = e.target.closest('.ph'); if (!b) return; box.querySelector('img').src = R[b.dataset.k].i[0]; box.hidden = false; });
+    box.addEventListener('click', e => { if (e.target.tagName !== 'IMG') box.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
     const step = d => { const el = $('#rList'); el.scrollBy({ left: d * (el.firstElementChild.offsetWidth + 14), behavior: 'smooth' }); };
     $('#rPrev').onclick = () => step(-1); $('#rNext').onclick = () => step(1);
   }
