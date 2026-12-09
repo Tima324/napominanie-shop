@@ -66,9 +66,11 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdr
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .hero p.lead{font-size:18px;line-height:1.55;color:var(--lead);margin:0 0 26px;max-width:520px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.hero .facts{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:var(--soft);font-size:14px}
-.hero .facts div{display:flex;align-items:center;gap:7px}
-.hero .facts i{font-style:normal;color:var(--gold2)}
+.hero .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;max-width:520px;border:1px solid rgba(243,213,143,.22);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(4px);overflow:hidden}
+.hero .facts div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 8px}
+.hero .facts div+div{border-left:1px solid rgba(243,213,143,.16)}
+.hero .facts b{font-family:Georgia,serif;font-weight:normal;font-size:30px;line-height:1;color:var(--gold2)}
+.hero .facts span{font-size:12px;line-height:1.35;color:var(--soft)}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-2deg)}
 .mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px solid rgba(240,207,134,.35)}
 .mosaic img:nth-child(2){transform:translateY(26px)}
@@ -281,11 +283,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-t
 footer .copy a{color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;pointer-events:none;width:max-content;background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s,opacity .25s,visibility .25s;font-size:14px;max-width:min(90vw,420px);text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
-.float-cta{position:fixed;right:16px;bottom:80px;z-index:30;display:flex;flex-direction:column;gap:10px}
-.float-cta a{width:54px;height:54px;border-radius:50%;padding:0;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.float-cta svg{width:26px;height:26px}
-@media (max-width:520px){.float-cta a{width:48px;height:48px}.float-cta svg{width:23px;height:23px}}
-
+@media (max-width:520px){
 /* look */
 .hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f3d58f' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;opacity:.09}
 .hero{background:radial-gradient(ellipse at 80% 15%,var(--glow1),transparent 50%),radial-gradient(ellipse at 5% 95%,var(--glow2),transparent 60%),linear-gradient(160deg,var(--night) 35%,var(--night2))}
@@ -361,9 +359,9 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
         <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
       </div>
       <div class="facts">
-        <div><i>✦</i> <span id="factCount">200+ товаров</span></div>
-        <div><i>✦</i> Отправка по всей России</div>
-        <div><i>✦</i> Хасавюрт и Астрахань</div>
+        <div><b id="factCount">200+</b><span>товаров<br>в каталоге</span></div>
+        <div><b>РФ</b><span>доставка<br>по всей России</span></div>
+        <div><b>2</b><span>города:<br>Хасавюрт, Астрахань</span></div>
       </div>
     </div>
     <div class="mosaic" id="mosaic"></div>
@@ -497,10 +495,6 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
   </div>
 </footer>
 
-<div class="float-cta">
-  <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-  <a class="btn btn-tg js-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
-</div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -594,7 +588,7 @@ const CONFIG = {
   document.querySelectorAll('.js-wanum').forEach(e => e.textContent = waPretty || '—');
   try { if (!localStorage.getItem('cookieOk')) $('#cookie').hidden = false; } catch (e) {}
   $('#cookieOk').onclick = () => { $('#cookie').hidden = true; try { localStorage.setItem('cookieOk', '1'); } catch (e) {} };
-  $('#factCount').textContent = P.length + ' товаров в каталоге';
+  $('#factCount').textContent = P.length;
 
   // hero mosaic
   const heroIds = [4503, 4368, 4471, 3744];
