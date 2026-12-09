@@ -47,3 +47,10 @@ jobs:
           path: bot/state.json
           key: bot-state-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # расписание GitHub срабатывает ненадёжно, поэтому бот сам запускает
+      # следующий круг. Чтобы остановить: создайте в репозитории файл bot/STOP
+      - name: Запустить следующий круг
+        if: always() && hashFiles('bot/STOP') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run bot.yml --ref main -R ${{ github.repository }}
