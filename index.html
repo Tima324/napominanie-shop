@@ -66,14 +66,15 @@ header.top{position:sticky;top:0;z-index:20;background:var(--hdr);-webkit-backdr
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .hero p.lead{font-size:18px;line-height:1.55;color:var(--lead);margin:0 0 26px;max-width:520px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.quote{position:relative;margin:30px 0 0;max-width:520px;padding:22px 22px 16px 58px;border:1px solid rgba(243,213,143,.22);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(4px);cursor:pointer}
-.quote .qmark{position:absolute;left:18px;top:14px;font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--gold2)}
-.quote blockquote{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.45;color:#fff;min-height:4.35em;transition:opacity .5s}
-.quote figcaption{margin-top:8px;font-size:13px;color:var(--gold2);transition:opacity .5s}
-.quote.fade blockquote,.quote.fade figcaption{opacity:0}
-.qdots{display:flex;gap:6px;margin-top:12px}
-.qdots i{width:6px;height:6px;border-radius:50%;background:rgba(243,213,143,.3);transition:.3s}
-.qdots i.on{background:var(--gold2);width:18px;border-radius:3px}
+.quote{position:relative;overflow:hidden;margin:30px 0 0;max-width:520px;padding:20px 22px 18px 58px;border:1px solid rgba(243,213,143,.35);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(243,213,143,.07));backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(243,213,143,.12),inset 0 1px 0 rgba(255,255,255,.18)}
+.quote::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:qsheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes qsheen{0%,55%{left:-60%}100%{left:130%}}
+.quote .qmark{position:absolute;left:18px;top:16px;font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--gold2);filter:drop-shadow(0 0 8px rgba(243,213,143,.6))}
+.quote .qlabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,213,143,.75);margin-bottom:8px}
+.quote blockquote{margin:0;font-family:Georgia,serif;font-size:19px;line-height:1.45;background:linear-gradient(100deg,#fff 0%,#fff 35%,#f6dc9c 45%,#fff8e6 50%,#f3d58f 55%,#fff 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qshine 5s linear infinite;filter:drop-shadow(0 0 10px rgba(243,213,143,.35))}
+.quote figcaption{margin-top:10px;font-size:13px;color:var(--gold2)}
+@keyframes qshine{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.quote::after,.quote blockquote{animation:none}}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-2deg)}
 .mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:2px solid rgba(240,207,134,.35)}
 .mosaic img:nth-child(2){transform:translateY(26px)}
@@ -361,11 +362,11 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
         <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
         <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
       </div>
-      <figure class="quote" id="quote" aria-live="polite">
+      <figure class="quote" id="quote">
         <span class="qmark">❝</span>
+        <div class="qlabel">✦ Цитата недели</div>
         <blockquote id="qText"></blockquote>
         <figcaption id="qSrc"></figcaption>
-        <div class="qdots" id="qDots"></div>
       </figure>
     </div>
     <div class="mosaic" id="mosaic"></div>
@@ -921,19 +922,28 @@ const CONFIG = {
     ['Напоминай, ведь напоминание приносит пользу верующим.','Коран, 51:55'],
     ['Разве не поминанием Аллаха утешаются сердца?','Коран, 13:28'],
     ['Обменивайтесь подарками — и будете любить друг друга.','Хадис, аль-Бухари, «аль-Адаб аль-муфрад»'],
-    ['Поистине, Аллах прекрасен и любит прекрасное.','Хадис, Муслим'],
     ['Поистине, за тягостью — облегчение.','Коран, 94:6'],
-    ['Лучший из вас — тот, кто лучше всех к своей семье.','Хадис, ат-Тирмизи']
+    ['Поистине, Аллах прекрасен и любит прекрасное.','Хадис, Муслим'],
+    ['Поминайте Меня, и Я буду помнить о вас.','Коран, 2:152'],
+    ['Улыбка твоему брату — милостыня.','Хадис, ат-Тирмизи'],
+    ['Поистине, Аллах — с терпеливыми.','Коран, 2:153'],
+    ['Лучший из вас — тот, кто лучше всех к своей семье.','Хадис, ат-Тирмизи'],
+    ['Я близок и отвечаю на мольбу молящегося, когда он взывает ко Мне.','Коран, 2:186'],
+    ['Доброе слово — милостыня.','Хадис, аль-Бухари и Муслим'],
+    ['Кто уповает на Аллаха, тому Он достаточен.','Коран, 65:3'],
+    ['Облегчайте и не затрудняйте, радуйте и не отталкивайте.','Хадис, аль-Бухари и Муслим'],
+    ['Аллах не возлагает на душу сверх её возможностей.','Коран, 2:286'],
+    ['Самые любимые Аллаху дела — постоянные, даже если их немного.','Хадис, аль-Бухари и Муслим'],
+    ['Если будете благодарны, Я непременно дам вам ещё больше.','Коран, 14:7'],
+    ['Не уверует никто из вас, пока не пожелает брату того же, чего желает себе.','Хадис, аль-Бухари и Муслим'],
+    ['Не отчаивайтесь в милости Аллаха.','Коран, 39:53'],
+    ['Обратитесь за помощью к терпению и молитве.','Коран, 2:45'],
+    ['Господь твой непременно одарит тебя, и ты будешь доволен.','Коран, 93:5']
   ];
-  const box=document.getElementById('quote'); if(!box) return;
-  const t=document.getElementById('qText'), c=document.getElementById('qSrc'), d=document.getElementById('qDots');
-  d.innerHTML=Q.map(()=>'<i></i>').join('');
-  let k=Math.floor(Math.random()*Q.length), timer;
-  const show=n=>{k=(n+Q.length)%Q.length;t.textContent=Q[k][0];c.textContent=Q[k][1];[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k));};
-  const next=()=>{box.classList.add('fade');setTimeout(()=>{show(k+1);box.classList.remove('fade');},500);};
-  const run=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(next,8000);};
-  box.addEventListener('click',()=>{next();run();});
-  show(k); run();
+  const t=document.getElementById('qText'); if(!t) return;
+  const wk=Math.floor((Date.now()/864e5+3)/7);   // меняется в ночь на понедельник
+  const q=Q[(wk-2971+Q.length*1000)%Q.length];
+  t.textContent=q[0]; document.getElementById('qSrc').textContent=q[1];
 })();
 </script>
 </body>
