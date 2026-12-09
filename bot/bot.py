@@ -1221,6 +1221,70 @@ def publish(st, d):
 
 
 # ---------- обработка сообщений ----------
+
+# ---------- статистика сайта ----------
+def msk_day(off=0):
+    return time.strftime("%Y-%m-%d", time.gmtime(time.time() + 3 * 3600 - off * 86400))
+
+
+def views_snapshot(st):
+    """Раз в день запоминаем общее число просмотров — чтобы считать «за сегодня / за неделю»."""
+    day = msk_day()
+    snap = st.setdefault("vsnap", {})
+    if day in snap:
+        return
+    v = fb("GET", "views") or {}
+    snap[day] = {"tot": sum(int(x) for x in v.values() if isinstance(x, (int, float))),
+                 "by": {k: int(x) for k, x in v.items() if isinstance(x, (int, float))}}
+    for k in sorted(snap)[:-40]:
+        del snap[k]
+
+
+def site_stats(st):
+    e = html.escape
+    v = fb("GET", "views") or {}
+    cat = {c["id"]: c for c in catalog()}
+    v = {int(k): int(x) for k, x in v.items() if str(k).isdigit() and int(k) in cat and isinstance(x, (int, float))}
+    tot = sum(v.values())
+    snap = st.get("vsnap", {})
+
+    def since(days):
+        base = snap.get(msk_day(days))
+        return None if not base else tot - sum(x for k, x in base["by"].items() if k.isdigit() and int(k) in cat)
+
+    def week_by():
+        base = snap.get(msk_day(7)) or (snap[min(snap)] if snap else None)
+        if not base:
+            return {}
+        return {k: x - int(base["by"].get(str(k), 0)) for k, x in v.items()}
+
+    subs = fb("GET", "subs?shallow=true") or {}
+    revs = fb("GET", "reviews?shallow=true") or {}
+    lines = ["📊 <b>Статистика сайта</b>\n",
+             f"👁 Просмотров товаров всего: <b>{tot}</b>"]
+    d0, d7 = since(0), since(7)
+    if d0 is not None and len(snap) >= 2:
+        lines.append(f"   сегодня: <b>{d0}</b>")
+    if d7 is not None:
+        lines.append(f"   за 7 дней: <b>{d7}</b>")
+    lines.append(f"📦 Товаров смотрели: <b>{len(v)}</b> из {len(cat)}")
+    lines.append(f"🔔 Подписаны на уведомления: <b>{len(subs)}</b>")
+    lines.append(f"⭐ Отзывов на сайте: <b>{len(revs)}</b>")
+    top = sorted(v.items(), key=lambda kv: -kv[1])[:10]
+    if top:
+        lines.append("\n🏆 <b>Самые просматриваемые:</b>")
+        for i, (pid, n) in enumerate(top, 1):
+            lines.append(f"{i}. <a href=\"https://napominanie-shop.ru/tovar/{pid}.html\">{e(cat[pid]['title'][:45])}</a> — {n}")
+    wk = sorted(((k, x) for k, x in week_by().items() if x > 0), key=lambda kv: -kv[1])[:5]
+    if wk and d7 is not None:
+        lines.append("\n🔥 <b>Популярно за неделю:</b>")
+        for pid, n in wk:
+            lines.append(f"• {e(cat[pid]['title'][:45])} — +{n}")
+    if not snap or len(snap) < 2:
+        lines.append("\n<i>«Сегодня» и «за неделю» начну считать с завтрашнего дня.</i>")
+    lines.append("\nПодробно по дням и источникам — в Яндекс Метрике.")
+    api("sendMessage", chat_id=st["owner"], text="\n".join(lines), parse_mode="HTML", disable_web_page_preview=True)
+
 HELP = ("Ассаляму алейкум! Я помогаю выкладывать товары в канал.\n\n"
         "• Сам слежу за каналами оптовиков и присылаю новые товары на проверку.\n"
         "• Перешлите мне пост из любого канала (даже закрытого) или пришлите фото с подписью — "
@@ -1377,6 +1441,9 @@ def handle_message(st, msg):
             "• <b>фото</b>, которые прислали клиенты.\n\n"
             "По каждому пришлю превью с кнопкой «Опубликовать отзыв». Закончить — /gotovo"))
         return
+    if text.startswith("/stat") or text.lower().strip() in ("статистика", "/статистика"):
+        safe(site_stats, st)
+        return
     if text.startswith("/sajt") or text.startswith("/site"):
         safe(list_site_reviews, st)
         return
@@ -1454,6 +1521,7 @@ def poll(st, seconds):
         if time.time() - st.get("_rev_check", 0) > 60:
             st["_rev_check"] = time.time()
             safe(check_site_reviews, st)
+            safe(views_snapshot, st)
         save_state(st)
     flush_albums(st, force=True)
 
