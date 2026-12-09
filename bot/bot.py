@@ -52,6 +52,11 @@ TIERS = [            # (закупка до, наценка)
     (10**9, 0.30),   # дороже — +30%
 ]
 MIN_PROFIT = 50      # не меньше стольких рублей прибыли с товара
+# Ежедневная подборка: товары поставщиков за последний месяц, которых нет в канале
+DIGEST_PER_DAY = 5   # сколько товаров присылать в подборке
+DIGEST_HOUR = 10     # во сколько (по Москве)
+DIGEST_DAYS = 30     # за сколько последних дней смотреть
+RAMADAN = ["2027-02-08", "2028-01-28", "2029-01-16", "2030-01-05", "2030-12-26"]  # перед Рамаданом — товары к нему выше
 DUP_DISTANCE = 6     # насколько похожими должны быть фото, чтобы считать товар повтором (0–64)
 
 _raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
@@ -121,8 +126,8 @@ def fetch(url, binary=False):
 
 
 # ---------- разбор постов поставщиков ----------
-def parse_channel(name):
-    page = fetch(f"https://t.me/s/{name}")
+def parse_channel(name, before=None):
+    page = fetch(f"https://t.me/s/{name}" + (f"?before={before}" if before else ""))
     posts = []
     for chunk in re.split(r'<div class="tgme_widget_message_wrap', page)[1:]:
         m = re.search(r'data-post="([^"/]+)/(\d+)"', chunk)
@@ -134,7 +139,9 @@ def parse_channel(name):
             text = re.sub(r"<br\s*/?>", "\n", txt.group(1))
             text = html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
         imgs = re.findall(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", chunk)
-        posts.append({"id": int(m.group(2)), "chan": m.group(1), "text": text, "imgs": imgs[:10]})
+        dt = re.search(r'<time[^>]*datetime="([^"]+)"', chunk)
+        posts.append({"id": int(m.group(2)), "chan": m.group(1), "text": text, "imgs": imgs[:10],
+                      "date": dt.group(1)[:10] if dt else ""})
     return posts
 
 
@@ -386,6 +393,7 @@ def load_state():
     st.setdefault("next", 1)
     st.setdefault("await", {})     # id подсказки -> [id черновика, "price"|"text"]
     st.setdefault("albums", {})    # пересланные альбомы, которые ещё собираются
+    st.setdefault("done_src", [])  # посты поставщиков, которые уже присылали или отсеяли
     return st
 
 
@@ -496,6 +504,8 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
          "sim": [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(body))]}
     d["sug"], d["why"] = suggest_for(d)
     d["price"] = d["sug"]
+    if src:
+        mark_done(st, src)
     st["drafts"][did] = d
     send_draft(st, d)
     return d
@@ -544,7 +554,8 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "• Перешлите мне пост из любого канала (даже закрытого) или пришлите фото с подписью — "
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
-        "Команды: /list — товары, ждущие решения.")
+        "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас")
 
 
 def is_owner(st, user):
@@ -664,6 +675,12 @@ def handle_message(st, msg):
             draft_from_forward(st, text, [photo], fwd_src(msg))
         return
 
+    if text.startswith("/more"):
+        safe(api, "sendMessage", chat_id=st["owner"], text="Ищу товары, которых у вас нет… 🔎")
+        n = daily_digest(st, force=True)
+        if not n:
+            safe(api, "sendMessage", chat_id=st["owner"], text="Новых товаров за месяц не нашёл — всё уже есть у вас или вы их пропустили 👍")
+        return
     if text.startswith("/list"):
         waiting = [d for d in st["drafts"].values() if d["status"] == "new"]
         if not waiting:
@@ -746,6 +763,7 @@ def check_sources(st):
             dup = find_dup(st, hs, "")
             if dup:
                 DUPS.append((dup, f"{p['chan']}/{p['id']}"))
+                mark_done(st, f"{p['chan']}/{p['id']}")
                 continue
             safe(new_draft, st, p["text"], [{"url": u} for u in p["imgs"]], f"{p['chan']}/{p['id']}", hs)
             IMG_CACHE.clear()
@@ -761,6 +779,135 @@ def check_sources(st):
         safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
              disable_notification=True, text="🔁 Не стал присылать повторы:\n" + "\n".join(lines))
         DUPS.clear()
+
+
+def mark_done(st, src):
+    if src not in st["done_src"]:
+        st["done_src"].append(src)
+        del st["done_src"][:-5000]
+
+
+def _uc():
+    """Функции разбора из скрипта каталога (категории, названия)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("uc", os.path.join(ROOT, "scripts", "update_catalog.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def category_weights():
+    """Какие категории у вас популярнее: по просмотрам на сайте, иначе по числу товаров."""
+    try:
+        src = open(os.path.join(ROOT, "products.js"), encoding="utf-8").read()
+        prods = json.loads(re.search(r"window\.PRODUCTS\s*=\s*(\[.*\]);", src, re.S).group(1))
+    except Exception:  # noqa: BLE001
+        return {}
+    cat = {str(p["id"]): p.get("c", "other") for p in prods}
+    w = {}
+    for c in cat.values():
+        w[c] = w.get(c, 0) + 1
+    try:
+        idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        db = re.search(r'firebase:\s*"([^"]+)"', idx).group(1).rstrip("/")
+        views = json.loads(fetch(db + "/views.json") or "null") or {}
+        for pid, n in views.items():
+            if pid in cat and isinstance(n, int):
+                w[cat[pid]] = w.get(cat[pid], 0) + n * 3
+    except Exception as e:  # noqa: BLE001
+        print("  ! просмотры:", e, file=sys.stderr)
+    top = max(w.values() or [1])
+    return {c: v / top for c, v in w.items()}
+
+
+def ramadan_soon(today):
+    import datetime as dt
+    for r in RAMADAN:
+        days = (dt.date.fromisoformat(r) - today).days
+        if -30 <= days <= 75:
+            return True
+    return False
+
+
+def daily_digest(st, force=False):
+    """Раз в день — подборка товаров за месяц, которых нет в канале. Возвращает число отправленных."""
+    import datetime as dt
+    if not st["owner"]:
+        return 0
+    now = dt.datetime.utcnow() + dt.timedelta(hours=3)
+    today = now.date().isoformat()
+    if not force and (now.hour < DIGEST_HOUR or st.get("digest_day") == today):
+        return 0
+    st["digest_day"] = today
+    cutoff = (now.date() - dt.timedelta(days=DIGEST_DAYS)).isoformat()
+    uc = _uc()
+    done = set(st["done_src"]) | {d.get("src") for d in st["drafts"].values()}
+    cands = []
+    for name in SOURCES:
+        before = None
+        for _ in range(15):
+            try:
+                posts = parse_channel(name, before)
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! {name}: {e}", file=sys.stderr)
+                break
+            if not posts:
+                break
+            for p in posts:
+                src = f"{p['chan']}/{p['id']}"
+                if p["date"] < cutoff or src in done or not p["imgs"] or not any(find_prices(p["text"])):
+                    continue
+                low = p["text"].lower()
+                if any(w in low for w in uc.EXCLUDE_WORDS):
+                    continue
+                p["src"] = src
+                cands.append(p)
+            before = min(x["id"] for x in posts)
+            if min(x["date"] for x in posts if x["date"]) < cutoff:
+                break
+            time.sleep(0.7)
+    if not cands:
+        save_state(st)
+        return 0
+    weights = category_weights()
+    boost = ramadan_soon(now.date())
+    for p in cands:
+        title = uc.make_title(p["text"]) or ""
+        p["cat"] = uc.category(title, p["text"])
+        age = (now.date() - dt.date.fromisoformat(p["date"])).days if p["date"] else DIGEST_DAYS
+        p["score"] = weights.get(p["cat"], 0.2) * 2 + (1 - age / DIGEST_DAYS) + (1.5 if boost and p["cat"] == "ramadan" else 0)
+    cands.sort(key=lambda p: -p["score"])
+    sent = 0
+    header = False
+    for p in cands:
+        if sent >= DIGEST_PER_DAY:
+            break
+        hs = []
+        for u in p["imgs"][:2]:
+            data = safe(fetch, u, True)
+            if data:
+                IMG_CACHE[u] = data
+                h = dhash(data)
+                if h is not None:
+                    hs.append(h)
+        if find_dup(st, hs, ""):
+            mark_done(st, p["src"])
+            IMG_CACHE.clear()
+            continue
+        if not header:
+            left = len(cands)
+            safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+                 text=f"📦 <b>Подборка дня</b> — товары поставщиков за последний месяц, которых нет в вашем канале.\n"
+                      f"Сначала — из категорий, которые у вас лучше смотрят"
+                      f"{' и к Рамадану' if boost else ''}. Ещё — командой /more.")
+            header = True
+        if safe(new_draft, st, p["text"], [{"url": u} for u in p["imgs"]], p["src"], hs):
+            sent += 1
+        IMG_CACHE.clear()
+        save_state(st)
+    save_state(st)
+    print(f"  подборка: кандидатов {len(cands)}, отправлено {sent}")
+    return sent
 
 
 def trigger_site_update():
@@ -803,6 +950,7 @@ def main():
     upgrade_drafts(st)
     poll(st, 1)                 # сначала разобрать накопившиеся нажатия
     check_sources(st)
+    daily_digest(st)
     save_state(st)
     if not st["owner"]:
         print(f"Владелец ещё не написал боту. Откройте t.me/{me['username']} и нажмите «Старт».")
