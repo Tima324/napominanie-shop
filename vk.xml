@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-09T14:37+03:00">
+<yml_catalog date="2026-12-09T15:48+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,135 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4552" available="true">
+<name>Флажки растяжка</name>
+<url>https://napominanie-shop.ru/tovar/4552.html</url>
+<price>140</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4552-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4552-1.jpg</picture>
+<description>Флажки растяжка
+Цена: 140 ₽</description>
+</offer>
+<offer id="4549" available="true">
+<name>Бумажная гирлянда ид/рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4549.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4549-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4549-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4549-2.jpg</picture>
+<description>Бумажная гирлянда ид/рамадан
+Цена: 200 ₽</description>
+</offer>
+<offer id="4545" available="true">
+<name>Декорация рамадан 6 кружков + растяжка</name>
+<url>https://napominanie-shop.ru/tovar/4545.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4545-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4545-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4545-2.jpg</picture>
+<description>Декорация рамадан 6 кружков + растяжка
+Цена: 400 ₽</description>
+</offer>
+<offer id="4539" available="true">
+<name>Шары фольгированные рамадан/ид</name>
+<url>https://napominanie-shop.ru/tovar/4539.html</url>
+<price>360</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4539-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4539-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4539-2.jpg</picture>
+<description>Шары фольгированные рамадан/ид
+Цена: 360 ₽</description>
+</offer>
+<offer id="4537" available="true">
+<name>Фольгированные шары 5в1</name>
+<url>https://napominanie-shop.ru/tovar/4537.html</url>
+<price>240</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4537-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4537-1.jpg</picture>
+<description>Фольгированные шары 5в1
+Цена: 240 ₽</description>
+</offer>
+<offer id="4531" available="true">
+<name>Сумка коробка рамадан/ид</name>
+<url>https://napominanie-shop.ru/tovar/4531.html</url>
+<price>260</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4531-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4531-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4531-2.jpg</picture>
+<description>Сумка коробка рамадан/ид
+Цена: 260 ₽</description>
+</offer>
+<offer id="4521" available="true">
+<name>Открытка №1</name>
+<url>https://napominanie-shop.ru/tovar/4521.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4521-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4521-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4521-2.jpg</picture>
+<description>Открытка №1
+Размер: 15 × 9см
+(12шт-пачка)
+Цена: 200 ₽</description>
+</offer>
+<offer id="4520" available="true">
+<name>Гирлянда 2,5м 10ламп</name>
+<url>https://napominanie-shop.ru/tovar/4520.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4520-0.jpg</picture>
+<description>Гирлянда 2,5м 10ламп
+Цена: 400 ₽</description>
+</offer>
+<offer id="4518" available="true">
+<name>Оформление шары/гирлянда</name>
+<url>https://napominanie-shop.ru/tovar/4518.html</url>
+<price>510</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4518-0.jpg</picture>
+<description>Оформление шары/гирлянда
+Цена: 510 ₽</description>
+</offer>
+<offer id="4517" available="true">
+<name>Светильник 3д висячка</name>
+<url>https://napominanie-shop.ru/tovar/4517.html</url>
+<price>340</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4517-0.jpg</picture>
+<description>Светильник 3д висячка
+Размер: 15 × 13 × 3см
+Цена: 340 ₽</description>
+</offer>
+<offer id="4508" available="true">
+<name>Открытка №2</name>
+<url>https://napominanie-shop.ru/tovar/4508.html</url>
+<price>180</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4508-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4508-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4508-2.jpg</picture>
+<description>Открытка №2
+Размер: 12 × 10см
+(12шт-пачка)
+Цена: 180 ₽</description>
+</offer>
+<offer id="4506" available="true">
+<name>Ихрам Турецкий</name>
+<url>https://napominanie-shop.ru/tovar/4506.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4506-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4506-1.jpg</picture>
+<description>Ихрам Турецкий
+1.350/1.500гр
+Цена: 2 200 ₽</description>
+</offer>
 </offers>
 </shop>
 </yml_catalog>
