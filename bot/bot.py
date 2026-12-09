@@ -315,7 +315,8 @@ def catalog():
                     hs.append(h)
             except OSError:
                 pass
-        _CATALOG.append({"title": p["t"], "n": norm_title(p["t"]), "price": p.get("p"), "id": p["id"], "h": hs})
+        _CATALOG.append({"title": p["t"], "n": norm_title(p["t"]), "price": p.get("p"), "id": p["id"], "h": hs,
+                         "d": p.get("d") or ""})
     return _CATALOG
 
 
@@ -641,6 +642,140 @@ def vk_publish(st, d):
         return f"⚠️ В VK не опубликовано: {html.escape(str(e)[:200])}"
 
 
+# ---------- сверка цен VK ↔ Telegram ----------
+def price_set(text):
+    """Все цены из строк с ценой: {2200} или {1400, 1650, 1950} для серии."""
+    out = set()
+    for line in (text or "").split("\n"):
+        if not PRICE_LINE.search(line):
+            continue
+        if re.search(r"\bопт", line, re.I):
+            continue
+        l = re.sub(r"\(.*?\)", "", line)
+        l = re.sub(r"\d+\s*(шт|гр|г|мл|см|мм|м|кг|л|стр)\b", "", l, flags=re.I)
+        for v in re.findall(NUM, l):
+            v = to_int(v)
+            if 20 <= v <= 300000:
+                out.add(v)
+    return out
+
+
+def best_photo(ph):
+    sizes = ph.get("sizes") or []
+    if not sizes:
+        return ph.get("url") or ph.get("photo_604")
+    return max(sizes, key=lambda z: z.get("width", 0) * z.get("height", 0)).get("url")
+
+
+def vk_items():
+    """Посты со стены и товары из раздела «Товары» группы: [{kind, title, text, prices, img, url}]."""
+    g = vk_group()
+    gid = g["id"]
+    items, errors = [], []
+    try:
+        off = 0
+        while off < 600:
+            r = vk("wall.get", owner_id=-gid, count=100, offset=off)
+            for post in r.get("items", []):
+                text = post.get("text", "")
+                imgs = [best_photo(a["photo"]) for a in post.get("attachments", []) if a.get("type") == "photo"]
+                ps = price_set(text)
+                if not ps or not imgs:
+                    continue
+                items.append({"kind": "пост", "title": first_line(text), "prices": ps, "img": imgs[0],
+                              "url": f"https://vk.com/wall-{gid}_{post['id']}"})
+            off += 100
+            if off >= r.get("count", 0):
+                break
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"стена: {str(e)[:150]}")
+    try:
+        off = 0
+        while off < 1000:
+            r = vk("market.get", owner_id=-gid, count=200, offset=off, extended=1)
+            for it in r.get("items", []):
+                amount = it.get("price", {}).get("amount")
+                if not amount:
+                    continue
+                img = it.get("thumb_photo")
+                if it.get("photos"):
+                    img = best_photo(it["photos"][0]) or img
+                items.append({"kind": "товар", "title": it.get("title", ""), "prices": {int(amount) // 100},
+                              "img": img, "url": f"https://vk.com/market-{gid}?w=product-{gid}_{it['id']}"})
+            off += 200
+            if off >= r.get("count", 0):
+                break
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"товары: {str(e)[:150]}")
+    return items, errors
+
+
+def match_catalog(title, img_hash):
+    best = None
+    if img_hash is not None:
+        for c in catalog():
+            for h in c["h"]:
+                dist = hd(h, img_hash)
+                if dist <= DUP_DISTANCE and (best is None or dist < best[0]):
+                    best = (dist, c)
+    if best:
+        return best[1]
+    n = norm_title(title)
+    if len(n) < 6:
+        return None
+    scored = [(difflib.SequenceMatcher(None, n, c["n"]).ratio(), c) for c in catalog()]
+    scored = [x for x in scored if x[0] >= 0.82]
+    return max(scored, key=lambda x: x[0])[1] if scored else None
+
+
+def fmt_set(ps):
+    return " / ".join(fmt(v) for v in sorted(ps))
+
+
+def price_check(st):
+    if not VK_TOKEN:
+        return api("sendMessage", chat_id=st["owner"], text="VK не подключён.")
+    safe(api, "sendMessage", chat_id=st["owner"], text="Сверяю цены VK и Telegram… это займёт пару минут ⏳")
+    items, errors = vk_items()
+    ch = CHANNEL.lstrip("@")
+    same, diff, unknown, matched_ids = 0, [], 0, set()
+    for it in items:
+        h = None
+        if it.get("img"):
+            data = safe(fetch, it["img"], True)
+            h = dhash(data) if data else None
+        c = match_catalog(it["title"], h)
+        if not c:
+            unknown += 1
+            continue
+        matched_ids.add(c["id"])
+        tg = price_set(c["d"]) or ({c["price"]} if c.get("price") else set())
+        if not tg or tg == it["prices"]:
+            same += 1
+            continue
+        diff.append(f"• <b>{html.escape(c['title'][:60])}</b>\n"
+                    f"   Telegram: {fmt_set(tg)} — <a href=\"https://t.me/{ch}/{c['id']}\">пост</a>\n"
+                    f"   VK ({it['kind']}): {fmt_set(it['prices'])} — <a href=\"{it['url']}\">ссылка</a>")
+    not_in_vk = len([c for c in catalog() if c["id"] not in matched_ids])
+    head = (f"🔎 <b>Сверка цен VK ↔ Telegram</b>\n"
+            f"Нашёл в VK с ценой: {len(items)}\n"
+            f"✅ Цены совпадают: {same}\n"
+            f"❗ Цены разные: {len(diff)}\n"
+            f"❔ Не нашёл пару в Telegram: {unknown}\n"
+            f"📭 Есть в Telegram, но нет в VK: {not_in_vk}")
+    if errors:
+        head += "\n⚠️ Не смог прочитать: " + html.escape("; ".join(errors))
+    safe(api, "sendMessage", chat_id=st["owner"], text=head, parse_mode="HTML")
+    chunk = ""
+    for line in diff:
+        if len(chunk) + len(line) > 3500:
+            safe(api, "sendMessage", chat_id=st["owner"], text=chunk, parse_mode="HTML", disable_web_page_preview=True)
+            chunk = ""
+        chunk += line + "\n\n"
+    if chunk:
+        safe(api, "sendMessage", chat_id=st["owner"], text=chunk, parse_mode="HTML", disable_web_page_preview=True)
+
+
 def vk_check():
     if not VK_TOKEN:
         return "VK не подключён: нет секрета VK_TOKEN."
@@ -703,7 +838,7 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
         "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK")
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK\n/sverka — сверить цены VK и Telegram")
 
 
 def is_owner(st, user):
@@ -828,6 +963,9 @@ def handle_message(st, msg):
         n = daily_digest(st, force=True)
         if not n:
             safe(api, "sendMessage", chat_id=st["owner"], text="Новых товаров за месяц не нашёл — всё уже есть у вас или вы их пропустили 👍")
+        return
+    if text.startswith("/sverka") or text.startswith("/check"):
+        safe(price_check, st)
         return
     if text.startswith("/vk"):
         safe(api, "sendMessage", chat_id=st["owner"], text=vk_check(), parse_mode="HTML", disable_web_page_preview=True)
