@@ -609,15 +609,21 @@ def vk_photos(gid, d):
             raise
     srv = vk("photos.getMessagesUploadServer", peer_id=0)
     for data in files:
-        up = vk_upload(srv["upload_url"], data)
+        try:
+            up = vk_upload(srv["upload_url"], data)
+        except Exception as e:  # noqa: BLE001
+            raise VkError(f"загрузка файла: {e}")
+        if not up.get("photo") or up.get("photo") == "[]":
+            raise VkError(f"VK не принял файл: {str(up)[:150]}")
         sv = vk("photos.saveMessagesPhoto", photo=up["photo"], server=up["server"], hash=up["hash"])[0]
         key = f"_{sv['access_key']}" if sv.get("access_key") else ""
         att.append(f"photo{sv['owner_id']}_{sv['id']}{key}")
     return att
 
 
-def vk_publish(st, d):
-    """Публикует товар в группу VK. Возвращает строку для отчёта владельцу."""
+def vk_publish(st, d, retry=False):
+    """Публикует товар в группу VK. Возвращает строку для отчёта владельцу.
+    Если фото не загрузились — товар ставится в очередь и публикуется позже."""
     if not VK_TOKEN:
         return None
     try:
@@ -625,21 +631,63 @@ def vk_publish(st, d):
         gid = g["id"]
         try:
             att = vk_photos(gid, d)
-            photo_err = None
         except Exception as e:  # noqa: BLE001
-            att, photo_err = [], str(e)[:150]
-        if not att and d.get("post"):
-            att = [f"https://t.me/{CHANNEL.lstrip('@')}/{d['post']}"]
-        r = vk("wall.post", owner_id=-gid, from_group=1, message=vk_text(d), attachments=",".join(att))
+            print("  ! VK фото: " + str(e)[:300], file=sys.stderr)
+            q = st.setdefault("vk_queue", {})
+            n = q.get(d["id"], 0) + 1
+            if n < 4 and d.get("photos"):
+                q[d["id"]] = n
+                return None if retry else (f"⏳ В VK пока не опубликовано: фото не загрузились "
+                                           f"({html.escape(str(e)[:150])}). Попробую ещё раз позже.")
+            q.pop(d["id"], None)
+            att = []
+        r = vk("wall.post", owner_id=-gid, from_group=1, message=vk_text(d), attachments=",".join(att) or None)
+        st.get("vk_queue", {}).pop(d["id"], None)
         url = f"https://vk.com/wall-{gid}_{r['post_id']}"
         d["vk"] = url
-        note = f"✅ VK: <a href=\"{url}\">пост в группе</a>"
-        if photo_err:
-            note += f"\n⚠️ Фото в VK не загрузились ({html.escape(photo_err)}) — поставил ссылку на пост."
+        note = f"✅ VK: <a href=\"{url}\">пост в группе</a> — «{html.escape(first_line(d['text'])[:50])}»"
+        if not att:
+            note += "\n⚠️ Без фото — VK не дал их загрузить."
         return note
     except Exception as e:  # noqa: BLE001
         print("  ! VK: " + str(e)[:300], file=sys.stderr)
-        return f"⚠️ В VK не опубликовано: {html.escape(str(e)[:200])}"
+        if not retry:
+            st.setdefault("vk_queue", {}).setdefault(d["id"], 1)
+        return None if retry else f"⚠️ В VK не опубликовано: {html.escape(str(e)[:200])}. Попробую ещё раз позже."
+
+
+def vk_retry(st):
+    """Повторяет публикацию в VK для товаров из очереди."""
+    for did in list(st.get("vk_queue", {})):
+        d = st["drafts"].get(did)
+        if not d or d.get("vk") or d.get("status") != "published":
+            st["vk_queue"].pop(did, None)
+            continue
+        note = vk_publish(st, d, retry=True)
+        if note and st.get("owner"):
+            safe(api, "sendMessage", chat_id=st["owner"], text=note, parse_mode="HTML", disable_web_page_preview=True)
+
+
+def vk_photo_test():
+    """Пробует загрузить тестовую картинку в VK, ничего не публикуя."""
+    try:
+        from PIL import Image
+        b = io.BytesIO()
+        Image.new("RGB", (600, 600), (122, 24, 52)).save(b, "JPEG")
+        data = b.getvalue()
+    except Exception as e:  # noqa: BLE001
+        return f"нет Pillow: {e}"
+    steps = []
+    try:
+        srv = vk("photos.getMessagesUploadServer", peer_id=0)
+        steps.append("сервер ✅")
+        up = vk_upload(srv["upload_url"], data)
+        steps.append("загрузка: " + html.escape(str(up)[:120]))
+        sv = vk("photos.saveMessagesPhoto", photo=up["photo"], server=up["server"], hash=up["hash"])[0]
+        steps.append(f"сохранено ✅ photo{sv.get('owner_id')}_{sv.get('id')}")
+    except Exception as e:  # noqa: BLE001
+        steps.append("❌ " + html.escape(str(e)[:200]))
+    return "Тест фото VK:\n" + "\n".join(steps)
 
 
 # ---------- сверка цен VK ↔ Telegram ----------
@@ -915,7 +963,7 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
         "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK\n/sverka — сверить цены VK и Telegram")
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK\n/vkfoto — проверить загрузку фото в VK\n/sverka — сверить цены VK и Telegram")
 
 
 def is_owner(st, user):
@@ -1051,6 +1099,9 @@ def handle_message(st, msg):
         return
     if text.startswith("/sverka") or text.startswith("/check"):
         safe(price_check, st)
+        return
+    if text.startswith("/vkfoto"):
+        safe(api, "sendMessage", chat_id=st["owner"], text=vk_photo_test(), parse_mode="HTML")
         return
     if text.startswith("/vk"):
         safe(api, "sendMessage", chat_id=st["owner"], text=vk_check(), parse_mode="HTML", disable_web_page_preview=True)
@@ -1324,6 +1375,12 @@ def main():
     upgrade_drafts(st)
     poll(st, 1)                 # сначала разобрать накопившиеся нажатия
     check_sources(st)
+    if not st.get("vk_seed1"):   # посты 09.12, которые не ушли в VK из-за ошибки с фото
+        st["vk_seed1"] = True
+        for did, d in st["drafts"].items():
+            if d.get("status") == "published" and (d.get("post") or 0) >= 4517 and not d.get("vk"):
+                st.setdefault("vk_queue", {})[did] = 1
+    safe(vk_retry, st)
     daily_digest(st)
     save_state(st)
     if not st["owner"]:
