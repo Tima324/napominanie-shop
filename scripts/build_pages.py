@@ -213,6 +213,7 @@ def page(p, cats, related, cfg, base):
           <a class="btn btn-gold" href="../#p{pid}">В корзину / в каталоге</a>
           <a class="btn btn-line" href="{post}" target="_blank" rel="noopener">Пост в канале</a>
         </div>
+        <a class="btn btn-line" href="../#otzyv-{pid}"><b style="color:var(--gold);letter-spacing:2px">★★★★★</b> Оставить отзыв</a>
       </div>
       <div class="note">Оплата переводом на карту или по СБП после подтверждения наличия. Отправка по всей России.</div>
       <div class="warn">⚠️ Мы пишем только из Telegram @{e(cfg['tg'])} и WhatsApp {e(phone(cfg['wa']))}. Других аккаунтов у магазина нет.</div>

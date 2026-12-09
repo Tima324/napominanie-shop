@@ -207,25 +207,58 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-t
 .reviews .arrows{display:flex;gap:8px;flex:none}
 .reviews .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,213,143,.45);background:rgba(255,255,255,.06);font-size:22px;cursor:pointer;color:#f3d58f}
 .reviews .arrows button:hover{background:rgba(243,213,143,.16)}
-.rscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,290px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(243,213,143,.4) transparent}
-.rv{scroll-snap-align:start;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(243,213,143,.28);
-  box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.rv .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#12070a;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
-.rv .ph .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.2)}
-.rv .ph img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
-.rv .tag{position:absolute;top:12px;left:12px;z-index:1;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:#3a1220;
-  background:linear-gradient(100deg,#d9a94f,#f6dc9a 55%,#e5bd6c);box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.rv .body{padding:14px 16px 4px}
-.rv .stars{color:#f3d58f;letter-spacing:2px;font-size:15px}
-.rv .tx{margin-top:6px;font-size:14.5px;line-height:1.45;color:rgba(251,243,234,.88);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rv .ft{padding:10px 16px 14px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(251,243,234,.6)}
-.rv .ft a{color:#f3d58f;text-decoration:none;padding:8px 0;margin:-8px 0}
-.rbox{position:fixed;inset:0;z-index:80;background:rgba(10,4,6,.92);display:flex;align-items:center;justify-content:center;padding:20px}
-.rbox[hidden]{display:none}
-.rbox img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.rbox button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
-@media (max-width:600px){.reviews h2{font-size:26px}.reviews .arrows{display:none}.rscroll{grid-auto-columns:78%}}
+.rscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(243,213,143,.4) transparent}
+.rv{scroll-snap-align:start;border-radius:22px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(243,213,143,.28);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.rv::before{content:"“";position:absolute;right:18px;top:-6px;font:120px/1 Georgia,serif;color:rgba(243,213,143,.16)}
+.rv .stars{color:#f3d58f;letter-spacing:3px;font-size:17px}
+.rv .tx{font-size:15px;line-height:1.55;color:rgba(251,243,234,.92);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:auto}
+.rv .ava{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#3a1220;background:linear-gradient(135deg,#d9a94f,#f6dc9a)}
+.rv .nm{font-weight:600;color:#fff;font-size:14.5px}
+.rv .dt{font-size:12.5px;color:rgba(251,243,234,.6)}
+.rv .prod{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(0,0,0,.22);text-decoration:none;color:#f3d58f;font-size:13.5px;line-height:1.3}
+.rv .prod img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}
+.rcta{scroll-snap-align:start;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;
+  background:linear-gradient(160deg,rgba(243,213,143,.22),rgba(243,213,143,.06));border:1.5px dashed rgba(243,213,143,.6)}
+.rcta .big{font-size:40px;color:#f3d58f;letter-spacing:4px}
+.rcta h3{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:24px;color:#fff}
+.rcta p{margin:0;color:rgba(251,243,234,.75);font-size:14.5px;line-height:1.5}
+.btn-gold{border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:16px;cursor:pointer;color:#3a1220;
+  background:linear-gradient(100deg,#d9a94f,#f6dc9a 55%,#e5bd6c);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn-gold:hover{filter:brightness(1.05)}
+.revbtn{border:1.5px solid var(--gold);color:var(--ink);background:transparent;border-radius:12px;padding:11px 14px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.revbtn b{color:var(--gold);letter-spacing:2px}
+/* форма отзыва */
+.rform{max-width:520px;width:100%;background:var(--card);border-radius:22px;padding:26px 24px 22px;position:relative;max-height:94vh;overflow:auto}
+.rform h2{margin:0 0 4px;font-family:Georgia,serif;font-weight:normal;font-size:26px}
+.rform .lead2{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.rform label{display:block;font-size:13.5px;font-weight:600;color:var(--ink2);margin:14px 0 6px}
+.rform input,.rform textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+.rform input:focus,.rform textarea:focus{outline:none;border-color:var(--gold)}
+.rform textarea{min-height:110px;resize:vertical}
+.rstars{display:flex;gap:6px}
+.rstars button{border:0;background:none;font-size:38px;line-height:1;cursor:pointer;color:#d9cfc9;padding:0 2px;transition:transform .1s}
+.rstars button.on{color:#e0aa3e}
+.rstars button:active{transform:scale(1.2)}
+.rhint{font-size:13.5px;color:var(--muted);min-height:18px;margin-top:4px}
+.ppick{position:relative}
+.plist{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:4px;box-shadow:var(--shadow);max-height:260px;overflow:auto}
+.plist button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;text-align:left;cursor:pointer;color:var(--ink);font-size:14.5px}
+.plist button:hover{background:var(--cream)}
+.plist img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}
+.pchosen{display:flex;align-items:center;gap:10px;border:1.5px solid var(--gold);border-radius:12px;padding:8px 10px;background:var(--cream)}
+.pchosen img{width:42px;height:42px;border-radius:8px;object-fit:cover}
+.pchosen span{flex:1;font-size:14.5px}
+.pchosen button{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.sad{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--warn);color:var(--ink);font-size:14.5px;line-height:1.5}
+.sad .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rform .send{width:100%;margin-top:18px}
+.rform .fine{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.rdone{text-align:center;padding:20px 0 6px}
+.rdone .ok{font-size:54px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+@media (max-width:600px){.reviews h2{font-size:26px}.reviews .arrows{display:none}.rscroll{grid-auto-columns:84%}.rform{border-radius:22px 22px 0 0;padding:22px 18px}}
 /* delivery */
 .deliv{padding:50px 0}
 .deliv h2{font-family:Georgia,serif;font-weight:normal;font-size:30px;margin:0 0 22px;text-align:center}
@@ -359,20 +392,47 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
   </div>
 </main>
 
-<section class="reviews" id="reviews" hidden>
+<section class="reviews" id="reviews">
   <div class="wrap">
     <div class="head">
       <div>
         <div class="kicker">★ Отзывы покупателей</div>
         <h2>Что говорят наши клиенты</h2>
-        <p class="sub" id="rSub">Настоящие сообщения и фото от тех, кто уже получил заказ</p>
+        <p class="sub" id="rSub">Поделитесь впечатлениями о покупке — нам очень важно ваше мнение</p>
       </div>
       <div class="arrows"><button id="rPrev" aria-label="Назад">‹</button><button id="rNext" aria-label="Вперёд">›</button></div>
     </div>
     <div class="rscroll" id="rList"></div>
   </div>
 </section>
-<div class="rbox" id="rBox" hidden><button aria-label="Закрыть">×</button><img alt="Отзыв клиента"></div>
+<div class="modal" id="revM" role="dialog" aria-modal="true" aria-labelledby="revTitle">
+  <form class="rform" id="revF" novalidate>
+    <button type="button" class="close" id="revClose" aria-label="Закрыть">×</button>
+    <div id="revBody">
+      <h2 id="revTitle">Оставить отзыв</h2>
+      <p class="lead2">Спасибо, что выбрали нас! Отзыв появится на сайте после проверки.</p>
+      <label>Ваша оценка</label>
+      <div class="rstars" id="rStars"></div>
+      <div class="rhint" id="rHint"></div>
+      <label for="rName">Ваше имя</label>
+      <input id="rName" maxlength="40" autocomplete="given-name" placeholder="Например, Амина">
+      <label for="rProd">Товар <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label>
+      <div class="ppick" id="pPick">
+        <input id="rProd" autocomplete="off" placeholder="Начните вводить название…">
+        <div class="plist" id="pList" hidden></div>
+      </div>
+      <label for="rText">Ваш отзыв</label>
+      <textarea id="rText" maxlength="1000" placeholder="Что понравилось? Как упаковка, доставка, качество?"></textarea>
+      <input class="hp" id="rWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="sad" id="rSad" hidden>
+        Нам очень жаль, что что-то пошло не так 😔 Напишите нам, пожалуйста, — мы обязательно разберёмся и всё исправим.
+        <div class="row"><a class="btn btn-tg js-tg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a><a class="btn btn-wa js-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
+      </div>
+      <button class="btn-gold send" id="rSend" type="submit">Отправить отзыв</button>
+      <div class="fine">Отправляя отзыв, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</div>
+    </div>
+  </form>
+</div>
 
 <section class="deliv" id="delivery">
   <div class="wrap">
@@ -466,6 +526,7 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
         <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Заказать в WhatsApp</a>
       </div>
       <div class="note">Сообщение с названием товара скопируется автоматически — просто вставьте его в чат.</div>
+      <button class="revbtn" id="mRev" type="button"><b>★★★★★</b> Оставить отзыв о товаре</button>
       <a class="post" id="mPost" target="_blank" rel="noopener">Открыть пост в Telegram-канале →</a>
     </div>
   </div>
@@ -504,7 +565,7 @@ const CONFIG = {
 };
 </script>
 <script src="products.js"></script>
-<script src="reviews.js"></script>
+
 <script>
 (() => {
   const P = window.PRODUCTS, CATS = window.CATEGORIES;
@@ -750,31 +811,105 @@ const CONFIG = {
     try { await navigator.clipboard.writeText(url); toast('Ссылка на товар скопирована'); } catch (e) { toast(url); }
   };
 
-  // ===== Отзывы =====
-  const R = window.REVIEWS || [];
-  if (R.length) {
-    $('#reviews').hidden = false;
-    const dfmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
-    const kind = r => /заказ|забира|отправк/i.test(r.d) && !/отзыв/i.test(r.d) ? '📦 Заказ клиента' : '⭐ Отзыв';
-    const clean = t => (t || '').replace(/^\s*(отзыв|заказ)\s+клиент\S*/i, '').split('\n').filter(l => /[a-zа-яё]/i.test(l)).join('\n').trim();
-    $('#rSub').textContent = `${R.length} ${R.length % 10 === 1 && R.length % 100 !== 11 ? 'отзыв' : (R.length % 10 >= 2 && R.length % 10 <= 4 && (R.length % 100 < 10 || R.length % 100 >= 20)) ? 'отзыва' : 'отзывов'} и фото от тех, кто уже получил заказ`;
-    $('#rList').innerHTML = R.map((r, k) => `
-      <article class="rv">
-        <button class="ph" data-k="${k}" aria-label="Открыть фото отзыва">
-          <span class="bg" style="background-image:url('${r.i[0]}')"></span>
-          <span class="tag">${kind(r)}</span>
-          <img src="${r.i[0]}" alt="Отзыв клиента" loading="lazy">
-        </button>
-        <div class="body"><div class="stars">★★★★★</div>${clean(r.d) ? `<div class="tx">${esc(clean(r.d))}</div>` : ''}</div>
-        <div class="ft"><span>${dfmt(r.dt)}</span><a href="https://t.me/${CONFIG.channel}/${r.id}" target="_blank" rel="noopener">В Telegram →</a></div>
-      </article>`).join('');
-    const box = $('#rBox');
-    $('#rList').addEventListener('click', e => { const b = e.target.closest('.ph'); if (!b) return; box.querySelector('img').src = R[b.dataset.k].i[0]; box.hidden = false; });
-    box.addEventListener('click', e => { if (e.target.tagName !== 'IMG') box.hidden = true; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
-    const step = d => { const el = $('#rList'); el.scrollBy({ left: d * (el.firstElementChild.offsetWidth + 14), behavior: 'smooth' }); };
-    $('#rPrev').onclick = () => step(-1); $('#rNext').onclick = () => step(1);
+  // ===== Отзывы (форма + проверка владельцем через бота) =====
+  const RV_LABEL = ['', 'Очень плохо', 'Плохо', 'Так себе', 'Хорошо', 'Отлично!'];
+  const dfmt = t => new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const rvPlural = n => n % 10 === 1 && n % 100 !== 11 ? "отзыв" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "отзыва" : "отзывов";
+  const cta = `<div class="rcta"><div class="big">★★★★★</div><h3>Уже получили заказ?</h3>
+      <p>Расскажите, как вам покупка — это поможет другим и порадует нас 🤍</p>
+      <button class="btn-gold" type="button" data-rev="">Оставить отзыв</button></div>`;
+  function paintReviews(list) {
+    const L = list.filter(r => r && r.text).sort((a, b) => (b.t || 0) - (a.t || 0));
+    if (L.length) {
+      const avg = (L.reduce((s, r) => s + (r.stars || 5), 0) / L.length).toFixed(1).replace('.', ',');
+      $('#rSub').textContent = `Средняя оценка ${avg} из 5 · ${L.length} ${rvPlural(L.length)}`;
+    }
+    $('#rList').innerHTML = cta + L.map(r => {
+      const p = r.pid ? P.find(x => x.id == r.pid) : null;
+      const nm = (r.name || 'Покупатель').trim();
+      return `<article class="rv">
+        <div class="stars">${'★'.repeat(r.stars || 5)}${'☆'.repeat(5 - (r.stars || 5))}</div>
+        <div class="tx">${esc(r.text)}</div>
+        ${p ? `<a class="prod" href="#p${p.id}"><img src="${p.i[0]}" alt="" loading="lazy"><span>${esc(p.t)}</span></a>` : ''}
+        <div class="who"><div class="ava">${esc(nm[0].toUpperCase())}</div><div><div class="nm">${esc(nm)}</div><div class="dt">${r.t ? dfmt(r.t) : ''}</div></div></div>
+      </article>`;
+    }).join('');
   }
+  paintReviews([]);
+  if (DB) fetch(`${DB}/reviews.json`).then(r => r.json()).then(v => { if (v && typeof v === 'object' && !v.error) paintReviews(Object.values(v)); }).catch(() => {});
+  const step = d => { const el = $('#rList'); el.scrollBy({ left: d * (el.firstElementChild.offsetWidth + 16), behavior: 'smooth' }); };
+  $('#rPrev').onclick = () => step(-1); $('#rNext').onclick = () => step(1);
+
+  // форма
+  let rStars = 5, rPid = null, rOpenedAt = 0;
+  const REV_TPL = $('#revBody').innerHTML;
+  function setStars(n) {
+    rStars = n;
+    document.querySelectorAll('#rStars button').forEach(b => b.classList.toggle('on', +b.dataset.s <= n));
+    $('#rHint').textContent = RV_LABEL[n];
+    const sad = n <= 3;
+    $('#rSad').hidden = !sad;
+    $('#rSend').textContent = sad ? 'Отправить владельцу магазина' : 'Отправить отзыв';
+  }
+  $('#revF').addEventListener('click', e => { const b = e.target.closest('#rStars button'); if (b) setStars(+b.dataset.s); });
+  function choose(p) {
+    rPid = p ? p.id : null;
+    const box = $('#pPick');
+    if (!p) { box.innerHTML = '<input id="rProd" autocomplete="off" placeholder="Начните вводить название…"><div class="plist" id="pList" hidden></div>'; bindPick(); return; }
+    box.innerHTML = `<div class="pchosen"><img src="${p.i[0]}" alt=""><span>${esc(p.t)}</span><button type="button" aria-label="Убрать">×</button></div>`;
+    box.querySelector('button').onclick = () => choose(null);
+  }
+  function bindPick() {
+    const inp = $('#rProd'), lst = $('#pList');
+    inp.oninput = () => {
+      const q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { lst.hidden = true; return; }
+      const hits = P.filter(p => p.t.toLowerCase().includes(q)).slice(0, 8);
+      lst.innerHTML = hits.length ? hits.map(p => `<button type="button" data-id="${p.id}"><img src="${p.i[0]}" alt="">${esc(p.t)}</button>`).join('')
+        : '<div style="padding:10px 12px;color:var(--muted);font-size:14px">Не нашли — можно оставить отзыв без товара</div>';
+      lst.hidden = false;
+    };
+    lst.onclick = e => { const b = e.target.closest('button'); if (b) choose(P.find(p => p.id == b.dataset.id)); };
+    inp.onblur = () => setTimeout(() => lst.hidden = true, 200);
+  }
+  function openReview(pid) {
+    $('#revBody').innerHTML = REV_TPL;
+    $('#rStars').innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" data-s="${n}" aria-label="${n} из 5">★</button>`).join('');
+    $('#revBody').querySelectorAll('.js-tg').forEach(a => a.href = tgLink());
+    $('#revBody').querySelectorAll('.js-wa').forEach(a => hasWA ? a.href = waLink() : a.remove());
+    choose(pid ? P.find(p => p.id == pid) : null);
+    setStars(5);
+    rOpenedAt = Date.now();
+    $('#revM').classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeReview() { $('#revM').classList.remove('open'); if (!$('#modal').classList.contains('open')) document.body.style.overflow = ''; }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-rev]'); if (b) openReview(b.dataset.rev); });
+  $('#mRev').onclick = () => { const id = cur && cur.id; close(); setTimeout(() => openReview(id), 50); };
+  $('#revClose').onclick = closeReview;
+  $('#revM').onclick = e => { if (e.target.id === 'revM') closeReview(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#revM').classList.contains('open')) closeReview(); });
+  $('#revF').onsubmit = async e => {
+    e.preventDefault();
+    const name = $('#rName').value.trim(), text = $('#rText').value.trim();
+    if ($('#rWeb').value || Date.now() - rOpenedAt < 3000) return;           // защита от спам-ботов
+    if (!name) { $('#rName').focus(); return toast('Напишите, пожалуйста, ваше имя'); }
+    if (text.length < 10) { $('#rText').focus(); return toast('Напишите хотя бы пару слов об отзыве'); }
+    try { if (+localStorage.getItem('revAt') > Date.now() - 60e3) return toast('Отзыв уже отправлен, спасибо!'); } catch (e2) {}
+    $('#rSend').disabled = true;
+    try {
+      const r = await fetch(`${DB}/inbox.json`, { method: 'POST', body: JSON.stringify({ name: name.slice(0, 40), text: text.slice(0, 1000), stars: rStars, pid: rPid || 0, t: { '.sv': 'timestamp' } }) });
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.setItem('revAt', Date.now()); } catch (e2) {}
+      $('#revBody').innerHTML = rStars >= 4
+        ? '<div class="rdone"><div class="ok">🤍</div><h2>Спасибо за отзыв!</h2><p class="lead2">Он появится на сайте после проверки. Джазакаллаху хайран!</p></div>'
+        : '<div class="rdone"><div class="ok">🙏</div><h2>Спасибо, что написали</h2><p class="lead2">Ваше сообщение получил владелец магазина — мы свяжемся и всё решим.</p></div>';
+    } catch (err) {
+      toast('Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram');
+    }
+    $('#rSend') && ($('#rSend').disabled = false);
+  };
+  const mr = location.hash.match(/^#otzyv(?:-(\d+))?/);
+  if (mr) { history.replaceState(null, '', location.pathname); setTimeout(() => openReview(mr[1]), 300); }
 
   render();
   paintCart();

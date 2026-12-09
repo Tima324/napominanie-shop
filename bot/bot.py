@@ -12,6 +12,7 @@
   STATE       — путь к файлу состояния (по умолчанию bot/state.json)
   RUN_SECONDS — сколько секунд слушать кнопки (по умолчанию 240)
   GH_TOKEN, GITHUB_REPOSITORY — чтобы после публикации сразу обновить сайт
+  FIREBASE_SECRET — секрет базы Firebase: отзывы с сайта (проверка и публикация)
   VK_TOKEN    — ключ доступа сообщества VK (необязательно): товар публикуется и в группу VK
 """
 import difflib
@@ -65,6 +66,7 @@ _m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)   # токен, даже е�
 TOKEN = _m.group(0) if _m else _raw
 STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "state.json"))
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
+FB_SECRET = re.sub(r"\s+", "", os.environ.get("FIREBASE_SECRET", ""))
 VK_TOKEN = re.sub(r"\s+", "", os.environ.get("VK_TOKEN", ""))
 VK_V = "5.199"
 VK_POST = False      # публиковать товары на стену VK (выключено по просьбе владельца)
@@ -623,6 +625,121 @@ def review_from_text(st, text):
     return review_draft(st, [{"url": key}], "карточка из текста")
 
 
+# ---------- отзывы с сайта (Firebase: inbox → проверка → reviews) ----------
+_FB_DB = None
+
+
+def fb_db():
+    global _FB_DB
+    if _FB_DB is None:
+        try:
+            idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+            _FB_DB = re.search(r'firebase:\s*"([^"]+)"', idx).group(1).rstrip("/")
+        except Exception:  # noqa: BLE001
+            _FB_DB = ""
+    return _FB_DB
+
+
+def fb(method, path, data=None):
+    url = f"{fb_db()}/{path}.json?auth={urllib.parse.quote(FB_SECRET)}"
+    body = json.dumps(data).encode() if data is not None else None
+    req = urllib.request.Request(url, data=body, method=method, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+    return json.loads(raw) if raw else None
+
+
+def stars_str(n):
+    n = max(1, min(5, int(n or 5)))
+    return "★" * n + "☆" * (5 - n)
+
+
+def review_msg(key, r, state="new"):
+    e = html.escape
+    pid = r.get("pid") or 0
+    prod = next((c for c in catalog() if c["id"] == pid), None) if pid else None
+    head = {"new": "📝 <b>Новый отзыв с сайта</b>", "ok": "✅ <b>Отзыв на сайте</b>",
+            "del": "🗑 <b>Отзыв удалён</b>", "off": "↩️ <b>Отзыв убран с сайта</b>"}[state]
+    t = (f"{head}\n{stars_str(r.get('stars'))} ({r.get('stars')}/5)\n"
+         f"Имя: <b>{e(str(r.get('name', ''))[:40])}</b>\n")
+    if prod:
+        t += f"Товар: <a href=\"{SITE}tovar/{pid}.html\">{e(prod['title'])}</a>\n"
+    t += f"<blockquote>{e(str(r.get('text', ''))[:1000])}</blockquote>"
+    if state == "new" and int(r.get("stars") or 5) <= 3:
+        t += "\n⚠️ Низкая оценка — на сайт не попадёт. Клиенту предложили написать вам в Telegram/WhatsApp."
+    return t
+
+
+def review_kb(key, r, state="new"):
+    if state == "new":
+        row = [{"text": "🗑 Удалить", "callback_data": f"rdl:{key}"}]
+        if int(r.get("stars") or 5) >= 4:
+            row.insert(0, {"text": "✅ Опубликовать на сайте", "callback_data": f"rok:{key}"})
+        return {"inline_keyboard": [row]}
+    if state == "ok":
+        return {"inline_keyboard": [[{"text": "🗑 Убрать с сайта", "callback_data": f"rrm:{key}"}]]}
+    return {"inline_keyboard": []}
+
+
+def check_site_reviews(st):
+    if not FB_SECRET or not st.get("owner") or not fb_db():
+        return
+    inbox = fb("GET", "inbox") or {}
+    sent = st.setdefault("rev_sent", {})
+    for key, r in inbox.items():
+        if key in sent or not isinstance(r, dict):
+            continue
+        m = api("sendMessage", chat_id=st["owner"], text=review_msg(key, r), parse_mode="HTML",
+                disable_web_page_preview=True, reply_markup=review_kb(key, r))
+        sent[key] = m["message_id"]
+    for key in list(sent):                       # чистим память о давно обработанных
+        if key not in inbox and len(sent) > 300:
+            sent.pop(key, None)
+
+
+def handle_review_cb(st, cq, act, key):
+    mid = (cq.get("message") or {}).get("message_id")
+    note = None
+    if act == "rok":
+        r = fb("GET", f"inbox/{key}")
+        if not r:
+            note = "Этот отзыв уже обработан"
+        elif int(r.get("stars") or 0) < 4:
+            note = "Отзыв с низкой оценкой не публикуется"
+        else:
+            fb("PUT", f"reviews/{key}", {"name": str(r.get("name", ""))[:40], "text": str(r.get("text", ""))[:1000],
+                                         "stars": int(r.get("stars") or 5), "pid": int(r.get("pid") or 0),
+                                         "t": r.get("t") or int(time.time() * 1000)})
+            fb("DELETE", f"inbox/{key}")
+            safe(api, "editMessageText", chat_id=st["owner"], message_id=mid, text=review_msg(key, r, "ok"),
+                 parse_mode="HTML", disable_web_page_preview=True, reply_markup=review_kb(key, r, "ok"))
+            note = "Опубликовано на сайте ✅"
+    elif act == "rdl":
+        r = fb("GET", f"inbox/{key}") or {}
+        fb("DELETE", f"inbox/{key}")
+        safe(api, "editMessageText", chat_id=st["owner"], message_id=mid, text=review_msg(key, r, "del") if r else "🗑 Отзыв удалён",
+             parse_mode="HTML", disable_web_page_preview=True)
+        note = "Удалено"
+    elif act == "rrm":
+        r = fb("GET", f"reviews/{key}") or {}
+        fb("DELETE", f"reviews/{key}")
+        safe(api, "editMessageText", chat_id=st["owner"], message_id=mid, text=review_msg(key, r, "off") if r else "↩️ Отзыв убран с сайта",
+             parse_mode="HTML", disable_web_page_preview=True)
+        note = "Убрано с сайта"
+    safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=note)
+
+
+def list_site_reviews(st):
+    if not FB_SECRET:
+        return safe(api, "sendMessage", chat_id=st["owner"], text="Отзывы с сайта не подключены: нет секрета FIREBASE_SECRET.")
+    revs = fb("GET", "reviews") or {}
+    if not revs:
+        return safe(api, "sendMessage", chat_id=st["owner"], text="На сайте пока нет опубликованных отзывов.")
+    for key, r in sorted(revs.items(), key=lambda kv: -(kv[1].get("t") or 0))[:30]:
+        safe(api, "sendMessage", chat_id=st["owner"], text=review_msg(key, r, "ok"), parse_mode="HTML",
+             disable_web_page_preview=True, reply_markup=review_kb(key, r, "ok"))
+
+
 def tg_photo_hash(file_id):
     f = safe(api, "getFile", file_id=file_id)
     if not isinstance(f, dict) or not f.get("file_path"):
@@ -1110,7 +1227,7 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
         "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов")
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов в канал\n/sajt — отзывы, опубликованные на сайте (можно убрать)")
 
 
 def is_owner(st, user):
@@ -1134,6 +1251,13 @@ def draft_by_ctrl(st, mid):
 def handle_callback(st, cq):
     if not is_owner(st, cq.get("from")):
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Нет доступа")
+        return
+    rm = re.match(r"^(rok|rdl|rrm):([\w-]+)$", cq.get("data") or "")
+    if rm:
+        try:
+            handle_review_cb(st, cq, rm.group(1), rm.group(2))
+        except Exception as e:  # noqa: BLE001
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
         return
     if cq.get("data") == "vkfix":
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Исправляю цены в VK…")
@@ -1253,6 +1377,9 @@ def handle_message(st, msg):
             "• <b>фото</b>, которые прислали клиенты.\n\n"
             "По каждому пришлю превью с кнопкой «Опубликовать отзыв». Закончить — /gotovo"))
         return
+    if text.startswith("/sajt") or text.startswith("/site"):
+        safe(list_site_reviews, st)
+        return
     if text.startswith("/gotovo"):
         st.pop("rev_until", None)
         safe(api, "sendMessage", chat_id=st["owner"], text="Режим отзывов выключен. Снова присылаю товары как обычно 👍")
@@ -1324,6 +1451,9 @@ def poll(st, seconds):
             except Exception as e:  # noqa: BLE001
                 print("  ! update:", e, file=sys.stderr)
         flush_albums(st)
+        if time.time() - st.get("_rev_check", 0) > 60:
+            st["_rev_check"] = time.time()
+            safe(check_site_reviews, st)
         save_state(st)
     flush_albums(st, force=True)
 
@@ -1543,6 +1673,7 @@ def main():
         return
     st = load_state()
     st.pop("publish_happened", None)
+    st.pop("_rev_check", None)
     me = api("getMe")
     print(f"Бот @{me['username']}")
     upgrade_drafts(st)
