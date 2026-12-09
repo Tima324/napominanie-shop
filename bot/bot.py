@@ -682,8 +682,20 @@ def vk_items():
                 ps = price_set(text)
                 if not ps or not imgs:
                     continue
+                att, odd = [], False
+                for a in post.get("attachments", []):
+                    o = a.get(a.get("type"), {})
+                    if a.get("type") in ("photo", "video", "doc", "audio") and "id" in o:
+                        key = f"_{o['access_key']}" if o.get("access_key") else ""
+                        att.append(f"{a['type']}{o['owner_id']}_{o['id']}{key}")
+                    elif a.get("type") == "link" and o.get("url"):
+                        att.append(o["url"])
+                    else:
+                        odd = True   # опрос, товар и т.п. — при правке потерялись бы, правим вручную
                 items.append({"kind": "пост", "title": first_line(text), "prices": ps, "img": imgs[0],
-                              "url": f"https://vk.com/wall-{gid}_{post['id']}"})
+                              "url": f"https://vk.com/wall-{gid}_{post['id']}",
+                              "fix": None if odd or post.get("copy_history") else
+                                     {"t": "wall", "gid": gid, "id": post["id"], "text": text, "att": ",".join(att)}})
             off += 100
             if off >= r.get("count", 0):
                 break
@@ -701,7 +713,11 @@ def vk_items():
                 if it.get("photos"):
                     img = best_photo(it["photos"][0]) or img
                 items.append({"kind": "товар", "title": it.get("title", ""), "prices": {int(amount) // 100},
-                              "img": img, "url": f"https://vk.com/market-{gid}?w=product-{gid}_{it['id']}"})
+                              "img": img, "url": f"https://vk.com/market-{gid}?w=product-{gid}_{it['id']}",
+                              "fix": {"t": "market", "gid": gid, "id": it["id"], "name": it.get("title", ""),
+                                      "desc": it.get("description", ""),
+                                      "cat": (it.get("category") or {}).get("id"),
+                                      "photos": [ph["id"] for ph in it.get("photos", []) if "id" in ph]}})
             off += 200
             if off >= r.get("count", 0):
                 break
@@ -738,7 +754,7 @@ def price_check(st):
     safe(api, "sendMessage", chat_id=st["owner"], text="Сверяю цены VK и Telegram… это займёт пару минут ⏳")
     items, errors = vk_items()
     ch = CHANNEL.lstrip("@")
-    same, diff, unknown, matched_ids = 0, [], 0, set()
+    same, diff, unknown, matched_ids, fixes = 0, [], 0, set(), []
     for it in items:
         h = None
         if it.get("img"):
@@ -753,6 +769,9 @@ def price_check(st):
         if not tg or tg == it["prices"]:
             same += 1
             continue
+        if len(tg) == 1 and len(it["prices"]) == 1 and it.get("fix"):
+            f = dict(it["fix"], old=next(iter(it["prices"])), new=next(iter(tg)), title=c["title"][:60])
+            fixes.append(f)
         diff.append(f"• <b>{html.escape(c['title'][:60])}</b>\n"
                     f"   Telegram: {fmt_set(tg)} — <a href=\"https://t.me/{ch}/{c['id']}\">пост</a>\n"
                     f"   VK ({it['kind']}): {fmt_set(it['prices'])} — <a href=\"{it['url']}\">ссылка</a>")
@@ -774,6 +793,56 @@ def price_check(st):
         chunk += line + "\n\n"
     if chunk:
         safe(api, "sendMessage", chat_id=st["owner"], text=chunk, parse_mode="HTML", disable_web_page_preview=True)
+    st["vkfix"] = fixes
+    if fixes:
+        manual = len(diff) - len(fixes)
+        safe(api, "sendMessage", chat_id=st["owner"],
+             text=f"Могу поставить в VK цены из Telegram для {len(fixes)} шт." +
+                  (f"\nЕщё {manual} — с несколькими ценами, их лучше поправить вручную по ссылкам." if manual else ""),
+             reply_markup={"inline_keyboard": [[{"text": f"🛠 Исправить в VK ({len(fixes)})", "callback_data": "vkfix"}]]})
+
+
+def replace_price(text, old, new):
+    """Меняет old на new только в строках с ценой."""
+    out, done = [], False
+    for line in text.split("\n"):
+        if PRICE_LINE.search(line) and not re.search(r"\bопт", line, re.I):
+            def sub(m):
+                nonlocal done
+                if to_int(m.group(0)) == old:
+                    done = True
+                    return f"{new:,}".replace(",", " ")
+                return m.group(0)
+            line = re.sub(NUM, sub, line)
+        out.append(line)
+    return "\n".join(out), done
+
+
+def apply_vk_fixes(st):
+    fixes = st.pop("vkfix", None) or []
+    ok, bad = [], []
+    for f in fixes:
+        try:
+            if f["t"] == "wall":
+                text, done = replace_price(f["text"], f["old"], f["new"])
+                if not done:
+                    raise VkError("не нашёл цену в тексте")
+                vk("wall.edit", owner_id=-f["gid"], post_id=f["id"], message=text, attachments=f["att"] or None)
+            else:
+                if not f.get("photos") or not f.get("cat"):
+                    raise VkError("нет фото или категории товара")
+                vk("market.edit", owner_id=-f["gid"], item_id=f["id"], name=f["name"], description=f["desc"] or f["name"],
+                   category_id=f["cat"], price=f["new"], main_photo_id=f["photos"][0],
+                   photo_ids=",".join(map(str, f["photos"][1:5])) or None)
+            ok.append(f"✅ {html.escape(f['title'])}: {fmt(f['old'])} → {fmt(f['new'])}")
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"⚠️ {html.escape(f['title'])}: {html.escape(str(e)[:120])}")
+        time.sleep(0.4)
+    text = "\n".join(ok + bad) or "Нечего исправлять — запустите /sverka заново."
+    if bad and any(" 27 " in b or " 15 " in b for b in bad):
+        text += "\n\nVK не разрешает ключу группы менять это — исправьте вручную по ссылкам из сверки."
+    for i in range(0, len(text), 3800):
+        safe(api, "sendMessage", chat_id=st["owner"], text=text[i:i + 3800], parse_mode="HTML")
 
 
 def vk_check():
@@ -862,6 +931,14 @@ def draft_by_ctrl(st, mid):
 def handle_callback(st, cq):
     if not is_owner(st, cq.get("from")):
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Нет доступа")
+        return
+    if cq.get("data") == "vkfix":
+        safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Исправляю цены в VK…")
+        msg = cq.get("message") or {}
+        if msg.get("message_id"):
+            safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=msg["message_id"],
+                 reply_markup={"inline_keyboard": []})
+        apply_vk_fixes(st)
         return
     parts = (cq.get("data") or "").split(":")
     d = st["drafts"].get(parts[1]) if len(parts) > 1 else None
