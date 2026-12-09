@@ -749,6 +749,23 @@ def trigger_site_update():
     safe(urllib.request.urlopen, req, timeout=30)
 
 
+def upgrade_drafts(st):
+    """Черновики из старой версии бота: добавить рекомендуемую цену и прибыль."""
+    if not st["owner"]:
+        return
+    for d in st["drafts"].values():
+        if d["status"] != "new" or "sug" in d:
+            continue
+        old_default = d.get("retail") or (round_price(d["opt"] * 1.3) if d.get("opt") else None)
+        d["sug"], d["why"] = suggest(d.get("opt"), d.get("retail"))
+        if d.get("price") == old_default:
+            d["price"] = d["sug"]
+        d.setdefault("h", [])
+        d["sim"] = [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(d["text"]))]
+        refresh(st, d)
+    save_state(st)
+
+
 def main():
     if not TOKEN:
         print("BOT_TOKEN не задан — бот пропускает запуск. Добавьте секрет BOT_TOKEN в настройках репозитория.")
@@ -757,6 +774,7 @@ def main():
     st.pop("publish_happened", None)
     me = api("getMe")
     print(f"Бот @{me['username']}")
+    upgrade_drafts(st)
     poll(st, 1)                 # сначала разобрать накопившиеся нажатия
     check_sources(st)
     save_state(st)
