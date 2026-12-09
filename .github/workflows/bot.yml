@@ -1,0 +1,44 @@
+name: Бот для канала
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # каждые 10 минут (GitHub иногда запускает с опозданием)
+  workflow_dispatch:          # ручной запуск
+
+permissions:
+  contents: read
+  actions: write              # чтобы после публикации сразу обновить сайт
+
+concurrency:
+  group: shop-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # состояние бота (какие посты уже видели, черновики) хранится в кэше,
+      # а не в репозитории — чтобы не светить его публично
+      - name: Загрузить состояние
+        uses: actions/cache/restore@v4
+        with:
+          path: bot/state.json
+          key: bot-state-${{ github.run_id }}
+          restore-keys: bot-state-
+
+      - name: Запустить бота
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          RUN_SECONDS: "420"
+          GH_TOKEN: ${{ github.token }}
+        run: python3 bot/bot.py
+
+      - name: Сохранить состояние
+        if: always() && hashFiles('bot/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: bot/state.json
+          key: bot-state-${{ github.run_id }}-${{ github.run_attempt }}
