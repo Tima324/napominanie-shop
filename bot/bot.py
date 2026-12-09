@@ -1389,6 +1389,568 @@ def promo_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"], text=note)
 
 
+
+# ===================== ОСНОВНОЙ КАНАЛ @napominanie444 =====================
+MAIN_CHANNEL = "@napominanie444"
+MAIN_SLOTS = [(5, 0, "post"), (10, 0, "video"), (15, 0, "post"), (20, 0, "video")]   # по Москве
+QUIZ_FROM, QUIZ_TO = (7, 30), (21, 30)      # викторина — в случайное время в этом окне
+QUIZ_START_DAY = "2026-12-11"               # первая викторина (последняя была 09.12)
+MSK = 3 * 3600
+KIND_RU = {"post": "пост", "video": "видео"}
+MAIN_JUNK = re.compile(
+    r"подпис|подпиш|переходи|ссылка в (био|профиле|описании)|наш (канал|инстаграм)|instagram|инстаграм|"
+    r"youtube|ютуб|tiktok|тикток|vk\.com|t\.me/(?!napominanie)|telegram\.me/(?!napominanie)", re.I)
+
+
+def msk_now():
+    return time.time() + MSK
+
+
+def msk_fmt(ts, with_day=True):
+    t = time.gmtime(ts + MSK)
+    today = time.gmtime(msk_now())
+    if not with_day:
+        return time.strftime("%H:%M", t)
+    if t.tm_yday == today.tm_yday and t.tm_year == today.tm_year:
+        d = "сегодня"
+    elif time.strftime("%Y-%m-%d", t) == time.strftime("%Y-%m-%d", time.gmtime(msk_now() + 86400)):
+        d = "завтра"
+    else:
+        d = time.strftime("%d.%m", t)
+    return f"{d} в {time.strftime('%H:%M', t)}"
+
+
+def msk_ts(y, mo, d, h, mi):
+    import calendar
+    return calendar.timegm((y, mo, d, h, mi, 0)) - MSK
+
+
+def ent_html(text, ents):
+    """Текст + entities Telegram → HTML (с учётом UTF-16 смещений)."""
+    if not text:
+        return ""
+    u = text.encode("utf-16-le")
+    n = len(u) // 2
+    tags = {"bold": ("<b>", "</b>"), "italic": ("<i>", "</i>"), "underline": ("<u>", "</u>"),
+            "strikethrough": ("<s>", "</s>"), "spoiler": ("<tg-spoiler>", "</tg-spoiler>"),
+            "code": ("<code>", "</code>"), "pre": ("<pre>", "</pre>"),
+            "blockquote": ("<blockquote>", "</blockquote>"),
+            "expandable_blockquote": ("<blockquote expandable>", "</blockquote>")}
+    opens, closes = {}, {}
+    for e in ents or []:
+        t = e.get("type")
+        if t == "text_link":
+            pair = (f'<a href="{html.escape(e["url"], quote=True)}">', "</a>")
+        elif t in tags:
+            pair = tags[t]
+        else:
+            continue
+        s, l = e["offset"], e["length"]
+        opens.setdefault(s, []).append((l, pair[0], pair[1]))
+    out, stack = [], []
+    for i in range(n + 1):
+        while stack and stack[-1][0] == i:
+            out.append(stack.pop()[1])
+        for l, o, c in sorted(opens.get(i, []), key=lambda x: -x[0]):
+            out.append(o)
+            stack.append((i + l, c))
+            stack.sort(key=lambda x: -x[0])
+        if i < n:
+            out.append(html.escape(u[2 * i:2 * i + 2].decode("utf-16-le", "surrogatepass")))
+    s = "".join(out)
+    try:
+        return s.encode("utf-16", "surrogatepass").decode("utf-16")
+    except UnicodeDecodeError:
+        return s
+
+
+def main_clean(h):
+    """Убираем рекламу чужих каналов: строки с подпиской, чужими @ и ссылками."""
+    out = []
+    for line in h.split("\n"):
+        plain = re.sub(r"<[^>]+>", "", line)
+        balanced = len(re.findall(r"<(?!/)[^>]+>", line)) == len(re.findall(r"</[^>]+>", line))
+        if balanced and (MAIN_JUNK.search(plain) or MAIN_JUNK.search(line)):
+            continue
+        line = re.sub(r"(?<![\w/])@(?!napominanie)[A-Za-z]\w{3,}", "", line)
+        out.append(line.rstrip())
+    s = "\n".join(out)
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    return s
+
+
+def plain_len(h):
+    return len(html.unescape(re.sub(r"<[^>]+>", "", h or "")))
+
+
+def msg_media(msg):
+    if msg.get("photo"):
+        return {"type": "photo", "file_id": msg["photo"][-1]["file_id"]}
+    for t in ("video", "animation", "document", "audio"):
+        if msg.get(t):
+            return {"type": t, "file_id": msg[t]["file_id"]}
+    return None
+
+
+def main_mode(st):
+    return bool(st.get("main_mode"))
+
+
+def main_new(st, media, h, src_note=""):
+    mp = st.setdefault("mp", {})
+    i = str(st.get("mp_seq", 0) + 1)
+    st["mp_seq"] = int(i)
+    kind = "video" if any(m["type"] in ("video", "animation") for m in media) else "post"
+    d = {"id": i, "media": media, "html": main_clean(h), "orig": h, "kind": kind, "status": "new", "at": None, "prev": []}
+    mp[i] = d
+    main_preview(st, d)
+
+
+def main_send(chat, d, silent=False):
+    """Отправить пост (в канал или владельцу как превью). Возвращает список id сообщений."""
+    h, media = d["html"], d["media"]
+    ids = []
+    long_cap = plain_len(h) > 1024
+    cap = None if long_cap else (h or None)
+    if not media:
+        ids.append(api("sendMessage", chat_id=chat, text=h or "—", parse_mode="HTML",
+                       disable_notification=silent)["message_id"])
+        return ids
+    if len(media) == 1:
+        m = media[0]
+        meth = {"photo": "sendPhoto", "video": "sendVideo", "animation": "sendAnimation",
+                "document": "sendDocument", "audio": "sendAudio"}[m["type"]]
+        ids.append(api(meth, chat_id=chat, **{m["type"]: m["file_id"]}, caption=cap,
+                       parse_mode="HTML" if cap else None, disable_notification=silent)["message_id"])
+    else:
+        group = []
+        for k, m in enumerate(media[:10]):
+            it = {"type": m["type"] if m["type"] in ("photo", "video", "document", "audio") else "video", "media": m["file_id"]}
+            if k == 0 and cap:
+                it["caption"], it["parse_mode"] = cap, "HTML"
+            group.append(it)
+        ids += [x["message_id"] for x in api("sendMediaGroup", chat_id=chat, media=group, disable_notification=silent)]
+    if long_cap:
+        ids.append(api("sendMessage", chat_id=chat, text=h, parse_mode="HTML", disable_notification=silent)["message_id"])
+    return ids
+
+
+def main_kb(st, d):
+    if d["status"] == "queued":
+        return {"inline_keyboard": [
+            [{"text": "⏰ Другое время", "callback_data": f"mt:{d['id']}"}, {"text": "🚀 Сейчас", "callback_data": f"mn:{d['id']}"}],
+            [{"text": "✏️ Текст", "callback_data": f"me:{d['id']}"}, {"text": "↩️ Снять с очереди", "callback_data": f"mu:{d['id']}"}],
+            [{"text": "❌ Удалить", "callback_data": f"md:{d['id']}"}]]}
+    nxt = main_next_slot(st, d["kind"])
+    rows = [[{"text": f"📅 В очередь — {msk_fmt(nxt)}", "callback_data": f"mq:{d['id']}"}],
+            [{"text": "⏰ Другое время", "callback_data": f"mt:{d['id']}"}, {"text": "🚀 Сейчас", "callback_data": f"mn:{d['id']}"}],
+            [{"text": "✏️ Текст", "callback_data": f"me:{d['id']}"}, {"text": "🧹 Без текста", "callback_data": f"mc:{d['id']}"}]]
+    if d.get("orig") and d["orig"] != d["html"]:
+        rows.append([{"text": "↩️ Вернуть исходный текст", "callback_data": f"mo:{d['id']}"}])
+    rows.append([{"text": "🔁 Это видео" if d["kind"] == "post" else "🔁 Это пост", "callback_data": f"mk:{d['id']}"},
+                 {"text": "❌ Удалить", "callback_data": f"md:{d['id']}"}])
+    return {"inline_keyboard": rows}
+
+
+def main_ctrl_text(st, d):
+    head = f"📚 <b>Основной канал · {KIND_RU[d['kind']]} №{d['id']}</b>\n"
+    if d["status"] == "queued":
+        return head + f"📅 Выйдет <b>{msk_fmt(d['at'])}</b>"
+    if d["status"] == "posted":
+        return head + f"✅ Опубликован {msk_fmt(d['at'])}"
+    if d["status"] == "deleted":
+        return head + "❌ Удалён"
+    note = "Выше — как пост будет выглядеть в канале.\n"
+    if d.get("orig") and d["orig"] != d["html"]:
+        note += "🧹 Я убрал из текста рекламу/ссылки чужих каналов.\n"
+    note += "Чтобы изменить текст — ответьте на это сообщение новым текстом."
+    return head + note
+
+
+def main_preview(st, d):
+    for mid in d.get("prev", []):
+        safe(api, "deleteMessage", chat_id=st["owner"], message_id=mid)
+    if d.get("ctrl"):
+        safe(api, "deleteMessage", chat_id=st["owner"], message_id=d["ctrl"])
+    d["prev"] = main_send(st["owner"], d, silent=True)
+    d["ctrl"] = api("sendMessage", chat_id=st["owner"], text=main_ctrl_text(st, d), parse_mode="HTML",
+                    reply_markup=main_kb(st, d), reply_parameters={"message_id": d["prev"][0], "allow_sending_without_reply": True})["message_id"]
+
+
+def main_refresh(st, d):
+    safe(api, "editMessageText", chat_id=st["owner"], message_id=d["ctrl"], text=main_ctrl_text(st, d),
+         parse_mode="HTML", reply_markup=main_kb(st, d) if d["status"] in ("new", "queued") else {"inline_keyboard": []})
+
+
+def main_busy(st):
+    return {d["at"] for d in st.get("mp", {}).values() if d["status"] == "queued"}
+
+
+def main_slots(kind=None, days=30, start=None):
+    now = start or time.time() + 120
+    t = time.gmtime(now + MSK)
+    out = []
+    for dd in range(days):
+        for h, mi, k in MAIN_SLOTS:
+            ts = msk_ts(t.tm_year, t.tm_mon, t.tm_mday, h, mi) + dd * 86400
+            if ts > now and (kind is None or k == kind):
+                out.append((ts, k))
+    return sorted(out)
+
+
+def main_next_slot(st, kind):
+    busy = main_busy(st)
+    for ts, k in main_slots(kind):
+        if ts not in busy:
+            return ts
+    return time.time() + 3600
+
+
+def main_publish(st, d):
+    try:
+        ids = main_send(MAIN_CHANNEL, d)
+    except TgError as e:
+        msg = str(e)
+        hint = (" Добавьте бота администратором канала @napominanie444 с правом публикации."
+                if re.search(r"not enough rights|chat not found|administrator|forbidden", msg, re.I) else "")
+        safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Не получилось выложить {KIND_RU[d['kind']]} №{d['id']}: {msg[:150]}.{hint}")
+        d["status"], d["at"] = "new", None
+        main_refresh(st, d)
+        return False
+    d["status"], d["at"], d["chan_ids"] = "posted", time.time(), ids
+    main_refresh(st, d)
+    return True
+
+
+def main_admin_check(st):
+    """Раз в 6 часов, пока не получится: проверяем, что бот — администратор основного канала."""
+    if st.get("mp_admin_ok") or time.time() - st.get("mp_admin_chk", 0) < 6 * 3600:
+        return
+    st["mp_admin_chk"] = time.time()
+    ok = False
+    try:
+        me = api("getMe")
+        m = api("getChatMember", chat_id=MAIN_CHANNEL, user_id=me["id"])
+        ok = m.get("status") in ("administrator", "creator") and m.get("can_post_messages", True)
+    except TgError:
+        pass
+    if ok:
+        st["mp_admin_ok"] = True
+        safe(api, "sendMessage", chat_id=st["owner"], text="✅ Я администратор @napominanie444 — могу выкладывать посты, видео и викторины.")
+    else:
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=(
+            "⚠️ Чтобы я мог выкладывать в основной канал, добавьте меня администратором:\n"
+            "@napominanie444 → Управление каналом → Администраторы → Добавить → найдите меня по имени → "
+            "включите «Публикация сообщений», «Редактирование» и «Удаление сообщений» → Сохранить."))
+
+
+def main_tick(st):
+    if not st.get("owner"):
+        return
+    main_admin_check(st)
+    for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
+        if d["status"] == "queued" and d["at"] <= time.time():
+            main_publish(st, d)
+    # вечером напоминаем, если на завтра не хватает постов
+    t = time.gmtime(msk_now())
+    day = time.strftime("%Y-%m-%d", t)
+    if t.tm_hour == 21 and st.get("mp_remind") != day:
+        st["mp_remind"] = day
+        busy = main_busy(st)
+        tday = time.strftime("%Y-%m-%d", time.gmtime(msk_now() + 86400))
+        tomorrow = [(ts, kk) for ts, kk in main_slots(days=3) if time.strftime("%Y-%m-%d", time.gmtime(ts + MSK)) == tday]
+        miss = [f"{msk_fmt(ts, False)} — {KIND_RU[kk]}" for ts, kk in tomorrow if ts not in busy]
+        if miss:
+            safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+                 text="📚 <b>Основной канал:</b> на завтра в очереди не хватает:\n" + "\n".join("• " + m for m in miss) +
+                      "\n\nПришлите посты и видео сюда (режим /kanal).")
+    main_quiz_tick(st)
+
+
+def main_queue_list(st):
+    q = sorted((d for d in st.get("mp", {}).values() if d["status"] == "queued"), key=lambda x: x["at"])
+    qz = st.get("quiz", {}).get("plan")
+    lines = ["📚 <b>Очередь основного канала</b>\n"]
+    if not q:
+        lines.append("Пока пусто. Включите /kanal и присылайте посты и видео.")
+    for d in q[:30]:
+        lines.append(f"• {msk_fmt(d['at'])} — {KIND_RU[d['kind']]} №{d['id']}")
+    if qz and not qz.get("done"):
+        lines.append(f"\n🧩 Викторина: {msk_fmt(qz['at'])}")
+    api("sendMessage", chat_id=st["owner"], text="\n".join(lines), parse_mode="HTML")
+
+
+def main_time_kb(st, d):
+    busy = main_busy(st)
+    rows, row = [], []
+    for ts, k in main_slots(d["kind"], days=4)[:8]:
+        if ts in busy and ts != d.get("at"):
+            continue
+        row.append({"text": msk_fmt(ts), "callback_data": f"ms:{d['id']}:{int(ts)}"})
+        if len(row) == 2:
+            rows.append(row)
+            row = []
+    if row:
+        rows.append(row)
+    rows.append([{"text": "↩️ Назад", "callback_data": f"mb:{d['id']}"}])
+    return {"inline_keyboard": rows}
+
+
+def parse_when(text):
+    """«21:30», «завтра 9:00», «12.12 18:00» → timestamp (по Москве)."""
+    m = re.search(r"(\d{1,2})[:.](\d{2})\s*$", text.strip())
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2))
+    t = time.gmtime(msk_now())
+    y, mo, d = t.tm_year, t.tm_mon, t.tm_mday
+    dm = re.search(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\s+\d{1,2}[:.]\d{2}", text)
+    if dm:
+        d, mo = int(dm.group(1)), int(dm.group(2))
+        if dm.group(3):
+            y = int(dm.group(3)) + (2000 if len(dm.group(3)) == 2 else 0)
+        elif mo < t.tm_mon:
+            y += 1
+        return msk_ts(y, mo, d, h, mi)
+    ts = msk_ts(y, mo, d, h, mi)
+    if re.search(r"завтра", text, re.I):
+        ts += 86400
+    elif ts < time.time():
+        ts += 86400
+    return ts
+
+
+def main_handle_cb(st, cq, act, i, arg=None):
+    d = st.get("mp", {}).get(i)
+    ans = lambda t=None: safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=t)
+    if not d or d["status"] in ("posted", "deleted"):
+        return ans("Этот пост уже обработан")
+    if act == "mq":
+        d["at"], d["status"] = main_next_slot(st, d["kind"]), "queued"
+        main_refresh(st, d)
+        return ans(f"В очереди: {msk_fmt(d['at'])}")
+    if act == "mn":
+        ans("Публикую…")
+        main_publish(st, d)
+        return
+    if act == "mt":
+        safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=d["ctrl"], reply_markup=main_time_kb(st, d))
+        st["await"][str(d["ctrl"])] = [i, "mtime"]
+        return ans("Выберите время или ответьте на сообщение временем, например 21:30 или 12.12 18:00")
+    if act == "ms":
+        d["at"], d["status"] = int(arg), "queued"
+        main_refresh(st, d)
+        return ans(f"Выйдет {msk_fmt(d['at'])}")
+    if act == "mb":
+        main_refresh(st, d)
+        return ans()
+    if act == "mu":
+        d["status"], d["at"] = "new", None
+        main_refresh(st, d)
+        return ans("Снято с очереди")
+    if act == "me":
+        st["await"][str(d["ctrl"])] = [i, "mtext"]
+        safe(api, "sendMessage", chat_id=st["owner"], text="Ответьте на сообщение с кнопками новым текстом — можно с жирным, курсивом и цитатами 👆",
+             reply_parameters={"message_id": d["ctrl"], "allow_sending_without_reply": True})
+        return ans()
+    if act in ("mc", "mo"):
+        d["html"] = "" if act == "mc" else d["orig"]
+        main_preview(st, d)
+        return ans("Готово")
+    if act == "mk":
+        d["kind"] = "post" if d["kind"] == "video" else "video"
+        if d["status"] == "queued":
+            d["at"] = main_next_slot(st, d["kind"])
+        main_refresh(st, d)
+        return ans("Тип изменён")
+    if act == "md":
+        d["status"] = "deleted"
+        for mid in d.get("prev", []):
+            safe(api, "deleteMessage", chat_id=st["owner"], message_id=mid)
+        main_refresh(st, d)
+        return ans("Удалено")
+    ans()
+
+
+def main_on_reply(st, d, kind, msg):
+    text = msg.get("text") or msg.get("caption") or ""
+    if kind == "mtime":
+        ts = parse_when(text)
+        if not ts or ts < time.time():
+            safe(api, "sendMessage", chat_id=st["owner"], text="Не понял время. Пример: 21:30, завтра 9:00 или 12.12 18:00")
+            return
+        d["at"], d["status"] = ts, "queued"
+        main_refresh(st, d)
+        safe(api, "sendMessage", chat_id=st["owner"], text=f"Готово, выйдет {msk_fmt(ts)} 👆", disable_notification=True)
+        return
+    h = ent_html(text, msg.get("entities") or msg.get("caption_entities"))
+    d["html"] = d["orig"] = h
+    main_preview(st, d)
+
+
+def main_flush(st, force=False):
+    for gid, a in list(st.setdefault("mp_alb", {}).items()):
+        if force or time.time() - a["t"] > 3:
+            del st["mp_alb"][gid]
+            main_new(st, a["media"], a["html"])
+
+
+def main_on_message(st, msg):
+    """Сообщение владельца в режиме основного канала (или видео). True — обработано."""
+    media = msg_media(msg)
+    text = msg.get("text") or msg.get("caption") or ""
+    h = ent_html(text, msg.get("entities") or msg.get("caption_entities"))
+    gid = msg.get("media_group_id")
+    if media and gid:
+        a = st.setdefault("mp_alb", {}).setdefault(gid, {"media": [], "html": "", "t": 0})
+        a["media"].append(media)
+        a["html"] = a["html"] or h
+        a["t"] = time.time()
+        return True
+    if media or (text and not text.startswith("/")):
+        main_new(st, [media] if media else [], h)
+        return True
+    return False
+
+
+# ---------- викторины ----------
+def quiz_bank():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from quiz_bank import QUIZ
+    return QUIZ
+
+
+def quiz_pick_time(day):
+    import random
+    y, mo, d = map(int, day.split("-"))
+    lo = msk_ts(y, mo, d, *QUIZ_FROM)
+    hi = msk_ts(y, mo, d, *QUIZ_TO)
+    slots = [msk_ts(y, mo, d, h, mi) for h, mi, _ in MAIN_SLOTS]
+    for _ in range(200):
+        ts = random.randint(lo, hi) // 60 * 60
+        fol = ts + random.randint(40, 60) * 60
+        if all(abs(ts - s) > 40 * 60 and abs(fol - s) > 25 * 60 for s in slots):
+            return ts, fol
+    return lo, lo + 45 * 60
+
+
+def quiz_next(st, day=None):
+    qs = st.setdefault("quiz", {})
+    used = qs.setdefault("used", [])
+    bank = quiz_bank()
+    free = [i for i in range(len(bank)) if i not in used]
+    if not free:
+        used.clear()
+        free = list(range(len(bank)))
+        safe(api, "sendMessage", chat_id=st["owner"], text="🧩 Все викторины из банка уже были — начинаю по кругу. Напишите мне, если нужны новые вопросы.")
+    q = free[0]
+    day = day or qs.get("next_day") or QUIZ_START_DAY
+    at, fol = quiz_pick_time(day)
+    while at < time.time() + 600:       # день уже прошёл — переносим
+        y, mo, dd = map(int, day.split("-"))
+        day = time.strftime("%Y-%m-%d", time.gmtime(msk_ts(y, mo, dd, 12, 0) + MSK + 86400))
+        at, fol = quiz_pick_time(day)
+    qs["plan"] = {"day": day, "q": q, "at": at, "fol": fol}
+    quiz_preview(st)
+
+
+def quiz_preview(st):
+    p = st["quiz"]["plan"]
+    e, q, c, w, f = quiz_bank()[p["q"]]
+    if p.get("ctrl"):
+        safe(api, "deleteMessage", chat_id=st["owner"], message_id=p["ctrl"])
+    txt = (f"🧩 <b>Следующая викторина — {msk_fmt(p['at'])}</b>\n\n{html.escape(e + ' ' + q)}\n"
+           f"✅ {html.escape(c)}\n" + "".join(f"▫️ {html.escape(x)}\n" for x in w) + "▫️ Не знаю, но очень хочу узнать ответ\n\n"
+           f"Через ~{(p['fol'] - p['at']) // 60} мин выйдет пост с ответом и доводом:\n<blockquote expandable>{f}</blockquote>")
+    kb = {"inline_keyboard": [[{"text": "🔄 Другой вопрос", "callback_data": "qz:swap"}, {"text": "🚀 Выложить сейчас", "callback_data": "qz:now"}],
+                              [{"text": "⏭ Пропустить этот день", "callback_data": "qz:skip"}]]}
+    p["ctrl"] = api("sendMessage", chat_id=st["owner"], text=txt[:4000], parse_mode="HTML", reply_markup=kb, disable_notification=True)["message_id"]
+
+
+def quiz_post(st):
+    import random
+    p = st["quiz"]["plan"]
+    e, q, c, w, f = quiz_bank()[p["q"]]
+    opts = w[:] + [c]
+    random.shuffle(opts)
+    opts.append("Не знаю, но очень хочу узнать ответ")
+    api("sendPoll", chat_id=MAIN_CHANNEL, question=f"{e} {q}", options=[{"text": o} for o in opts],
+        type="quiz", correct_option_id=opts.index(c), is_anonymous=True)
+    p["posted"] = time.time()
+    st["quiz"]["used"].append(p["q"])
+    safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=p.get("ctrl"), reply_markup={"inline_keyboard": []})
+    safe(api, "sendMessage", chat_id=st["owner"], text=f"🧩 Викторина опубликована. Ответ с доводом выйдет {msk_fmt(p['fol'])}.", disable_notification=True)
+
+
+def quiz_done(st):
+    p = st["quiz"]["plan"]
+    y, mo, d = map(int, p["day"].split("-"))
+    st["quiz"]["next_day"] = time.strftime("%Y-%m-%d", time.gmtime(msk_ts(y, mo, d, 12, 0) + MSK + 2 * 86400))
+    st["quiz"]["plan"] = None
+    quiz_next(st)
+
+
+def main_quiz_tick(st):
+    qs = st.setdefault("quiz", {})
+    if not qs.get("plan"):
+        quiz_next(st)
+        return
+    p = qs["plan"]
+    if not p.get("posted") and time.time() >= p["at"]:
+        try:
+            quiz_post(st)
+        except TgError as e:
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Викторина не вышла: {str(e)[:150]}. Бот должен быть администратором @napominanie444.")
+            p["at"] = time.time() + 1800
+        return
+    if p.get("posted") and not p.get("fol_done") and time.time() >= p["fol"]:
+        f = quiz_bank()[p["q"]][4]
+        api("sendMessage", chat_id=MAIN_CHANNEL, text=f, parse_mode="HTML", disable_web_page_preview=True)
+        p["fol_done"] = True
+        quiz_done(st)
+
+
+def quiz_handle_cb(st, cq, act):
+    ans = lambda t=None: safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=t)
+    p = st.get("quiz", {}).get("plan")
+    if not p or p.get("posted"):
+        return ans("Эта викторина уже вышла")
+    if act == "swap":
+        bank = quiz_bank()
+        used = set(st["quiz"].get("used", []))
+        free = [i for i in range(len(bank)) if i not in used and i != p["q"]]
+        if free:
+            p["q"] = ([i for i in free if i > p["q"]] or free)[0]
+        quiz_preview(st)
+        return ans("Заменил вопрос")
+    if act == "now":
+        ans("Публикую…")
+        p["fol"] = time.time() + 45 * 60
+        quiz_post(st)
+        return
+    if act == "skip":
+        st["quiz"]["plan"] = None
+        st["quiz"]["next_day"] = time.strftime("%Y-%m-%d", time.gmtime(time.time() + MSK + 86400))
+        quiz_next(st)
+        return ans("Перенёс на следующий день")
+    ans()
+
+
+HELP = ("Ассаляму алейкум! Я помогаю вести ваши каналы.\n\n"
+        "🛍 <b>Магазин @napominanie_shop</b>\n"
+        "• Сам слежу за каналами оптовиков и присылаю новые товары на проверку.\n"
+        "• Перешлите мне пост из любого канала или пришлите фото с подписью — я оформлю его как товар.\n"
+        "• Каждый день в 10:00 присылаю подборку товаров поставщиков, которых у вас ещё нет.\n"
+        "/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов\n"
+        "/sajt — отзывы на сайте\n/stat — статистика сайта\n\n"
+        "📚 <b>Основной канал @napominanie444</b>\n"
+        "/kanal — режим основного канала: всё, что пришлёте, пойдёт туда\n"
+        "/magazin — вернуться к товарам магазина\n"
+        "/ochered — очередь постов и ближайшая викторина\n"
+        "Видео всегда идут в основной канал. Расписание: 05:00 пост · 10:00 видео · 15:00 пост · 20:00 видео. "
+        "Викторины — через день в случайное время.")
+
+
 def is_owner(st, user):
     if not user:
         return False
@@ -1410,6 +1972,20 @@ def draft_by_ctrl(st, mid):
 def handle_callback(st, cq):
     if not is_owner(st, cq.get("from")):
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Нет доступа")
+        return
+    mm = re.match(r"^(mq|mn|mt|ms|mb|mu|me|mc|mo|mk|md):(\d+)(?::(\d+))?$", cq.get("data") or "")
+    if mm:
+        try:
+            main_handle_cb(st, cq, mm.group(1), mm.group(2), mm.group(3))
+        except Exception as e:  # noqa: BLE001
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
+        return
+    qm = re.match(r"^qz:(swap|now|skip)$", cq.get("data") or "")
+    if qm:
+        try:
+            quiz_handle_cb(st, cq, qm.group(1))
+        except Exception as e:  # noqa: BLE001
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
         return
     rm = re.match(r"^(rok|rdl|rrm):([\w-]+)$", cq.get("data") or "")
     if rm:
@@ -1476,6 +2052,19 @@ def handle_message(st, msg):
     text = msg.get("text") or msg.get("caption") or ""
     reply = msg.get("reply_to_message")
 
+    # ответ по основному каналу (новый текст / время)
+    if reply:
+        tgt = st["await"].get(str(reply["message_id"]))
+        md_ = st.get("mp", {}).get(tgt[0]) if tgt and tgt[1] in ("mtext", "mtime") else None
+        if not md_:
+            md_ = next((x for x in st.get("mp", {}).values()
+                        if x.get("ctrl") == reply["message_id"] and x["status"] in ("new", "queued")), None)
+            tgt = [None, "mtext"] if md_ else tgt
+        if md_:
+            st["await"].pop(str(reply["message_id"]), None)
+            main_on_reply(st, md_, tgt[1], msg)
+            return
+
     # ответ на подсказку или на карточку товара
     if reply and not msg.get("photo"):
         target = st["await"].pop(str(reply["message_id"]), None)
@@ -1506,6 +2095,27 @@ def handle_message(st, msg):
             refresh(st, d)
             safe(api, "sendMessage", chat_id=st["owner"], text=f"Готово, товар №{d['id']} обновлён 👆",
                  disable_notification=True)
+            return
+
+    if text.startswith("/kanal"):
+        st["main_mode"] = True
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=(
+            "📚 <b>Режим основного канала включён</b> (@napominanie444)\n\n"
+            "Присылайте или пересылайте сюда посты, фото, альбомы и видео — я уберу рекламу чужих каналов, "
+            "покажу, как это будет выглядеть, и поставлю в очередь:\n"
+            "05:00 пост · 10:00 видео · 15:00 пост · 20:00 видео\n\n"
+            "Вернуться к товарам магазина — /magazin\nОчередь — /ochered"))
+        return
+    if text.startswith("/magazin"):
+        st["main_mode"] = False
+        safe(api, "sendMessage", chat_id=st["owner"],
+             text="🛍 Режим магазина: принимаю товары для @napominanie_shop. Основной канал — /kanal")
+        return
+    if text.startswith("/ochered") or text.startswith("/queue"):
+        safe(main_queue_list, st)
+        return
+    if (main_mode(st) or msg.get("video") or msg.get("animation")) and not text.startswith("/"):
+        if safe(main_on_message, st, msg):
             return
 
     is_rev = review_mode(st) or bool(re.match(r"^\s*отзыв", text, re.I))
@@ -1576,7 +2186,7 @@ def handle_message(st, msg):
     if msg.get("forward_origin") and text:
         new_draft(st, text, [], fwd_src(msg))
         return
-    safe(api, "sendMessage", chat_id=st["owner"], text=HELP)
+    safe(api, "sendMessage", chat_id=st["owner"], text=HELP, parse_mode="HTML")
 
 
 def fwd_src(msg):
@@ -1613,13 +2223,16 @@ def poll(st, seconds):
             except Exception as e:  # noqa: BLE001
                 print("  ! update:", e, file=sys.stderr)
         flush_albums(st)
+        safe(main_flush, st)
         if time.time() - st.get("_rev_check", 0) > 60:
             st["_rev_check"] = time.time()
             safe(check_site_reviews, st)
             safe(views_snapshot, st)
             safe(promo_tick, st)
+            safe(main_tick, st)
         save_state(st)
     flush_albums(st, force=True)
+    safe(main_flush, st, True)
 
 
 # ---------- каналы поставщиков ----------
