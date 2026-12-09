@@ -41,16 +41,17 @@ SITE = "https://napominanie-shop.ru/"
 FIRST_RUN_PER_SOURCE = 2             # сколько последних постов прислать при самом первом запуске
 MARKUPS = [30, 50, 100]              # кнопки наценки, %
 
-# Как бот считает рекомендуемую цену от оптовой (закупочной):
-TIERS = [            # (опт до, наценка) — дешёвым товарам наценка больше, дорогим меньше
-    (100, 1.00),     # до 100 ₽ — ×2
-    (300, 0.60),     # до 300 ₽ — +60%
-    (1000, 0.45),    # до 1000 ₽ — +45%
-    (3000, 0.35),    # до 3000 ₽ — +35%
-    (10**9, 0.25),   # дороже — +25%
+# Как бот считает рекомендуемую цену.
+# Закупка = розница поставщика (столько вы платите за 1 шт.), если её нет — оптовая цена.
+# Наценка покрывает дорогу, отправку и ваш труд: дешёвым товарам больше, дорогим меньше.
+TIERS = [            # (закупка до, наценка)
+    (200, 1.00),     # до 200 ₽ — ×2
+    (500, 0.70),     # до 500 ₽ — +70%
+    (1500, 0.50),    # до 1500 ₽ — +50%
+    (3000, 0.40),    # до 3000 ₽ — +40%   (ихрам 1600 → 2250)
+    (10**9, 0.30),   # дороже — +30%
 ]
-MIN_PROFIT = 50      # не меньше стольких рублей прибыли с товара (если позволяет рынок)
-RETAIL_CAP = 1.05    # не дороже розницы поставщика больше чем на 5% — чтобы покупателям было честно
+MIN_PROFIT = 50      # не меньше стольких рублей прибыли с товара
 DUP_DISTANCE = 6     # насколько похожими должны быть фото, чтобы считать товар повтором (0–64)
 
 _raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
@@ -222,34 +223,41 @@ def round_price(v):
     return int(math.ceil(v / step) * step)
 
 
-def suggest(opt, retail):
+def cost_of(d):
+    """Сколько вы платите поставщику за 1 шт."""
+    return d.get("cost") or d.get("retail") or d.get("opt")
+
+
+def suggest_for(d):
     """Рекомендуемая цена и пояснение."""
-    if opt:
-        mk = next(m for lim, m in TIERS if opt <= lim)
-        t = max(opt * (1 + mk), opt + MIN_PROFIT)
-        why = f"закупка {fmt(opt)} + наценка"
-        if retail and t > retail * RETAIL_CAP:
-            t = max(retail * RETAIL_CAP, opt + min(MIN_PROFIT, opt * 0.5))
-            why += f", но не сильно дороже их розницы ({fmt(retail)})"
-        v = round_price(t)
-        if retail and v > retail * RETAIL_CAP:          # после округления не вылезать за потолок
-            step = 10 if v < 1000 else (50 if v < 5000 else 100)
-            v = max(int(retail * RETAIL_CAP // step * step), opt + 1)
-        return v, why
-    if retail:
-        return round_price(retail), "закупка неизвестна — предлагаю как в рознице у поставщика"
-    return None, ""
+    c = cost_of(d)
+    if not c:
+        return None, ""
+    mk = next(m for lim, m in TIERS if c <= lim)
+    v = round_price(max(c * (1 + mk), c + MIN_PROFIT))
+    if d.get("cost"):
+        src = "ваша закупка"
+    elif d.get("retail"):
+        src = "розница поставщика"
+    else:
+        src = "оптовая цена"
+    return v, f"{src} {fmt(c)} + {round(mk * 100)}% (дорога, отправка, ваш труд)"
 
 
 def profit_line(d):
-    if not (d.get("opt") and d.get("price")):
+    c = cost_of(d)
+    if not (c and d.get("price")):
         return ""
-    p = d["price"] - d["opt"]
-    pct = round(p * 100 / d["opt"])
+    p = d["price"] - c
+    pct = round(p * 100 / c)
     if p <= 0:
-        return f"⚠️ <b>Убыток {fmt(-p)}</b> — цена ниже закупки!\n"
-    warn = " ⚠️ маловато" if p < 30 or pct < 12 else ""
-    return f"Прибыль: <b>{fmt(p)}</b> (+{pct}%){warn}\n"
+        out = f"⚠️ <b>Убыток {fmt(-p)}</b> — цена не выше закупки ({fmt(c)})!\n"
+    else:
+        warn = " ⚠️ маловато" if p < 30 or pct < 12 else ""
+        out = f"Прибыль: <b>{fmt(p)}</b> (+{pct}%) при закупке по {fmt(c)}{warn}\n"
+    if d.get("opt") and d["opt"] < c:
+        out += f"Если брать оптом (по {fmt(d['opt'])}): прибыль {fmt(d['price'] - d['opt'])} с шт.\n"
+    return out
 
 
 # ---------- поиск повторов ----------
@@ -394,12 +402,10 @@ def save_state(st):
 # ---------- черновики ----------
 def keyboard(d):
     rows = []
-    base = d.get("opt") or d.get("retail")
+    base = cost_of(d)
     pr = []
     if d.get("sug"):
         pr.append({"text": f"💡 {fmt(d['sug'])}", "callback_data": f"p:{d['id']}:{d['sug']}"})
-    if d.get("retail") and d.get("opt") and d["retail"] != d.get("sug"):
-        pr.append({"text": f"= рознице {fmt(d['retail'])}", "callback_data": f"p:{d['id']}:{d['retail']}"})
     if base:
         for m in MARKUPS:
             v = round_price(base * (1 + m / 100))
@@ -418,10 +424,12 @@ def control_text(d):
     src = (f'из <a href="https://t.me/{d["src"]}">@{e(d["src"].split("/")[0])}</a>'
            if d.get("src") else "пересланный пост")
     info = []
-    if d.get("opt"):
-        info.append(f"опт {fmt(d['opt'])}")
     if d.get("retail"):
-        info.append(f"розница у них {fmt(d['retail'])}")
+        info.append(f"розница {fmt(d['retail'])}")
+    if d.get("opt"):
+        info.append(f"опт {fmt(d['opt'])} (если брать много)")
+    if d.get("cost"):
+        info.append(f"вы берёте за {fmt(d['cost'])}")
     head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n"
     if info:
         head += "У поставщика: " + ", ".join(info) + "\n"
@@ -429,8 +437,7 @@ def control_text(d):
     head += profit_line(d)
     if d.get("why"):
         head += f"💡 Предложил {fmt(d['sug'])}: {e(d['why'])}\n"
-    if not d.get("opt"):
-        head += "<i>Знаете закупку? Ответьте «опт 600» — пересчитаю цену и прибыль.</i>\n"
+    head += "<i>Берёте дешевле или дороже? Ответьте «закупка 1300» — пересчитаю.</i>\n"
     for p in d.get("sim", []):
         head += f"🔎 У вас похожий: «{e(p['title'])}»" + (f" — {fmt(p['price'])}" if p.get('price') else '') + "\n"
     if d.get("dup"):
@@ -483,12 +490,12 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
     did = str(st["next"])
     st["next"] += 1
     opt, retail = find_prices(text)
-    sug, why = suggest(opt, retail)
     body = clean_text(text)
-    d = {"id": did, "src": src, "text": body, "opt": opt, "retail": retail,
-         "price": sug, "sug": sug, "why": why, "photos": photos, "status": "new",
+    d = {"id": did, "src": src, "text": body, "opt": opt, "retail": retail, "v": 2, "photos": photos, "status": "new",
          "t": int(time.time()), "h": hashes or [], "dup": dup,
          "sim": [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(body))]}
+    d["sug"], d["why"] = suggest_for(d)
+    d["price"] = d["sug"]
     st["drafts"][did] = d
     send_draft(st, d)
     return d
@@ -624,12 +631,12 @@ def handle_message(st, msg):
         if d and d["status"] == "new":
             mo = re.match(r"^\s*(опт|закуп\w*)\s*:?\s*(\d[\d\s]*)", text, re.I)
             if mo:
-                d["opt"] = int(re.sub(r"\D", "", mo.group(2)))
-                d["sug"], d["why"] = suggest(d["opt"], d.get("retail"))
+                d["cost"] = int(re.sub(r"\D", "", mo.group(2)))
+                d["sug"], d["why"] = suggest_for(d)
                 d["price"] = d["sug"]
                 refresh(st, d)
                 safe(api, "sendMessage", chat_id=st["owner"], disable_notification=True,
-                     text=f"Закупка {fmt(d['opt'])} — предлагаю {fmt(d['price'])} 👆")
+                     text=f"Закупка {fmt(d['cost'])} — предлагаю {fmt(d['price'])} 👆")
                 return
             digits = re.sub(r"[\s₽рруб.]", "", text, flags=re.I)
             if kind != "text" and digits.isdigit():
@@ -768,16 +775,17 @@ def trigger_site_update():
 
 
 def upgrade_drafts(st):
-    """Черновики из старой версии бота: добавить рекомендуемую цену и прибыль."""
+    """Черновики из прошлых версий бота: пересчитать рекомендуемую цену и прибыль."""
     if not st["owner"]:
         return
     for d in st["drafts"].values():
-        if d["status"] != "new" or "sug" in d:
+        if d["status"] != "new" or d.get("v") == 2:
             continue
-        old_default = d.get("retail") or (round_price(d["opt"] * 1.3) if d.get("opt") else None)
-        d["sug"], d["why"] = suggest(d.get("opt"), d.get("retail"))
-        if d.get("price") == old_default:
+        old = d.get("sug") or d.get("retail") or (round_price(d["opt"] * 1.3) if d.get("opt") else None)
+        d["sug"], d["why"] = suggest_for(d)
+        if d.get("price") in (old, None):
             d["price"] = d["sug"]
+        d["v"] = 2
         d.setdefault("h", [])
         d["sim"] = [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(d["text"]))]
         refresh(st, d)
