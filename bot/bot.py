@@ -658,6 +658,7 @@ def vk_publish(st, d, retry=False):
         st.get("vk_queue", {}).pop(d["id"], None)
         url = f"https://vk.com/wall-{gid}_{r['post_id']}"
         d["vk"] = url
+        print(f"  VK ok: {url} ({len(att)} фото)")
         note = f"✅ VK: <a href=\"{url}\">пост в группе</a> — «{html.escape(first_line(d['text'])[:50])}»"
         if not att:
             note += "\n⚠️ Без фото — VK не дал их загрузить."
