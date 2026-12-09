@@ -226,8 +226,8 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-t
 .cookie button{flex:none;border:0;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e08;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer}
 .cookie[hidden]{display:none}
 footer .copy a{color:var(--soft)}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(120px);background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s;font-size:14px;max-width:90vw;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;pointer-events:none;width:max-content;background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;transition:transform .25s,opacity .25s,visibility .25s;font-size:14px;max-width:min(90vw,420px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 .float-cta{position:fixed;right:16px;bottom:80px;z-index:30;display:flex;flex-direction:column;gap:10px}
 .float-cta a{width:54px;height:54px;border-radius:50%;padding:0;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .float-cta svg{width:26px;height:26px}
@@ -567,7 +567,8 @@ const CONFIG = {
   function copy(p) {
     navigator.clipboard?.writeText(msg(p)).then(() => toast('Сообщение скопировано — вставьте его в чат'), () => {});
   }
-  function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2600); }
+  let toastT; function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2600); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => $('#toast').classList.remove('show'), 1500); });
 
   $('#grid').onclick = e => {
     const card = e.target.closest('.card'); if (!card) return;
