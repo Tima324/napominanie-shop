@@ -307,6 +307,71 @@ def yml_feed(prods, cats, base):
     (ROOT / "feed.xml").write_text("\n".join(out), encoding="utf-8")
 
 
+def vk_feed(prods, cats, base):
+    """vk.xml — фид для импорта в «Товары» VK: только товары, которых там ещё нет
+    (список в scripts/vk_skip.txt), фото в JPEG не меньше 400px (VK не берёт webp)."""
+    from datetime import datetime, timezone, timedelta
+    skip_f = ROOT / "scripts" / "vk_skip.txt"
+    skip = set()
+    if skip_f.exists():
+        for line in skip_f.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("#"):
+                skip.update(int(x) for x in line.split() if x.isdigit())
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    vdir = ROOT / "img" / "vk"
+    vdir.mkdir(exist_ok=True)
+    e = lambda x: html.escape(str(x), quote=True)
+    ids = {c: n for n, c in enumerate(cats, 1)}
+    now = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%dT%H:%M+03:00")
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', f'<yml_catalog date="{now}">', "<shop>",
+           f"<name>{e(SHOP)}</name>", f"<company>{e(SHOP)}</company>", f"<url>{base}</url>",
+           '<currencies><currency id="RUR" rate="1"/></currencies>', "<categories>"]
+    out += [f'<category id="{ids[c]}">{e(n)}</category>' for c, n in cats.items()]
+    out += ["</categories>", "<offers>"]
+    keep = set()
+    for p in prods:
+        if p["id"] in skip or not p.get("p") or not p.get("i") or p.get("s"):
+            continue
+        pics = []
+        for k, rel in enumerate(p["i"][:3]):
+            dst = vdir / f"{p['id']}-{k}.jpg"
+            keep.add(dst.name)
+            if not dst.exists():
+                try:
+                    im = Image.open(ROOT / rel).convert("RGB")
+                    w, h = im.size
+                    if min(w, h) < 400:
+                        side = max(400, w, h)
+                        bg = Image.new("RGB", (side, side), (255, 255, 255))
+                        bg.paste(im, ((side - w) // 2, (side - h) // 2))
+                        im = bg
+                    im.save(dst, "JPEG", quality=78, optimize=True, progressive=True)
+                except Exception:  # noqa: BLE001
+                    continue
+            pics.append(f"{base}img/vk/{dst.name}")
+        if not pics:
+            continue
+        desc = (p.get("d") or p["t"]).strip()
+        if len(desc) < 10:
+            desc = p["t"] + ". " + desc
+        out.append(f'<offer id="{p["id"]}" available="true">')
+        out.append(f"<name>{e(p['t'][:100])}</name>")
+        out.append(f"<url>{base}tovar/{p['id']}.html</url>")
+        out.append(f"<price>{p['p']}</price><currencyId>RUR</currencyId>")
+        out.append(f"<categoryId>{ids.get(p.get('c'), ids['other'])}</categoryId>")
+        out += [f"<picture>{e(u)}</picture>" for u in pics]
+        out.append(f"<description>{e(desc[:3000])}</description>")
+        out.append("</offer>")
+    out += ["</offers>", "</shop>", "</yml_catalog>", ""]
+    (ROOT / "vk.xml").write_text("\n".join(out), encoding="utf-8")
+    for f in vdir.glob("*.jpg"):
+        if f.name not in keep:
+            f.unlink()
+
+
 def main():
     base = base_url()
     cfg = config()
@@ -360,6 +425,7 @@ def main():
     if s2 != s:
         idx.write_text(s2, encoding="utf-8")
     yml_feed(prods, cats, base)
+    vk_feed(prods, cats, base)
     print(f"Страниц товаров: {len(prods)}, адрес: {base}")
 
 
