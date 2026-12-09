@@ -184,7 +184,7 @@ def page(p, cats, related, cfg, base):
 <meta property="og:image" content="{og_url}">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../img/logo.webp">
+<link rel="icon" type="image/png" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 {cfg['metrika']}
@@ -192,7 +192,7 @@ def page(p, cats, related, cfg, base):
 <body>
 {ICONS}
 <header><div class="wrap">
-  <a class="brand" href="../"><img src="../img/logo.webp" alt=""><b>{SHOP}</b></a>
+  <a class="brand" href="../"><img src="../img/icon.png" alt=""><b>{SHOP}</b></a>
   <a class="btn btn-tg" href="https://t.me/{cfg['tg']}" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span>Telegram</span></a>
   <a class="btn btn-wa" href="https://wa.me/{cfg['wa']}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </div></header>
