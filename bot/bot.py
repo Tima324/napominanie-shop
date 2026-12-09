@@ -1648,6 +1648,9 @@ def main_tick(st):
     if not st.get("owner"):
         return
     main_admin_check(st)
+    if not st.get("quiz_demo_sent"):       # один раз показать владельцу пример викторины
+        st["quiz_demo_sent"] = True
+        safe(quiz_demo, st)
     for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
         if d["status"] == "queued" and d["at"] <= time.time():
             main_publish(st, d)
@@ -1910,6 +1913,24 @@ def main_quiz_tick(st):
         quiz_done(st)
 
 
+def quiz_demo(st):
+    """Прислать владельцу в личку ближайшую викторину ровно так, как она выйдет в канале."""
+    import random
+    qs = st.setdefault("quiz", {})
+    if not qs.get("plan"):
+        quiz_next(st)
+    p = qs["plan"]
+    e, q, c, w, f = quiz_bank()[p["q"]]
+    opts = w[:] + [c]
+    random.shuffle(opts)
+    opts.append("Не знаю, но очень хочу узнать ответ")
+    api("sendMessage", chat_id=st["owner"], text=f"👇 Так будет выглядеть викторина {msk_fmt(p['at'])} в @napominanie444 (это пример, в канал ничего не ушло):")
+    api("sendPoll", chat_id=st["owner"], question=f"{e} {q}", options=[{"text": o} for o in opts],
+        type="quiz", correct_option_id=opts.index(c), is_anonymous=True)
+    api("sendMessage", chat_id=st["owner"], text=f, parse_mode="HTML", disable_web_page_preview=True)
+    api("sendMessage", chat_id=st["owner"], text="☝️ А это пост с ответом — он выйдет через 40–60 минут после викторины.")
+
+
 def quiz_handle_cb(st, cq, act):
     ans = lambda t=None: safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=t)
     p = st.get("quiz", {}).get("plan")
@@ -1947,6 +1968,7 @@ HELP = ("Ассаляму алейкум! Я помогаю вести ваши 
         "/kanal — режим основного канала: всё, что пришлёте, пойдёт туда\n"
         "/magazin — вернуться к товарам магазина\n"
         "/ochered — очередь постов и ближайшая викторина\n"
+        "/viktorina — показать следующую викторину мне в личку\n"
         "Видео всегда идут в основной канал. Расписание: 05:00 пост · 10:00 видео · 15:00 пост · 20:00 видео. "
         "Викторины — через день в случайное время.")
 
@@ -2110,6 +2132,9 @@ def handle_message(st, msg):
         st["main_mode"] = False
         safe(api, "sendMessage", chat_id=st["owner"],
              text="🛍 Режим магазина: принимаю товары для @napominanie_shop. Основной канал — /kanal")
+        return
+    if text.startswith("/viktorina") or text.lower().strip() == "викторина":
+        safe(quiz_demo, st)
         return
     if text.startswith("/ochered") or text.startswith("/queue"):
         safe(main_queue_list, st)
