@@ -1,0 +1,29 @@
+name: Настройка уведомлений
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography
+      - name: Ключи и правила
+        env:
+          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+        run: python scripts/push_setup.py
+      - name: Сохранить push.json
+        run: |
+          if [ -n "$(git status --porcelain push.json)" ]; then
+            git config user.name "catalog-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add push.json && git commit -m "Открытый ключ для уведомлений"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i*5)); done
+          fi

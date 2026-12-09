@@ -24,7 +24,10 @@ jobs:
           python-version: "3.12"
 
       - name: Установить Pillow
-        run: pip install pillow
+        run: pip install pillow pywebpush
+
+      - name: Запомнить текущие товары
+        run: python -c "import json,re;s=open('products.js',encoding='utf-8').read();print(' '.join(re.findall(r'\{\"id\":(\d+)',s)))" > /tmp/old_ids.txt
 
       - name: Добавить новые товары
         run: python scripts/update_catalog.py
@@ -50,6 +53,13 @@ jobs:
             sleep $((i*5))
           done
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Уведомить подписчиков о новинках
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+        run: sleep 90 && python scripts/notify_new.py /tmp/old_ids.txt
 
       - name: Пересобрать сайт
         if: steps.commit.outputs.changed == 'true'

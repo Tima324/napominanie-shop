@@ -14,6 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://napominanie-shop.ru/img/og/site.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Napominanie"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="yandex-verification" content="800f86f8cf205e67">
 <link rel="canonical" href="https://napominanie-shop.ru/">
 <style>
@@ -354,6 +355,25 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
 .sv-cta .btn{flex:1;min-width:0;justify-content:center;padding-left:10px;padding-right:10px;white-space:nowrap}.sv-cta .btn-wa{flex:0 1 40%}
 .sv.soon .sv-cta{display:none}
 @media (prefers-reduced-motion:reduce){.story .ring,.story .ring img{animation:none}}
+
+/* push / app */
+.bell .bi{display:inline-block;transform-origin:50% 0}
+.bell:not(.on) .bi{animation:ring 3.5s ease-in-out infinite}
+.bell.on{border-color:rgba(243,213,143,.6);color:var(--gold2)}
+@keyframes ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(16deg)}88%{transform:rotate(-14deg)}92%{transform:rotate(10deg)}96%{transform:rotate(-6deg)}}
+.pw{position:fixed;inset:0;z-index:9998;background:rgba(10,4,7,.7);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pw[hidden]{display:none}
+.pw-in{position:relative;width:min(100%,460px);background:#fff;color:#2a1a1f;border-radius:24px 24px 0 0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
+@media (min-width:600px){.pw{align-items:center}.pw-in{border-radius:24px}}
+.pw-x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:20px;cursor:pointer;color:#8a7a80;padding:6px}
+.pw-ic{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.pw h3{font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:12px 0 8px}
+.pw p{margin:6px 0;color:#5a4a50;line-height:1.5}
+.pw ol{text-align:left;margin:14px 0 4px;padding:0;list-style:none;counter-reset:s}
+.pw ol li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #f0e6e8;line-height:1.4}
+.pw ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#7a1530;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pw .ico{display:inline-flex;vertical-align:middle;width:22px;height:22px;border:1.5px solid #0a84ff;border-radius:5px;align-items:center;justify-content:center;color:#0a84ff;font-size:13px;margin:0 2px}
+.pw .ok{margin-top:16px;width:100%;justify-content:center}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -407,6 +427,7 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
       <div class="actions">
         <a class="btn btn-gold" href="#catalog">Смотреть каталог</a>
         <a class="btn btn-ghost js-tg" href="#" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Написать нам</a>
+        <button class="btn btn-ghost bell" id="bellBtn" type="button" hidden><span class="bi">🔔</span><span id="bellTxt">Уведомления о новинках</span></button>
       </div>
       <figure class="quote" id="quote">
         <span class="qmark">❝</span>
@@ -546,6 +567,15 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
   </div>
 </footer>
 
+
+<div class="pw" id="pw" hidden>
+  <div class="pw-in">
+    <button class="pw-x" id="pwX" aria-label="Закрыть">✕</button>
+    <img src="img/app-192.png" alt="" class="pw-ic">
+    <h3 id="pwT">Уведомления о новинках</h3>
+    <div id="pwB"></div>
+  </div>
+</div>
 
 <div class="sv" id="sv" hidden>
   <div class="sv-in">
@@ -1047,6 +1077,56 @@ const CONFIG = {
   document.getElementById('svX').addEventListener('click',close);
   sv.addEventListener('click',e=>{if(e.target===sv||e.target.classList.contains('sv-img')) close();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!sv.hidden) close();});
+})();
+
+// ===== Приложение на экране «Домой» + уведомления о новинках =====
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  const btn=document.getElementById('bellBtn'), txt=document.getElementById('bellTxt');
+  const pw=document.getElementById('pw'), pwT=document.getElementById('pwT'), pwB=document.getElementById('pwB');
+  const ua=navigator.userAgent, iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const canPush='PushManager' in window && 'Notification' in window;
+  if(!canPush && !iOS) return;            // браузер без уведомлений — кнопку не показываем
+  btn.hidden=false;
+  const done=()=>{btn.classList.add('on');txt.textContent='Уведомления включены';};
+  const open=(t,h)=>{pwT.textContent=t;pwB.innerHTML=h;pw.hidden=false;};
+  const close=()=>{pw.hidden=true;};
+  document.getElementById('pwX').onclick=close; pw.addEventListener('click',e=>{if(e.target===pw||e.target.classList.contains('ok')) close();});
+  const b64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+  const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,40);
+  if(canPush && Notification.permission==='granted') navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s) done();});
+  async function subscribe(){
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){open('Уведомления выключены','<p>Вы запретили уведомления. Включить их можно в настройках телефона: Настройки → Уведомления → Napominanie.</p><button class="btn btn-gold ok">Понятно</button>');return;}
+    const cfg=await fetch('/push.json',{cache:'no-store'}).then(r=>r.json());
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(cfg.vapid)});
+    const j=sub.toJSON(), id=await sha(j.endpoint);
+    const r=await fetch(`${CONFIG.firebase.replace(/\/+$/,'')}/subs/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({endpoint:j.endpoint,keys:{p256dh:j.keys.p256dh,auth:j.keys.auth},t:{'.sv':'timestamp'},ios:iOS})});
+    // 401 = такая подписка уже сохранена — это тоже успех
+    if(!r.ok && r.status!==401) throw new Error('save '+r.status);
+    done();
+    open('Готово! 🤍','<p>Как только в магазине появится новый товар, мы пришлём уведомление.</p><button class="btn btn-gold ok">Отлично</button>');
+    try{if(window.ym&&CONFIG.metrika) ym(CONFIG.metrika,'reachGoal','push_on');}catch(e){}
+  }
+  btn.addEventListener('click',async()=>{
+    if(btn.classList.contains('on')){open('Уведомления включены','<p>Вы получаете уведомления о новинках. Отключить их можно в настройках телефона.</p><button class="btn btn-gold ok">Хорошо</button>');return;}
+    if(iOS && !standalone){
+      open('Добавьте магазин на экран «Домой»',`<p>На iPhone уведомления работают, когда сайт добавлен как приложение:</p>
+        <ol><li><span>Нажмите <span class="ico">⇧</span> «Поделиться» внизу Safari</span></li>
+        <li><span>Выберите «На экран „Домой“»</span></li>
+        <li><span>Откройте магазин с нового значка и нажмите 🔔 ещё раз</span></li></ol>
+        <p style="font-size:13px;color:#8a7a80">Нужен iOS 16.4 или новее</p><button class="btn btn-gold ok">Понятно</button>`);
+      return;
+    }
+    if(!canPush){open('Не поддерживается','<p>Этот браузер не умеет показывать уведомления. Откройте сайт в Safari или Chrome.</p><button class="btn btn-gold ok">Понятно</button>');return;}
+    txt.textContent='Подключаю…';
+    try{await subscribe();}catch(e){txt.textContent='Уведомления о новинках';open('Не получилось','<p>Попробуйте ещё раз чуть позже.</p><button class="btn btn-gold ok">Хорошо</button>');}
+  });
 })();
 </script>
 </body>
