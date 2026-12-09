@@ -274,6 +274,39 @@ def site_og():
     im.save(out, "JPEG", quality=85, optimize=True)
 
 
+def yml_feed(prods, cats, base):
+    """Фид товаров для Яндекса (формат YML): Яндекс Товары / Вебмастер."""
+    from datetime import datetime, timezone, timedelta
+    e = lambda x: html.escape(str(x), quote=True)
+    ids = {c: n for n, c in enumerate(cats, 1)}
+    now = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%dT%H:%M+03:00")
+    out = [f'<?xml version="1.0" encoding="UTF-8"?>', f'<yml_catalog date="{now}">', "<shop>",
+           f"<name>{e(SHOP)}</name>", f"<company>{e(SHOP)}</company>", f"<url>{base}</url>",
+           '<currencies><currency id="RUR" rate="1"/></currencies>', "<categories>"]
+    out += [f'<category id="{ids[c]}">{e(n)}</category>' for c, n in cats.items()]
+    out += ["</categories>", "<offers>"]
+    for p in prods:
+        if not p.get("p") or not p.get("i") or p.get("s"):
+            continue
+        og = OG / f"{p['id']}.jpg"
+        pics = [f"{base}img/og/{p['id']}.jpg"] if og.exists() else []
+        pics += [base + i for i in p["i"][:9]]
+        desc = re.sub(r"\s+", " ", p.get("d") or p["t"]).strip()
+        if p.get("m"):
+            desc = "Несколько вариантов, цена от " + fmt_price(p["p"]) + ". " + desc
+        out.append(f'<offer id="{p["id"]}" available="true">')
+        out.append(f"<name>{e(p['t'])}</name>")
+        out.append(f"<url>{base}tovar/{p['id']}.html</url>")
+        out.append(f"<price>{p['p']}</price><currencyId>RUR</currencyId>")
+        out.append(f"<categoryId>{ids.get(p.get('c'), ids['other'])}</categoryId>")
+        out += [f"<picture>{e(u)}</picture>" for u in pics]
+        out.append("<delivery>true</delivery><pickup>false</pickup>")
+        out.append(f"<description>{e(desc[:3000])}</description>")
+        out.append("</offer>")
+    out += ["</offers>", "</shop>", "</yml_catalog>", ""]
+    (ROOT / "feed.xml").write_text("\n".join(out), encoding="utf-8")
+
+
 def main():
     base = base_url()
     cfg = config()
@@ -326,6 +359,7 @@ def main():
         s2 = s2.replace('<meta property="og:image"', f'<meta property="og:url" content="{base}">\n<meta property="og:type" content="website">\n<meta property="og:image"', 1)
     if s2 != s:
         idx.write_text(s2, encoding="utf-8")
+    yml_feed(prods, cats, base)
     print(f"Страниц товаров: {len(prods)}, адрес: {base}")
 
 

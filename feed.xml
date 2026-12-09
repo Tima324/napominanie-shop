@@ -1,0 +1,2622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-09T05:28+03:00">
+<shop>
+<name>Napominanie Shop</name>
+<company>Napominanie Shop</company>
+<url>https://napominanie-shop.ru/</url>
+<currencies><currency id="RUR" rate="1"/></currencies>
+<categories>
+<category id="1">Рамадан и декор</category>
+<category id="2">Посуда и сервировка</category>
+<category id="3">Книги</category>
+<category id="4">Для намаза и Кораны</category>
+<category id="5">Бахурницы и ароматы</category>
+<category id="6">Часы</category>
+<category id="7">Детям</category>
+<category id="8">Упаковка</category>
+<category id="9">Канцелярия</category>
+<category id="10">Разное</category>
+</categories>
+<offers>
+<offer id="4505" available="true">
+<name>Гирлянда уличная «Домики»</name>
+<url>https://napominanie-shop.ru/tovar/4505.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4505.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4505-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда уличная «Домики» Длина: 5 м Количество ламп: 20 шт. Цена: 1 350 ₽</description>
+</offer>
+<offer id="4504" available="true">
+<name>Серия «Восток» Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4504.html</url>
+<price>1400</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4504.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4504-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 400 ₽. Новинка. Серия «Восток» Al-Rayan Кофенабор Цена: 3 250 ₽ Конфетница Цена: 1 950 ₽ Ваза Цена: 1 650 ₽ Сахарница Цена: 1 400 ₽</description>
+</offer>
+<offer id="4503" available="true">
+<name>Серия «Марокко» Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4503.html</url>
+<price>1400</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4503.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4503-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 400 ₽. Новинка. Серия «Марокко» Al-Rayan Армуды с блюдцами Цена: 4 200 ₽ Конфетница Цена: 1 400 ₽ Горка Цена: 2 600 ₽ Ваза Цена: 1 650 ₽</description>
+</offer>
+<offer id="4499" available="true">
+<name>Сервировочные салфетки «Этно»</name>
+<url>https://napominanie-shop.ru/tovar/4499.html</url>
+<price>300</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4499.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4499-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4499-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4499-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4499-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сервировочные салфетки «Этно» Размер: 37 × 37 см Количество: 1 шт. Цена: 300 ₽</description>
+</offer>
+<offer id="4492" available="true">
+<name>Сервировочные салфетки 4 в 1</name>
+<url>https://napominanie-shop.ru/tovar/4492.html</url>
+<price>550</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4492.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4492-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4492-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4492-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4492-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сервировочные салфетки 4 в 1 Размер: 45 × 30 см Количество в наборе: 4 шт. Цена: 550 ₽</description>
+</offer>
+<offer id="4488" available="true">
+<name>Сервировочные салфетки 6 в 1</name>
+<url>https://napominanie-shop.ru/tovar/4488.html</url>
+<price>950</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4488.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4488-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4488-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4488-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4488-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сервировочные салфетки 6 в 1 Размер: 45 × 30 см Количество в наборе: 6 шт. Цена: 950 ₽</description>
+</offer>
+<offer id="4487" available="true">
+<name>Салфетки для сервировки</name>
+<url>https://napominanie-shop.ru/tovar/4487.html</url>
+<price>2050</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4487.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4487-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Салфетки для сервировки Размер: 35 × 35 см Количество в наборе: 6 шт. Цена: 2 050 ₽</description>
+</offer>
+<offer id="4486" available="true">
+<name>Бахурница (арт. 52)</name>
+<url>https://napominanie-shop.ru/tovar/4486.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4486.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4486-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница (арт. 52) Цена: 1 650 ₽</description>
+</offer>
+<offer id="4485" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4485.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4485.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4485-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена: 2 000 ₽</description>
+</offer>
+<offer id="4484" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4484.html</url>
+<price>1900</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4484.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4484-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена: 1 900 ₽</description>
+</offer>
+<offer id="4483" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4483.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4483.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4483-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена: 1 300 ₽</description>
+</offer>
+<offer id="4482" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4482.html</url>
+<price>2600</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4482.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4482-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена: 2 600 ₽</description>
+</offer>
+<offer id="4481" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4481.html</url>
+<price>2850</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4481.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4481-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена: 2 850 ₽</description>
+</offer>
+<offer id="4480" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4480.html</url>
+<price>2750</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4480.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4480-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Высота: 30 см Цена: 2 750 ₽</description>
+</offer>
+<offer id="4471" available="true">
+<name>Бахурница каменная</name>
+<url>https://napominanie-shop.ru/tovar/4471.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4471.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4471-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4471-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4471-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4471-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница каменная Цена: 1 300 ₽</description>
+</offer>
+<offer id="4470" available="true">
+<name>Салфетки</name>
+<url>https://napominanie-shop.ru/tovar/4470.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4470.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4470-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Салфетки Артикулы: 2555–2556 Количество в пачке: 6 шт. Цена: 500 ₽</description>
+</offer>
+<offer id="4469" available="true">
+<name>Салфетница «Бабочка»</name>
+<url>https://napominanie-shop.ru/tovar/4469.html</url>
+<price>950</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4469.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4469-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Салфетница «Бабочка» Артикул: 24-230 Цена: 950 ₽</description>
+</offer>
+<offer id="4466" available="true">
+<name>Конфетница на ножке</name>
+<url>https://napominanie-shop.ru/tovar/4466.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4466.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4466-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4466-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4466-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Конфетница на ножке Цена: 1 500 ₽</description>
+</offer>
+<offer id="4460" available="true">
+<name>Одноразовая посуда (сет)</name>
+<url>https://napominanie-shop.ru/tovar/4460.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4460.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4460-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4460-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4460-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4460-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Одноразовая посуда (сет) Состав набора: Тарелка (23 × 23 см) — 6 шт. Тарелка (18 × 18 см) — 6 шт. Бумажные стаканчики — 6 шт. Салфетки — 20 шт. Скатерть — 1 шт. Цена: 500 ₽</description>
+</offer>
+<offer id="4459" available="true">
+<name>Посуда люкс (арт. 5547)</name>
+<url>https://napominanie-shop.ru/tovar/4459.html</url>
+<price>1950</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4459.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4459-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда люкс (арт. 5547) Размер: 35 × 17 × 17 см Цена: 1 950 ₽</description>
+</offer>
+<offer id="4458" available="true">
+<name>Декор люкс (арт. 8505)</name>
+<url>https://napominanie-shop.ru/tovar/4458.html</url>
+<price>3300</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4458.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4458-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор люкс (арт. 8505) Размер: 30 × 10 × 40 см Цена: 3 300 ₽</description>
+</offer>
+<offer id="4457" available="true">
+<name>Посуда люкс (арт. 7959)</name>
+<url>https://napominanie-shop.ru/tovar/4457.html</url>
+<price>2300</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4457.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4457-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда люкс (арт. 7959) Размер: 23 × 23 × 16 см Цена: 2 300 ₽</description>
+</offer>
+<offer id="4456" available="true">
+<name>Гирлянда уличная (арт. 6426-2)</name>
+<url>https://napominanie-shop.ru/tovar/4456.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4456.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4456-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда уличная (арт. 6426-2) Размер: 35 × 26 см Цена: 1 200 ₽</description>
+</offer>
+<offer id="4435" available="true">
+<name>Шары без рисунков (арт. Р23С58)</name>
+<url>https://napominanie-shop.ru/tovar/4435.html</url>
+<price>300</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4435.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4435-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Шары без рисунков (арт. Р23С58) Количество в упаковке: 50 шт. Цена: 300 ₽</description>
+</offer>
+<offer id="4431" available="true">
+<name>Шары без рисунков</name>
+<url>https://napominanie-shop.ru/tovar/4431.html</url>
+<price>210</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4431.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4431-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4431-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4431-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4431-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Шары без рисунков Количество в упаковке: 25 шт. Цена: 210 ₽</description>
+</offer>
+<offer id="4429" available="true">
+<name>Пакеты полиэтиленовые</name>
+<url>https://napominanie-shop.ru/tovar/4429.html</url>
+<price>30</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4429.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4429-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4429-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 30 ₽. Пакеты полиэтиленовые Размер: 25 × 35 см Цена: 30 ₽ Размер: 30 × 40 см Цена: 35 ₽</description>
+</offer>
+<offer id="4424" available="true">
+<name>Салфетки в тубусе «Ид» 3 в 1</name>
+<url>https://napominanie-shop.ru/tovar/4424.html</url>
+<price>330</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4424.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4424-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4424-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4424-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4424-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Салфетки в тубусе «Ид» 3 в 1 Цена: 330 ₽</description>
+</offer>
+<offer id="4423" available="true">
+<name>Кофенабор 2 в 1 с цветами Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4423.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4423.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4423-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Кофенабор 2 в 1 с цветами Al-Rayan Цена: 1 300 ₽</description>
+</offer>
+<offer id="4422" available="true">
+<name>Кофенабор 2 в 1 Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4422.html</url>
+<price>1150</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4422.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4422-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Кофенабор 2 в 1 Al-Rayan Цена: 1 150 ₽</description>
+</offer>
+<offer id="4421" available="true">
+<name>Кофенабор 6 в 1 Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4421.html</url>
+<price>1950</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4421.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4421-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Кофенабор 6 в 1 Al-Rayan Цена: 1 950 ₽</description>
+</offer>
+<offer id="4419" available="true">
+<name>Сумка-коробка «Рамадан / Ид»</name>
+<url>https://napominanie-shop.ru/tovar/4419.html</url>
+<price>280</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4419.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4419-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4419-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сумка-коробка «Рамадан / Ид» Цена: 280 ₽</description>
+</offer>
+<offer id="4418" available="true">
+<name>Декор-светильник</name>
+<url>https://napominanie-shop.ru/tovar/4418.html</url>
+<price>1850</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4418.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4418-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор-светильник Размер: 40 × 30 × 6 см Цена: 1 850 ₽</description>
+</offer>
+<offer id="4417" available="true">
+<name>Термокружка Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4417.html</url>
+<price>1450</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4417.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4417-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Термокружка Al-Rayan Объем: 528 мл Цена: 1 450 ₽</description>
+</offer>
+<offer id="4415" available="true">
+<name>Сборная коробка картонная с деревом (арт. 26-627-1 / 26-627-2)</name>
+<url>https://napominanie-shop.ru/tovar/4415.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4415.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4415-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4415-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сборная коробка картонная с деревом (арт. 26-627-1 / 26-627-2) Размер: 30 × 30 × 5,5 см Цена: 500 ₽</description>
+</offer>
+<offer id="4413" available="true">
+<name>Сборная картонная коробка</name>
+<url>https://napominanie-shop.ru/tovar/4413.html</url>
+<price>340</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4413.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4413-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4413-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сборная картонная коробка Размер: 26 × 21 × 9 см Цена: 340 ₽</description>
+</offer>
+<offer id="4411" available="true">
+<name>Сборная картонная коробка</name>
+<url>https://napominanie-shop.ru/tovar/4411.html</url>
+<price>370</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4411.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4411-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4411-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сборная картонная коробка Размер: 31 × 22 × 9,5 см Цена: 370 ₽</description>
+</offer>
+<offer id="4410" available="true">
+<name>Пакет-конверт с лентой</name>
+<url>https://napominanie-shop.ru/tovar/4410.html</url>
+<price>650</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4410.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4410-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Пакет-конверт с лентой Размер: 22 × 35 см Количество в упаковке: 12 шт. Цена: 650 ₽</description>
+</offer>
+<offer id="4409" available="true">
+<name>Пакет-конверт с лентой</name>
+<url>https://napominanie-shop.ru/tovar/4409.html</url>
+<price>450</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4409.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4409-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Пакет-конверт с лентой Размер: 16 × 26 см Количество в упаковке: 12 шт. Цена: 450 ₽</description>
+</offer>
+<offer id="4408" available="true">
+<name>Топперы «Луна / Звезда»</name>
+<url>https://napominanie-shop.ru/tovar/4408.html</url>
+<price>250</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4408.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4408-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Топперы «Луна / Звезда» Количество в наборе: 6 шт. Цена: 250 ₽</description>
+</offer>
+<offer id="4407" available="true">
+<name>Топперы</name>
+<url>https://napominanie-shop.ru/tovar/4407.html</url>
+<price>180</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4407.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4407-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Топперы Количество в наборе: 3 шт. Цена: 180 ₽</description>
+</offer>
+<offer id="4406" available="true">
+<name>Шары фольгированные</name>
+<url>https://napominanie-shop.ru/tovar/4406.html</url>
+<price>270</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4406.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4406-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Шары фольгированные Цена: 270 ₽</description>
+</offer>
+<offer id="4405" available="true">
+<name>Топперы</name>
+<url>https://napominanie-shop.ru/tovar/4405.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4405.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4405-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Топперы Количество в наборе: 4 шт. Цена: 200 ₽</description>
+</offer>
+<offer id="4404" available="true">
+<name>Пакет-трапеция «Мечеть» (пластик)</name>
+<url>https://napominanie-shop.ru/tovar/4404.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4404.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4404-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Пакет-трапеция «Мечеть» (пластик) Размер: 26 × 24 × 12 см Цена: 200 ₽</description>
+</offer>
+<offer id="4403" available="true">
+<name>Светильник «Луна / Звезда» на ножке (арт. 26-9287-7)</name>
+<url>https://napominanie-shop.ru/tovar/4403.html</url>
+<price>2900</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4403.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4403-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник «Луна / Звезда» на ножке (арт. 26-9287-7) Цена: 2 900 ₽</description>
+</offer>
+<offer id="4402" available="true">
+<name>Пакеты</name>
+<url>https://napominanie-shop.ru/tovar/4402.html</url>
+<price>150</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4402.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4402-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 150 ₽. Пакеты Размер 3L (30 × 42 × 12 см) Цена: 240 ₽ Размер 2M (26 × 32 × 10 см) Цена: 200 ₽ Размер 1S (18 × 23 × 10 см) Цена: 150 ₽</description>
+</offer>
+<offer id="4401" available="true">
+<name>Свеча диодная (арт. 26-6697-1)</name>
+<url>https://napominanie-shop.ru/tovar/4401.html</url>
+<price>150</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4401.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4401-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Свеча диодная (арт. 26-6697-1) Размер: 7,5 × 5 см Цена: 150</description>
+</offer>
+<offer id="4400" available="true">
+<name>Посуда рифленая (арт. 26-71277)</name>
+<url>https://napominanie-shop.ru/tovar/4400.html</url>
+<price>2800</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4400.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4400-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда рифленая (арт. 26-71277) Цена: 2 800 ₽</description>
+</offer>
+<offer id="4399" available="true">
+<name>Посуда рифленая (арт. 26-Т1205-1)</name>
+<url>https://napominanie-shop.ru/tovar/4399.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4399.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4399-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда рифленая (арт. 26-Т1205-1) Цена: 2 500 ₽</description>
+</offer>
+<offer id="4398" available="true">
+<name>Посуда рифленая (арт. 26-Т1237-1)</name>
+<url>https://napominanie-shop.ru/tovar/4398.html</url>
+<price>2100</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4398.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4398-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда рифленая (арт. 26-Т1237-1) Цена: 2 100 ₽</description>
+</offer>
+<offer id="4397" available="true">
+<name>Посуда рифленая (арт. 26-Т1183-1)</name>
+<url>https://napominanie-shop.ru/tovar/4397.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4397.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4397-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда рифленая (арт. 26-Т1183-1) Цена: 1 700 ₽</description>
+</offer>
+<offer id="4396" available="true">
+<name>Календарь Рамадан «Луна / Мечеть» (арт. 646-1)</name>
+<url>https://napominanie-shop.ru/tovar/4396.html</url>
+<price>750</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4396.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4396-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Календарь Рамадан «Луна / Мечеть» (арт. 646-1) Размер: 22 × 22 × 5 см Цена: 750 ₽</description>
+</offer>
+<offer id="4395" available="true">
+<name>Декор с блеском висячий (арт. 26-9342-1)</name>
+<url>https://napominanie-shop.ru/tovar/4395.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4395.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4395-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор с блеском висячий (арт. 26-9342-1) Размер: 35 × 40 см Цена: 1 500 ₽</description>
+</offer>
+<offer id="4394" available="true">
+<name>Пакеты 13 × 18 см (100 шт.)</name>
+<url>https://napominanie-shop.ru/tovar/4394.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4394.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4394-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Размер: 13 × 18 см Количество в упаковке: 100 шт. Цена: 200р</description>
+</offer>
+<offer id="4393" available="true">
+<name>Декор с блеском напольный</name>
+<url>https://napominanie-shop.ru/tovar/4393.html</url>
+<price>1450</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4393.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4393-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 450 ₽. Декор с блеском напольный Вариант 1 (арт. 26-9342-7) Размер: 60 × 50 × 30 см Цена: 2 300 ₽ Вариант 2 (арт. 9486В) Размер: 30 × 20 см Цена: 1 900 ₽ Вариант 3 (арт. 26-9342-3) Размер: 40 × 35 × 15 см Цена: 1 450 ₽</description>
+</offer>
+<offer id="4392" available="true">
+<name>Гирлянда уличная «Лампочки»</name>
+<url>https://napominanie-shop.ru/tovar/4392.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4392.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4392-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда уличная «Лампочки» Длина: 5 метров Цена: 1 800 ₽</description>
+</offer>
+<offer id="4390" available="true">
+<name>Рифленый декор «Eid Mubarak»</name>
+<url>https://napominanie-shop.ru/tovar/4390.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4390.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4390-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Рифленый декор «Eid Mubarak» Размер: 23 × 10 × 26 см Цена: 2 200 ₽</description>
+</offer>
+<offer id="4387" available="true">
+<name>Рифленый декор «Подсвечник»</name>
+<url>https://napominanie-shop.ru/tovar/4387.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4387.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4387-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4387-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4387-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 700 ₽. Рифленый декор «Подсвечник» Размер 1 Цена: 2 200 ₽ Размер 2 Цена: 1 900 ₽ Размер 3 Цена: 1 700 ₽</description>
+</offer>
+<offer id="4384" available="true">
+<name>Рифленый декор «Минарет»</name>
+<url>https://napominanie-shop.ru/tovar/4384.html</url>
+<price>1900</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4384.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4384-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4384-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4384-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 900 ₽. Рифленый декор «Минарет» Размер 1 (45–50 см) Цена: 2 500 ₽ Размер 2 (40–45 см) Цена: 2 200 ₽ Размер 3 (35–40 см) Цена: 1 900 ₽</description>
+</offer>
+<offer id="4383" available="true">
+<name>Декор светильник луна</name>
+<url>https://napominanie-shop.ru/tovar/4383.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4383.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4383-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник луна 📍9486B 30*20см Цена: 1800₽</description>
+</offer>
+<offer id="4382" available="true">
+<name>Звезда с луной</name>
+<url>https://napominanie-shop.ru/tovar/4382.html</url>
+<price>1600</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4382.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4382-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Звезда с луной 📍7729S 24/24/20см Цена: 1600</description>
+</offer>
+<offer id="4373" available="true">
+<name>Путь двух переселений</name>
+<url>https://napominanie-shop.ru/tovar/4373.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4373.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4373-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4373-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4373-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4373-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Путь двух переселений... И врата двух услад. Новинка 🎉 Цена: 2200₽ стр 800</description>
+</offer>
+<offer id="4372" available="true">
+<name>Запечатанный нектар (Ар-Рахик аль-Махтум)</name>
+<url>https://napominanie-shop.ru/tovar/4372.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4372.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4372-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Запечатанный нектар Ар Рахик Аль Махтум.. Новинка 🎉 Цена: 2000₽ стр 654</description>
+</offer>
+<offer id="4371" available="true">
+<name>Декор мечеть/луна с подсветкой</name>
+<url>https://napominanie-shop.ru/tovar/4371.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4371.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4371-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор мечеть/луна с подсветкой 📍7778S 21х8х36см Цена: 2500₽</description>
+</offer>
+<offer id="4370" available="true">
+<name>Посуда луна/звезда с подносом</name>
+<url>https://napominanie-shop.ru/tovar/4370.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4370.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4370-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда луна/звезда с подносом ✨ 📍7788 53/25см Цена: 3.500₽</description>
+</offer>
+<offer id="4369" available="true">
+<name>Светильник луна сетка</name>
+<url>https://napominanie-shop.ru/tovar/4369.html</url>
+<price>5000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4369.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4369-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 5 000 ₽. Светильник луна сетка ✨ 📍1L-85/70см 6448 Цена: 7.000₽ 📍2M-75/60см 6449 Цена: 6.000₽ 📍3S-65/50см 6450 Цена: 5.000₽</description>
+</offer>
+<offer id="4368" available="true">
+<name>Декор луна с мечетью</name>
+<url>https://napominanie-shop.ru/tovar/4368.html</url>
+<price>7000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4368.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4368-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 7 000 ₽. Декор луна с мечетью 🥰✨ 📍1XL Цена: 12.000₽ 📍2L Цена: 10.000₽ 📍3M Цена: 8.000₽ 📍4S Цена: 7.000₽</description>
+</offer>
+<offer id="4367" available="true">
+<name>Посуда люкс FA7951</name>
+<url>https://napominanie-shop.ru/tovar/4367.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4367.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4367-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда люкс FA7951 Цена:2200</description>
+</offer>
+<offer id="4366" available="true">
+<name>Посуда ЛЮКС</name>
+<url>https://napominanie-shop.ru/tovar/4366.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4366.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4366-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Посуда ЛЮКС Цена:3000₽</description>
+</offer>
+<offer id="4364" available="true">
+<name>Поднос с крышкой араб.вязь 23*23см</name>
+<url>https://napominanie-shop.ru/tovar/4364.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4364.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4364-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4364-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Поднос с крышкой араб.вязь 23*23см Цена:1800₽</description>
+</offer>
+<offer id="4363" available="true">
+<name>Фруктовница луна 31*32см</name>
+<url>https://napominanie-shop.ru/tovar/4363.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4363.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4363-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Фруктовница луна 31*32см Цена:2500₽</description>
+</offer>
+<offer id="4361" available="true">
+<name>Поднос с крышкой араб.вязь 28*28см</name>
+<url>https://napominanie-shop.ru/tovar/4361.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4361.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4361-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4361-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Поднос с крышкой араб.вязь 28*28см Цена:2200₽</description>
+</offer>
+<offer id="4360" available="true">
+<name>Светильник мечеть</name>
+<url>https://napominanie-shop.ru/tovar/4360.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4360.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4360-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник мечеть 33*15*15см Цена:2200₽</description>
+</offer>
+<offer id="4359" available="true">
+<name>Светильник</name>
+<url>https://napominanie-shop.ru/tovar/4359.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4359.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4359-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник ✨ Цена: 2000₽</description>
+</offer>
+<offer id="4358" available="true">
+<name>Светильник 31*12*12см</name>
+<url>https://napominanie-shop.ru/tovar/4358.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4358.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4358-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник 31*12*12см Цена: 2200₽</description>
+</offer>
+<offer id="4357" available="true">
+<name>Декор светильник 3 яруса</name>
+<url>https://napominanie-shop.ru/tovar/4357.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4357.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4357-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник 3 яруса 47*15*15см Цена: 3000₽</description>
+</offer>
+<offer id="4356" available="true">
+<name>Декор светильник 3 яруса</name>
+<url>https://napominanie-shop.ru/tovar/4356.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4356.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4356-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник 3 яруса 45*16*16см Цена:3000₽</description>
+</offer>
+<offer id="4355" available="true">
+<name>Декор светильник 53/16/16см</name>
+<url>https://napominanie-shop.ru/tovar/4355.html</url>
+<price>2800</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4355.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4355-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник 53/16/16см Цена:2800₽</description>
+</offer>
+<offer id="4354" available="true">
+<name>Декор светильник 46/17/17см</name>
+<url>https://napominanie-shop.ru/tovar/4354.html</url>
+<price>2700</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4354.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4354-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник 46/17/17см Цена:2700₽</description>
+</offer>
+<offer id="4353" available="true">
+<name>Сувенир с бахурницей 34х31х15см</name>
+<url>https://napominanie-shop.ru/tovar/4353.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4353.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4353-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сувенир с бахурницей 34х31х15см Цена:2500₽</description>
+</offer>
+<offer id="4352" available="true">
+<name>Декор напольный 85х18х18см</name>
+<url>https://napominanie-shop.ru/tovar/4352.html</url>
+<price>3200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4352.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4352-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор напольный 85х18х18см Цена: 3200₽</description>
+</offer>
+<offer id="4351" available="true">
+<name>Декор светильник 43х17х17см</name>
+<url>https://napominanie-shop.ru/tovar/4351.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4351.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4351-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник 43х17х17см ✨ Цена:2500₽</description>
+</offer>
+<offer id="4343" available="true">
+<name>Будильник «Намаз лучше сна»</name>
+<url>https://napominanie-shop.ru/tovar/4343.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4343.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4343-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4343-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Будильник Намаз лучше сна в наличии! В двух цветах черный и белый! Цена: 1500₽</description>
+</offer>
+<offer id="4337" available="true">
+<name>Качество праведной женщины и другие книги</name>
+<url>https://napominanie-shop.ru/tovar/4337.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4337.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4337-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4337-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4337-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4337-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 500 ₽. Качество праведной женщины - 1600₽ Книга знания 1500₽ Вехи осознанности 2000₽ Влияние Шариатских наук 500₽</description>
+</offer>
+<offer id="4330" available="true">
+<name>Коран-пропись</name>
+<url>https://napominanie-shop.ru/tovar/4330.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4330.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4330-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4330-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4330-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>😍СНОВА В НАЛИЧИИ 🥳 🔻Коран-пропись В комплекте есть закладка 📌 2000₽</description>
+</offer>
+<offer id="4325" available="true">
+<name>Тетрадки</name>
+<url>https://napominanie-shop.ru/tovar/4325.html</url>
+<price>65</price><currencyId>RUR</currencyId>
+<categoryId>9</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4325.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4325-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4325-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4325-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4325-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Тетрадки -65р</description>
+</offer>
+<offer id="4321" available="true">
+<name>Одеяние женщины</name>
+<url>https://napominanie-shop.ru/tovar/4321.html</url>
+<price>450</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4321.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4321-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4321-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Одеяние женщины.. Цена: 450₽</description>
+</offer>
+<offer id="4318" available="true">
+<name>Как стать ключом к благу</name>
+<url>https://napominanie-shop.ru/tovar/4318.html</url>
+<price>450</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4318.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4318-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4318-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4318-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Как стать ключом к благу… Цена: 450₽</description>
+</offer>
+<offer id="4312" available="true">
+<name>Тюбетейки</name>
+<url>https://napominanie-shop.ru/tovar/4312.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4312.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4312-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4312-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4312-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4312-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Тюбетейки - 200-500₽ (Египетская, вязанная, корпусные)</description>
+</offer>
+<offer id="4304" available="true">
+<name>Коврик плюш с кожаными вставками 70х130см</name>
+<url>https://napominanie-shop.ru/tovar/4304.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4304.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4304-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4304-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4304-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4304-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Коврик плюш с кожаными вставками 70х130см Цена: 3000₽</description>
+</offer>
+<offer id="4302" available="true">
+<name>В туннелях Газы и другие книги</name>
+<url>https://napominanie-shop.ru/tovar/4302.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4302.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4302-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4302-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 300 ₽. - В Туналях Газы... - 1300₽ - Книга о TAWHIDe - 1500₽</description>
+</offer>
+<offer id="4299" available="true">
+<name>Бархатные коврики с вышивкой</name>
+<url>https://napominanie-shop.ru/tovar/4299.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4299.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4299-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4299-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бархатные коврики с вышивкой 3.500₽</description>
+</offer>
+<offer id="4295" available="true">
+<name>Не грусти / Признаки Часа</name>
+<url>https://napominanie-shop.ru/tovar/4295.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4295.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4295-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 2 200 ₽. Не грусти 2500₽ Признаки часа 2200₽</description>
+</offer>
+<offer id="4294" available="true">
+<name>Обнови свою молитву</name>
+<url>https://napominanie-shop.ru/tovar/4294.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4294.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4294-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Обнови свою молитву… Как достичь смиренности в молитве и избавиться от наущений. Му&#x27;мин Фатхи аль-Хаддад Цена: 2200₽ стр 624.</description>
+</offer>
+<offer id="4293" available="true">
+<name>Рассказы о глупых и другие книги</name>
+<url>https://napominanie-shop.ru/tovar/4293.html</url>
+<price>1400</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4293.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4293-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 400 ₽. Рассказы о глупых 1500₽ Радостные вести 1650₽ И Забилось мое сердце 1500₽ О зависти и зависниках 1400₽ Научил меня аят 1500₽ Лятаиф о времена и сезонах поколений 1650₽ Книга удела 1550₽ Книга набожности 1500₽ Качества лицемеров 1500₽ Инас 1550₽</description>
+</offer>
+<offer id="4292" available="true">
+<name>Озарённый и другие книги</name>
+<url>https://napominanie-shop.ru/tovar/4292.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4292.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4292-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 100 ₽. Озарённый 1200₽ Благочестие к родителям 1150₽ Болезни сердец 1500₽ Причины и деяния 1200₽ Пороки языка 1100₽ Книга набожности 1500₽</description>
+</offer>
+<offer id="4291" available="true">
+<name>Аль-Фикх аль-Муяссар (Облегчённый фикх)</name>
+<url>https://napominanie-shop.ru/tovar/4291.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4291.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4291-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>«Аль-Фикх аль-Муяссар» («Облегчённый фикх») Цена: 1500₽ Шафик ар-Рахмана ан-Надви — это начальный учебник по ханафитскому фикху, написанный простым арабским языком для учащихся средних исламских учебных заведений. Он посвящён главным образом практическим правилам поклонения. Книга последовательно разбирает разделы: ﻿﻿очищение (тахара): вуду, гусль, таямиум, правила очищения; ﻿﻿молитва (салят): условия, обязательные и желательные действия, ошибки в молитве; ﻿﻿пост (саум); ﻿﻿закят; ﻿﻿хадж; ﻿﻿жертвоприношение.</description>
+</offer>
+<offer id="4290" available="true">
+<name>Болезнь и исцеление</name>
+<url>https://napominanie-shop.ru/tovar/4290.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4290.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4290-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Болезнь и исцеление.. доктор Халид Абу Шади Цена: 1500₽ Стр 414 Автор рассматривает распространённые в современном обществе духовные проблемы — злословие, зависть, гнев, страх, тревогу, небрежность в молитве, отдаление от Корана, жестокосердие, неумеренность во взглядах и другие. Для каждой «болезни» он объясняет её причины и вред, приводит напоминания из Корана и Сунны, а затем предлагает конкретные шаги лечения</description>
+</offer>
+<offer id="4289" available="true">
+<name>Будь сподвижницей</name>
+<url>https://napominanie-shop.ru/tovar/4289.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4289.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4289-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Будь сподвижницей… Цена: 1200₽ Стр 155 Автор соединяет короткие рассказы о жизни таких сподвижниц, как Хадиджа, Аиша, Асма и Сумайя, с советами о вере, достоинстве, чистоте, знании, терпении и внутренней силе. Главная идея: не пытаться буквально повторить прошлую эпоху, а переносить их качества в современную жизнь — с пониманием, без чрезмерных требований к себе.</description>
+</offer>
+<offer id="4284" available="true">
+<name>Признаки Часа</name>
+<url>https://napominanie-shop.ru/tovar/4284.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4284.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4284-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4284-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4284-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4284-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>«Признаки Часа… Цена: 2200₽ стр 496 исламское исследование Юсуфа ибн Абдуллаха аль-Вабиля о знамениях Судного дня. Автор опирается на Коран и достоверную Сунну, систематизирует малые и великие признаки Часа, приводит связанные с ними хадисы и объясняет их смысл. Книга напоминает о неизбежности Последнего дня, укрепляет веру и побуждает человека готовиться к встрече с Аллахом добрыми делами.</description>
+</offer>
+<offer id="4279" available="true">
+<name>Подарочная коробка AL-HARAMEEN</name>
+<url>https://napominanie-shop.ru/tovar/4279.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4279.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4279-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Подарочная коробка AL-HARAMEEN ЦЕНА: 1500₽</description>
+</offer>
+<offer id="4275" available="true">
+<name>Начало и конец</name>
+<url>https://napominanie-shop.ru/tovar/4275.html</url>
+<price>13500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4275.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4275-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Начало и конец.. Цена: 13.500₽ Аль-Бидая ва ан-Нихая» — фундаментальный труд по исламской истории. В нём последовательно изложены: история сотворения мира и рассказы о пророках,события из жизни пророка Мухаммада ﷺ,история Праведных халифов, Омейядов и последующих поколений мусульман,биографии известных учёных, правителей и праведников,темы Судного дня, признаков Конца света, Рая и Ада,Книга ценится за опору на Коран, хадисы и ранние исторические источники; при этом автор нередко приводит и оценивает различные сообщения и предания.</description>
+</offer>
+<offer id="4267" available="true">
+<name>Жена между покорностью и строптивостью</name>
+<url>https://napominanie-shop.ru/tovar/4267.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4267.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4267-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4267-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4267-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4267-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Жена между покорностью и строптивостью дополненное издание !! Цена:1500₽ Стр 188</description>
+</offer>
+<offer id="4262" available="true">
+<name>Оберегание чести</name>
+<url>https://napominanie-shop.ru/tovar/4262.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4262.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4262-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4262-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4262-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4262-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НОВИНКА ОБЕРЕГАНИЕ ЧЕСТИ дарс медия Цена: 1200₽ Стр 224</description>
+</offer>
+<offer id="4255" available="true">
+<name>Комментарии к «Книге единобожия»</name>
+<url>https://napominanie-shop.ru/tovar/4255.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4255.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4255-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4255-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4255-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4255-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Комментарии к «Книге единобожия»… Цена: 2000₽ стр 800</description>
+</offer>
+<offer id="4252" available="true">
+<name>Серия «Восток» Al-Rayan</name>
+<url>https://napominanie-shop.ru/tovar/4252.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4252.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4252-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 200 ₽. НОВИНКА Серия Восток Al-Rayan ✨ 📍Кофенабор Цена: 3.000₽ 📍Конфетница Цена: 2.000₽ 📍Ваза Цена: 1500₽ 📍Сахарница Цена: 1.200₽</description>
+</offer>
+<offer id="4250" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4250.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4250.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4250-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4250-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница ✨ Цена: 1700р</description>
+</offer>
+<offer id="4240" available="true">
+<name>Часы женские и часы-кольца</name>
+<url>https://napominanie-shop.ru/tovar/4240.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4240.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4240-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4240-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4240-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4240-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 500 ₽. НОВИНКА Часы наручные женские с мет.браслетом ✨ Цена:1500₽ (2шт -2000₽) Часы-кольца ✨ Цена:500₽</description>
+</offer>
+<offer id="4235" available="true">
+<name>Арома-бокс FINMANLIFE</name>
+<url>https://napominanie-shop.ru/tovar/4235.html</url>
+<price>4000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4235.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4235-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4235-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4235-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4235-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НОВИНКА Арома БОКС FINMANLIFE✨ Цена:4000₽</description>
+</offer>
+<offer id="4234" available="true">
+<name>Султан Абдул-Хамид II</name>
+<url>https://napominanie-shop.ru/tovar/4234.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4234.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4234-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Султан Абдул-Хамид II» — это захватывающая историческая книга о правителе, который пытался спасти Османский халифат от распада. Автор показывает его политическую борьбу, стремление объединить мусульманский мир и противостоять сильному давлению европейских держав. На страницах книги раскрываются тайны дворцовой власти, причины ослабления империи и события, приведшие к падению Османского халифата. Это история о султане, который оказался перед сложнейшим выбором: сохранить величие государства или стать свидетелем его крушения. Книга будет интересна всем, кто хочет понять историю Османской империи, исламского мира и судьбу одного из самых загадочных султанов.. Цена:1500₽</description>
+</offer>
+<offer id="4230" available="true">
+<name>Тафсир суры Аль Бакара</name>
+<url>https://napominanie-shop.ru/tovar/4230.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4230.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4230-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4230-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4230-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4230-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Тафсир суры Аль Бакара... Шейх Мухаммад ибн Салих Аль Усеймин.. 2500₽ стр 1088</description>
+</offer>
+<offer id="4227" available="true">
+<name>Правило об утверждении практического единобожия и пресечении путей…</name>
+<url>https://napominanie-shop.ru/tovar/4227.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4227.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4227-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4227-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4227-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Правило об утверждении практического единобожия и пресечении путей к многобожию... Цена: 1000р стр 176</description>
+</offer>
+<offer id="4220" available="true">
+<name>Женская ревность</name>
+<url>https://napominanie-shop.ru/tovar/4220.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4220.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4220-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4220-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4220-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4220-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Женская ревность Как известно, ревность у женщины - это естественное, инстинктивное чувство. Однако вера в Аллаха, упование на Него, удовлетворение семейной реальностью в случае многожёнства и принятие предписаний шариата в нашей жизни - всё это помогает преодолеть излишества и недостатки влияния ревности на жизнь женщины и ее семьи. Цена: цена: 1000р</description>
+</offer>
+<offer id="4214" available="true">
+<name>Нравственность в Коране</name>
+<url>https://napominanie-shop.ru/tovar/4214.html</url>
+<price>1400</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4214.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4214-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4214-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4214-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4214-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Нравственность в Коране 2 часть. После долгих раздумий мне захотелось сделать цикл лекций на тему «Нравственность в Священном Коране», не про нравственность в общем, а про нравственность, которая представлена в Книге Всевышнего. Как известно, ученые сравнивают ислам с деревом, у которого есть корни, ветви и плоды. Корни — это вероубеждение, ветви — религиозные постановления, а плоды не что иное, как нравственность.У каждого дерева есть корни, ветви и плоды. Цена: 1400₽</description>
+</offer>
+<offer id="4211" available="true">
+<name>Шкатулка с розой в колбе</name>
+<url>https://napominanie-shop.ru/tovar/4211.html</url>
+<price>550</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4211.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4211-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4211-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4211-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 550 ₽. Шкатулка с розой в колбе Цена: 750₽ Роза светящаяся в колбе Цена:550₽</description>
+</offer>
+<offer id="4210" available="true">
+<name>Роза светящаяся в колбе с сердечком 10х14см</name>
+<url>https://napominanie-shop.ru/tovar/4210.html</url>
+<price>650</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4210.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4210-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Роза светящаяся в колбе с сердечком 10х14см Цена: 650р</description>
+</offer>
+<offer id="4209" available="true">
+<name>Роза светящаяся в колбе мини 7х13см</name>
+<url>https://napominanie-shop.ru/tovar/4209.html</url>
+<price>350</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4209.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4209-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Роза светящаяся в колбе мини 7х13см Цена: 350р</description>
+</offer>
+<offer id="4204" available="true">
+<name>Сет наборов Lattafa</name>
+<url>https://napominanie-shop.ru/tovar/4204.html</url>
+<price>5000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4204.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4204-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4204-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4204-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4204-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сет наборов Lattafa ✨😍 Цена:5000₽</description>
+</offer>
+<offer id="4203" available="true">
+<name>Бахурница светильник</name>
+<url>https://napominanie-shop.ru/tovar/4203.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4203.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4203-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница светильник Цена:1500₽</description>
+</offer>
+<offer id="4201" available="true">
+<name>Светильник с аромасвечей</name>
+<url>https://napominanie-shop.ru/tovar/4201.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4201.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4201-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4201-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник с аромасвечей ✨😍 Цена:2000₽</description>
+</offer>
+<offer id="4200" available="true">
+<name>Бахурница</name>
+<url>https://napominanie-shop.ru/tovar/4200.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4200.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4200-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бахурница Цена:2500₽</description>
+</offer>
+<offer id="4191" available="true">
+<name>Арафатка цветная с бубенчиками</name>
+<url>https://napominanie-shop.ru/tovar/4191.html</url>
+<price>800</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4191.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4191-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4191-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4191-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4191-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Арафатка цветная с бубенчиками 120х125см Цена: 800₽ (24 цвета)</description>
+</offer>
+<offer id="4190" available="true">
+<name>Деревянная игрушка набор для завтрака</name>
+<url>https://napominanie-shop.ru/tovar/4190.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4190.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4190-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Новинка 😍 Деревянная игрушка набор для завтрака Цена:1500₽</description>
+</offer>
+<offer id="4187" available="true">
+<name>Припас Совершающего Умру</name>
+<url>https://napominanie-shop.ru/tovar/4187.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4187.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4187-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4187-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4187-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Припас Совершающего Умру.. Цена:900р стр224</description>
+</offer>
+<offer id="4182" available="true">
+<name>Сердцем своим беги</name>
+<url>https://napominanie-shop.ru/tovar/4182.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4182.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4182-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4182-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4182-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4182-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сердцем своим беги.. Избранное из Степени идущих&gt; Имама Ибн Каййима да помилует его Аллагь.. Цена1650₽ стр 416</description>
+</offer>
+<offer id="4176" available="true">
+<name>Нравственность в Коране</name>
+<url>https://napominanie-shop.ru/tovar/4176.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4176.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4176-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4176-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4176-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4176-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Нравственность в Коране. Ислам в своей совокупности состоит из трех универсальных вещей:вероубеждения,постановлений, определяющие дозволенное и запрещенное, и плоды, которые идут от дерева, являются вопросами нравственности. Когда мы говорим нравственности в Священном Коране, мы подразумеваем практическую реализацию норм морали, плодов ислама и цели миссии Пророка,который сказал: «Я был послан, чтобы совершенствовать благородные кравы!». Цена: 1500р</description>
+</offer>
+<offer id="4170" available="true">
+<name>Жизнеописание последнего пророка для детей</name>
+<url>https://napominanie-shop.ru/tovar/4170.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4170.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4170-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4170-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4170-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4170-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Жизнеописание последнего пророка для детей. Книга «Жизнеописание последнего пророка для детей» предлагает юным читателям, а также их родителям ,возможность узнать о жизни пророка Мухаммада, мир ему и благословение Аллаха. В увлекательной и понятной форме автор рассказывает о величайшем из посланников Аллаха, его роли как наставника и примера для всех верующих. Цена: 1500р</description>
+</offer>
+<offer id="4165" available="true">
+<name>Истории пророков для детей</name>
+<url>https://napominanie-shop.ru/tovar/4165.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4165.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4165-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4165-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4165-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4165-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Истории пророков для детей. Книга шейха Абуль Хасана Али ан-Надви «Истории пророков для детей» погружает нас в мир избранников Аллаха, через которых Господь миров даровал человечеству священные Писания и божественные наставления. Автор кратко, но с любовью и почтением рассказывает о жизни и деяниях пророков, чьи миссии описаны в аятах Корана и хадисах Пророка Мухаммада, мир ему и благословение Аллаха. Цена: 1350₽</description>
+</offer>
+<offer id="4164" available="true">
+<name>Развивающая игра «Думай бро!»</name>
+<url>https://napominanie-shop.ru/tovar/4164.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4164.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4164-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Развивающая игра «Думай бро!» Погрузитесь в мир увлекательных интеллектуальных соревнований с настольной игрой «Думай, БРО!» Эта игра подходит для игры в компании до 10 человек. В неё входят 120 карточек и 60 уникальных вопросов, она предлагает интересные задания, которые развлекают и обучают одновременно. Цена: 1000р</description>
+</offer>
+<offer id="4163" available="true">
+<name>Блокноты в ассортименте</name>
+<url>https://napominanie-shop.ru/tovar/4163.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>9</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4163.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4163-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Блокноты в ассортименте Размер А7 Цена: 200р</description>
+</offer>
+<offer id="4159" available="true">
+<name>Дуа и зикры на каждый день 1 часть</name>
+<url>https://napominanie-shop.ru/tovar/4159.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4159.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4159-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4159-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4159-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4159-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Дуа и зикры на каждый день 1 часть. Дуа и зикры на каждый день 2 часть. Цена: 200 (1часть)</description>
+</offer>
+<offer id="4152" available="true">
+<name>Не грусти (дополненное издание)</name>
+<url>https://napominanie-shop.ru/tovar/4152.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4152.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4152-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4152-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4152-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4152-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Не грусти.. :) (ДОПОЛНЕННОЕ ИЗДАНИЕ) Цена:2200₽ стр 656</description>
+</offer>
+<offer id="4151" available="true">
+<name>Жизнь Пророка ﷺ Амаль</name>
+<url>https://napominanie-shop.ru/tovar/4151.html</url>
+<price>1250</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4151.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4151-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 250 ₽. Жизнь Пророка ﷺ Амаль. Цена: 2000₽. Сунны Пророка ﷺ Цена: 1250р Краткий очерк о жизни Мухаммада ﷺ Цена:1700₽ Лучший пример Пророк Мухаммад ﷺ Цена:1500₽ Ар Рахик Аль Махтум Цена: 1700р Жизнь Пророка Мухаммада ﷺ Абуль Хасан Ан Надви. Цена: 1250р</description>
+</offer>
+<offer id="4150" available="true">
+<name>Наука о чтении Священного Корана</name>
+<url>https://napominanie-shop.ru/tovar/4150.html</url>
+<price>750</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4150.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4150-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Наука о чтении Священного Корана Цена:750₽</description>
+</offer>
+<offer id="4149" available="true">
+<name>Благодатный дождь. Вабиль. Хикма</name>
+<url>https://napominanie-shop.ru/tovar/4149.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4149.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4149-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>БЛАГОДАТНЫЙ ДОЖДЬ. ВАБИЛЬ. ХИКМА. Цена:1200р</description>
+</offer>
+<offer id="4147" available="true">
+<name>Напоминания о предписаниях, касающихся верующих женщин</name>
+<url>https://napominanie-shop.ru/tovar/4147.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4147.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4147-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4147-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НОВИНКА НАПОМИНАНИЯ О ПРЕДПИСАНИЯХ КАСАЮЩИХСЯ ВЕРУЙЩИХ ЖЕНЩИН. розовая Цена: 1100₽</description>
+</offer>
+<offer id="4141" available="true">
+<name>Книга никаха и другие книги</name>
+<url>https://napominanie-shop.ru/tovar/4141.html</url>
+<price>700</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4141.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4141-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4141-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4141-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4141-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 700 ₽. Книга Никаха 800₽ Ошибки жен 700₽ Ошибки мужей 800₽ Вопросы о многоженстве 700₽ Начни себя 950₽</description>
+</offer>
+<offer id="4137" available="true">
+<name>Начала мусульманской веры</name>
+<url>https://napominanie-shop.ru/tovar/4137.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4137.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4137-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4137-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4137-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4137-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НАЧАЛА МУСУЛЬМАНСКОЙ ВЕРЫ.. в ограниченном количестве!! Цена: 1200р Стр 304</description>
+</offer>
+<offer id="4136" available="true">
+<name>Разъяснение паломнику обрядов хаджа и умры</name>
+<url>https://napominanie-shop.ru/tovar/4136.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4136.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4136-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>РАЗЬЯСНЕНИЕ ПАЛОМНИКУ ОБРЯДОВ ХАДЖА И УМРЫ В СВЕТЕ КНИГИ АЛЛАХА, СУННЫ И ПРЕДАНИЙ СПОДВИЖНИКОВ.. Цена: 900р стр 224</description>
+</offer>
+<offer id="4123" available="true">
+<name>Двусторонний бархатный коврик с вышивкой</name>
+<url>https://napominanie-shop.ru/tovar/4123.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4123.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4123-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4123-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4123-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Новинка 🔥❤️ Двухсторонний бархатный коврик с вышивкой 🌙 Цена:3000₽</description>
+</offer>
+<offer id="4118" available="true">
+<name>Чехол для Корана бархатный</name>
+<url>https://napominanie-shop.ru/tovar/4118.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4118.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4118-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4118-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4118-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4118-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Чехол для Корана бархатный Вышивка на заказ ❤️ Цена: 1500₽</description>
+</offer>
+<offer id="4117" available="true">
+<name>Глобус</name>
+<url>https://napominanie-shop.ru/tovar/4117.html</url>
+<price>2800</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4117.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4117-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Глобус 🌏 Цена: 2800₽</description>
+</offer>
+<offer id="4116" available="true">
+<name>Влияние шариатских азкаров на отведение печали</name>
+<url>https://napominanie-shop.ru/tovar/4116.html</url>
+<price>350</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4116.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4116-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НОВИНКА ВЛИЯНИЕ ШАРИАТСКИХ АЗКАРОВ НА ОТВЕДЕНИЕ ПЕЧАЛЕЙ ТРЕВОГ И СКОРБИ Цена: 350₽</description>
+</offer>
+<offer id="4091" available="true">
+<name>Картина 35х35см</name>
+<url>https://napominanie-shop.ru/tovar/4091.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4091.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4091-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4091-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4091-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4091-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Картина 35х35см Цена:1500₽</description>
+</offer>
+<offer id="4085" available="true">
+<name>Семьяномика</name>
+<url>https://napominanie-shop.ru/tovar/4085.html</url>
+<price>1400</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4085.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4085-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4085-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4085-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4085-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Семьяномика 1400₽</description>
+</offer>
+<offer id="4076" available="true">
+<name>Основы супружеских отношений</name>
+<url>https://napominanie-shop.ru/tovar/4076.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4076.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4076-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4076-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4076-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4076-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Основы супружеских отношений Цена: 900₽</description>
+</offer>
+<offer id="4075" available="true">
+<name>Полезные наставления</name>
+<url>https://napominanie-shop.ru/tovar/4075.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4075.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4075-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Полезные наставления Цена:1300₽</description>
+</offer>
+<offer id="4070" available="true">
+<name>Краткий очерк о жизни Мухаммада ﷺ</name>
+<url>https://napominanie-shop.ru/tovar/4070.html</url>
+<price>1600</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4070.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4070-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4070-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4070-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4070-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Краткий очерк о жизни Мухаммада да благословит его Аллах и приветствует.. Цена 1600₽ Стр 384</description>
+</offer>
+<offer id="4065" available="true">
+<name>Часы Al-Fajr (скидка)</name>
+<url>https://napominanie-shop.ru/tovar/4065.html</url>
+<price>6900</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4065.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4065-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 6 900 ₽. Часы Al-Fajr В наличии всего лишь 1 шт Отдаются по скидке Цена со скидкой: 6900₽ Старая цена: 10,000₽</description>
+</offer>
+<offer id="4054" available="true">
+<name>Степени идущих путем «Лишь тебе мы поклоняемся и лишь твоей помощи…</name>
+<url>https://napominanie-shop.ru/tovar/4054.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4054.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4054-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Новое поступление! Степени идущих путем «Лишь тебе мы поклоняемся и лишь твоей помощи просим» Цена:2500₽</description>
+</offer>
+<offer id="4039" available="true">
+<name>Часы Al-Fajr WH-24 (оригинал)</name>
+<url>https://napominanie-shop.ru/tovar/4039.html</url>
+<price>25000</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4039.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4039-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4039-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4039-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4039-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Al Fajr wh24 оригинал цена:25,000₽</description>
+</offer>
+<offer id="4026" available="true">
+<name>Часы (снова в наличии)</name>
+<url>https://napominanie-shop.ru/tovar/4026.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4026.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4026-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Всеми понравившиеся часы снова в наличии в количестве 20шт Цена 2500₽</description>
+</offer>
+<offer id="4025" available="true">
+<name>Деяния сердец</name>
+<url>https://napominanie-shop.ru/tovar/4025.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4025.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4025-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ДЕЯНИЯ СЕРДЕЦ Страниц 1056 Цена 2500₽</description>
+</offer>
+<offer id="4024" available="true">
+<name>Вабиль — благодатный дождь (разъяснение)</name>
+<url>https://napominanie-shop.ru/tovar/4024.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4024.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4024-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ВАБИЛЬ Благодатный дождь.. Разъяснение шейха Ибн База да смилуется над ним Аллах. Цена:2000₽ стр 768</description>
+</offer>
+<offer id="4015" available="true">
+<name>Коран — твой рукописный мусхаф (пропись)</name>
+<url>https://napominanie-shop.ru/tovar/4015.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4015.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4015-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4015-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4015-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4015-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>КОРАН - ТВОЙ РУКОПИСНЫЙ МУСХАФ ФОРМАТ ПРОПИСИ ОРИГИНАЛЬНЫЙ МЕДИНСКИЙ ШРИФТ ЦЕНА 3500₽ Страниц 604 Бумага белая 120гр</description>
+</offer>
+<offer id="4013" available="true">
+<name>Диффузор Viola</name>
+<url>https://napominanie-shop.ru/tovar/4013.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4013.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4013-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4013-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Диффузор Viola 200 мл ‏цена: 1500₽</description>
+</offer>
+<offer id="4010" available="true">
+<name>Диффузоры Viola</name>
+<url>https://napominanie-shop.ru/tovar/4010.html</url>
+<price>800</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4010.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4010-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4010-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4010-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Диффузоры Viola Цена: 800₽</description>
+</offer>
+<offer id="4003" available="true">
+<name>Серия «Я люблю…»</name>
+<url>https://napominanie-shop.ru/tovar/4003.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4003.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4003-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4003-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4003-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4003-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 200 ₽. - Я люблю Аллаха - 1600₽ - Я люблю Пророка (мир ему и благословение Аллаха) - 1200₽ - Я люблю полезное знание - 1600₽ - Я люблю Намаз - 1400₽ - Я люблю Ислам - 1550₽ - Женщины - хранительницы сунны - 1450₽</description>
+</offer>
+<offer id="3997" available="true">
+<name>Ар-Рахик аль-Махтум</name>
+<url>https://napominanie-shop.ru/tovar/3997.html</url>
+<price>2800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3997.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3997-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3997-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3997-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3997-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📚 «Ар-Рахик аль-Махтум» Жизнеописание Пророка Мухаммада ﷺ Одна из самых известных и ценных книг по сире Пророка ﷺ. 📦 Поступила в небольшом количестве. Мы сами долго искали это издание и смогли найти лишь несколько экземпляров. ⏳ Кто успеет — тот приобретёт. 💰 Цена: 2 800 ₽</description>
+</offer>
+<offer id="3994" available="true">
+<name>Сватовство в исламе</name>
+<url>https://napominanie-shop.ru/tovar/3994.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3994.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3994-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3994-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сватовство в исламе И его шариатское постановление Цена: 900₽</description>
+</offer>
+<offer id="3990" available="true">
+<name>Подставка под Коран</name>
+<url>https://napominanie-shop.ru/tovar/3990.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3990.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3990-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3990-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3990-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Подставка под Коран Цена: 1.500₽</description>
+</offer>
+<offer id="3986" available="true">
+<name>Подставка под Коран</name>
+<url>https://napominanie-shop.ru/tovar/3986.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3986.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3986-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3986-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3986-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3986-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Подставка под Коран Цена: 2.000₽</description>
+</offer>
+<offer id="3983" available="true">
+<name>Подставка под Коран</name>
+<url>https://napominanie-shop.ru/tovar/3983.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3983.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3983-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3983-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3983-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Подставка под Коран Цена:3.500₽</description>
+</offer>
+<offer id="3977" available="true">
+<name>Коран: перевод смыслов и краткое толкование</name>
+<url>https://napominanie-shop.ru/tovar/3977.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3977.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3977-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3977-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3977-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3977-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>КОРАН ПЕРЕВОД СМЫСЛА АЯТОВ И ИХ КРАТКОЕ ТОЛКОВАНИЕ Перевод: Абу Адель Цена: 3000₽</description>
+</offer>
+<offer id="3971" available="true">
+<name>Жёны Пророка ﷺ</name>
+<url>https://napominanie-shop.ru/tovar/3971.html</url>
+<price>1250</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3971.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3971-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3971-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3971-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3971-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Жены пророка да благословит его Аллагь и приветствует - хранительницы откровения.. Цена:1250₽ стр 240</description>
+</offer>
+<offer id="3969" available="true">
+<name>Разве мы не раскрыли тебе твою грудь?</name>
+<url>https://napominanie-shop.ru/tovar/3969.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3969.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3969-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3969-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>РАЗВЕ МЫ НЕ РАСКРЫЛИ ТЕБЕ ТВОЮ ГРУДЬ? Цена:1200₽ стр 199</description>
+</offer>
+<offer id="3963" available="true">
+<name>Четыре праведных халифа — рассказы для детей</name>
+<url>https://napominanie-shop.ru/tovar/3963.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3963.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3963-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3963-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3963-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3963-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ЧЕТЫРЕ ПРАВЕДНЫХ ХАЛИФА РАССКАЗЫ ДЛЯ ДЕТЕЙ Цена: 1300₽ стр 256</description>
+</offer>
+<offer id="3960" available="true">
+<name>Коробка тканевая под четки</name>
+<url>https://napominanie-shop.ru/tovar/3960.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3960.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3960-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3960-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3960-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Коробка тканевая под четки 📿 Цена: 600₽</description>
+</offer>
+<offer id="3950" available="true">
+<name>Светильник «Марракеш» луна 40 см</name>
+<url>https://napominanie-shop.ru/tovar/3950.html</url>
+<price>4500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3950.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3950-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3950-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3950-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3950-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник марракеш луна бол 40см Yl15s Цена:4.500₽</description>
+</offer>
+<offer id="3948" available="true">
+<name>Светильник «Марракеш»</name>
+<url>https://napominanie-shop.ru/tovar/3948.html</url>
+<price>5500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3948.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3948-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3948-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 5 500 ₽. Светильник марракеш LS15S торшер МАЛ 55см Цена: 5.500₽ Светильник марракеш LS15 торшер БОЛ 65см Цена: 6.000₽</description>
+</offer>
+<offer id="3945" available="true">
+<name>Дорожный коврик кожаный</name>
+<url>https://napominanie-shop.ru/tovar/3945.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3945.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3945-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3945-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3945-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>У нас новинка✨😍 •Дорожный коврик кожаный •Коврики каждый цвет соответствует верхушке🔥 Цена: 1800₽</description>
+</offer>
+<offer id="3942" available="true">
+<name>Часы с арабскими цифрами</name>
+<url>https://napominanie-shop.ru/tovar/3942.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3942.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3942-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3942-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3942-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Часы с арабскими цифрами 🤩✨ Цена:1000₽</description>
+</offer>
+<offer id="3941" available="true">
+<name>Часы + ручка набор</name>
+<url>https://napominanie-shop.ru/tovar/3941.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3941.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3941-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Часы + ручка набор🖊️ ✨ 1200₽</description>
+</offer>
+<offer id="3939" available="true">
+<name>Часы+кошелек+ручка набор</name>
+<url>https://napominanie-shop.ru/tovar/3939.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3939.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3939-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3939-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Часы+кошелек+ручка набор✨ Цена:1800₽</description>
+</offer>
+<offer id="3936" available="true">
+<name>Часы женские с кож.ремешком</name>
+<url>https://napominanie-shop.ru/tovar/3936.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3936.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3936-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3936-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3936-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Часы женские с кож.ремешком Цена:1000₽</description>
+</offer>
+<offer id="3908" available="true">
+<name>Часы женские с металлическим браслетом</name>
+<url>https://napominanie-shop.ru/tovar/3908.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3908.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3908-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3908-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3908-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3908-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Часы женские с металлическим браслетом ✨ Цена: 1500₽</description>
+</offer>
+<offer id="3896" available="true">
+<name>Коврик и мешочек</name>
+<url>https://napominanie-shop.ru/tovar/3896.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3896.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3896-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3896-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3896-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3896-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 500 ₽. Новинки 😻 Коврик 3000₽ Мешочек 1500₽</description>
+</offer>
+<offer id="3894" available="true">
+<name>Прописи Корана (все 114 сур)</name>
+<url>https://napominanie-shop.ru/tovar/3894.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3894.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3894-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3894-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 1 700 ₽. Прописи Корана (все 114 сур) Завтра будут в наличии 🌹 Зелёный Черный Белый Розового увы не будет ( Цена: 2000₽ От 5 штук - 1700₽</description>
+</offer>
+<offer id="3887" available="true">
+<name>О зависти и завистниках</name>
+<url>https://napominanie-shop.ru/tovar/3887.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3887.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3887-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3887-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3887-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3887-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>О зависти и завистниках Цена:1000₽ Стр 189</description>
+</offer>
+<offer id="3882" available="true">
+<name>Книга о Мольбе</name>
+<url>https://napominanie-shop.ru/tovar/3882.html</url>
+<price>800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3882.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3882-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3882-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 800 ₽. Книга о Мольбе Цена: 1500₽ Книга благодарности Цена: 800₽ Истигфар Цена: 800₽ Книга об уповании на Аллаха Цена: 800₽</description>
+</offer>
+<offer id="3881" available="true">
+<name>Тайны молитвы</name>
+<url>https://napominanie-shop.ru/tovar/3881.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3881.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3881-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Тайны молитвы Смиренность в молитве Цена:1000₽</description>
+</offer>
+<offer id="3880" available="true">
+<name>Акида аль-Васитийя</name>
+<url>https://napominanie-shop.ru/tovar/3880.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3880.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3880-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Акида аль-васитийя Шейхуль-ислам Ибн Таймийя Цена:850₽</description>
+</offer>
+<offer id="3879" available="true">
+<name>Четыре правила с комментариями</name>
+<url>https://napominanie-shop.ru/tovar/3879.html</url>
+<price>650</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3879.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3879-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Четыре правила с комментариями Цена:650₽</description>
+</offer>
+<offer id="3878" available="true">
+<name>Малыш Абдурахман и прекрасные имена Аллаха</name>
+<url>https://napominanie-shop.ru/tovar/3878.html</url>
+<price>300</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3878.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3878-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>МАЛЫШ АБДУРАХМАН И ПРЕКРАСНЫЕ ИМЕНА АЛЛАХА… Цена:300₽</description>
+</offer>
+<offer id="3870" available="true">
+<name>Шесть столпов Веры</name>
+<url>https://napominanie-shop.ru/tovar/3870.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3870.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3870-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3870-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3870-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3870-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Шесть столпов Веры Цена:1100₽ Страниц 432</description>
+</offer>
+<offer id="3869" available="true">
+<name>Вся правда о Палестине</name>
+<url>https://napominanie-shop.ru/tovar/3869.html</url>
+<price>800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3869.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3869-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ВСЯ ПРАВДА О ПАЛЕСТИНЕ Цена: 800₽</description>
+</offer>
+<offer id="3862" available="true">
+<name>Мусульманская женщина. Постановления</name>
+<url>https://napominanie-shop.ru/tovar/3862.html</url>
+<price>1050</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3862.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3862-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3862-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3862-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Мусульманская женщина постановления фикха касательно хиджаба естественных кровотечений закята с украшений. Цена: 1050₽ стр 144</description>
+</offer>
+<offer id="3858" available="true">
+<name>Мусульманская женщина. Постановления (2)</name>
+<url>https://napominanie-shop.ru/tovar/3858.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3858.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3858-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3858-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3858-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3858-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>мусульманская Женщина ПОСТАНОВЛЕНИЯ ФИКХА КАСАТЕЛЬНО: Цена: 1100₽ стр 144</description>
+</offer>
+<offer id="3843" available="true">
+<name>Коврик-гобелен</name>
+<url>https://napominanie-shop.ru/tovar/3843.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3843.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3843-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3843-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3843-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3843-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>НОВИНКА!🥳🤩 Коврик гобелен Цена: 1200₽</description>
+</offer>
+<offer id="3842" available="true">
+<name>Парфюм Hayaatim Lattafa 100ml</name>
+<url>https://napominanie-shop.ru/tovar/3842.html</url>
+<price>1600</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3842.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3842-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Парфюм Hayaatim Lattafa 100ml😍 Цена: 1600₽</description>
+</offer>
+<offer id="3841" available="true">
+<name>Парфюм NOW от Lattafa 100ml</name>
+<url>https://napominanie-shop.ru/tovar/3841.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3841.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3841-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Парфюм NOW от Lattafa 100ml 🩵 🌺Свежий, энергичный и стойкий аромат со шлейфом. Цена: 2000₽</description>
+</offer>
+<offer id="3838" available="true">
+<name>Парфюм Ameerat al arab</name>
+<url>https://napominanie-shop.ru/tovar/3838.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3838.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3838-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Парфюм Ameerat al arab Цена: 1700₽</description>
+</offer>
+<offer id="3832" available="true">
+<name>Аромасвеча с бантом Artemis</name>
+<url>https://napominanie-shop.ru/tovar/3832.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3832.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3832-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3832-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3832-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3832-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>СНОВА В НАЛИЧИИ!! Аромасвеча с бантом Artemis🤩 Цена: 1500₽</description>
+</offer>
+<offer id="3830" available="true">
+<name>Сахих аль-Бухари</name>
+<url>https://napominanie-shop.ru/tovar/3830.html</url>
+<price>3800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3830.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3830-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3830-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сахих бухари - 3800₽</description>
+</offer>
+<offer id="3828" available="true">
+<name>Книга благонравия (Адаб аль-Муфрад)</name>
+<url>https://napominanie-shop.ru/tovar/3828.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3828.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3828-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>КНИГА БЛАГОНРАВИЯ (Адаб аль-Муфрад) Имама Аль-Бухари Открой для себя сокровищницу исламской этики и раствености! «Адаб аль-Муфрад» - это уникальное произведение великого хадисоведа имама Аль-Бухари, посвященное культуре поведения, уважению к родителям, заботе о соседях, доброте к детям и другим ценностям, которые делают человека благородным. • Почему стоит прочитать: 1000+ достоверных хадисов о морали и поведении Простая и доступная структура Идеально как для начинающих, так и для углублённого изучения Подходит для семейного чтения • Красочное издание: твёрдая обложка, качественная бумага, восточный стиль оформления — идеально для подарка. Пусть твои поступки будут благими, а поведение - украшением веры. Закажи сейчас и начни путь к благонравию! Цена:1800₽</description>
+</offer>
+<offer id="3824" available="true">
+<name>Путеводитель благочестивых</name>
+<url>https://napominanie-shop.ru/tovar/3824.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3824.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3824-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3824-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3824-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>«Путеводитель благочестивых» - книга, которая возвращает к истинному знанию. Тонкий свет лампы, аромат страниц и ясность, которая приходит с пониманием. Эта книга - ваш надёжный спутник в постижении вероучения, молитвенных практик, обрядов и этикета Ислама в шафиитском мазхабе. Простым языком. По сунне. Для каждого мусульманина, желающего укрепиться в основе. Пусть путь к благочестию станет яснее. Откройте то, что важно знать каждому. Цена : 900₽ Стр 144</description>
+</offer>
+<offer id="3817" available="true">
+<name>Титаны истории</name>
+<url>https://napominanie-shop.ru/tovar/3817.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3817.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3817-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Титаны истории - это не просто книга. Это путешествие сквозь века, встреча с великими личностями, чьи слова и поступки меняли ход истории. 2 тома захватывающих рассказов от Али ат-Тантари, наполненных мудростью, отвагой и вдохновением. От древних городов до великих сражений - страницы оживают перед вами. Пусть история заговорит с вами сегодня. Откройте &quot;Титаны истории&quot; и прикоснитесь к наследию, которое не подвластно времени. Цена:2200₽</description>
+</offer>
+<offer id="3814" available="true">
+<name>Набор:коврик ,Коран ,четки</name>
+<url>https://napominanie-shop.ru/tovar/3814.html</url>
+<price>6000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3814.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3814-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3814-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Набор:коврик ,Коран ,четки Размер:27*25 Цена: 6000₽</description>
+</offer>
+<offer id="3813" available="true">
+<name>Набор 5в1 с косметичкой</name>
+<url>https://napominanie-shop.ru/tovar/3813.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3813.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3813-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Набор 5в1 с косметичкой 🤍 Цена: 2000₽</description>
+</offer>
+<offer id="3810" available="true">
+<name>Банный халат с капюшоном</name>
+<url>https://napominanie-shop.ru/tovar/3810.html</url>
+<price>3200</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3810.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3810-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3810-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3810-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 3 200 ₽. Банный халат с капюшоном Дети: от 0-2лет-3300₽ От 3-7лет-3800₽ От 8-11лет-4000₽ От 12-14лет-4100₽ Взрослые по 4400₽ Начинас 54 размера +1600₽ БАННЫЙ ХАЛАТ БЕЗ КАПЮШОНА Дети: от 0-2лет-3200₽ От 3-7лет-3300₽ От 8-11лет-3400₽ От 12-14лет-3500₽ Взрослые по 4500₽ Начиная с 54 размера +1500₽</description>
+</offer>
+<offer id="3807" available="true">
+<name>Бокс-косметичка 5 в 1 Estelin</name>
+<url>https://napominanie-shop.ru/tovar/3807.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3807.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3807-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3807-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3807-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бокс косметичка 5в1 Estelin 😍 Цена:2500₽</description>
+</offer>
+<offer id="3806" available="true">
+<name>Набор для ухода за лицом с витамином Е</name>
+<url>https://napominanie-shop.ru/tovar/3806.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3806.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3806-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Набор для ухода за лицом с Витамоином Е 😍 В комплект входит: •Крем-умывалка •Тонер •Лосьон •Сыворотка •Крем-корректор •BB крем •4 ампульные сыворотки + пипетка Цена: 2500₽</description>
+</offer>
+<offer id="3804" available="true">
+<name>Мои друзья из Корана</name>
+<url>https://napominanie-shop.ru/tovar/3804.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3804.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3804-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Мои ДРУЗЬЯ ИЗ Корана Сборник рассказов Узнаем вместе с друзьями истории из Корана и современные истории.. Цена: 1800₽</description>
+</offer>
+<offer id="3803" available="true">
+<name>Увлекательная энциклопедия о людях Корана</name>
+<url>https://napominanie-shop.ru/tovar/3803.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3803.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3803-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>УВЛЕКАТЕЛЬНАЯ ЭНЦИКЛОПЕДИЯ О людях Корана Книга для Детей ﻿﻿ Цена: 1800₽</description>
+</offer>
+<offer id="3802" available="true">
+<name>Хадисы о почитании родителей</name>
+<url>https://napominanie-shop.ru/tovar/3802.html</url>
+<price>1050</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3802.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3802-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ХАДИСЫ О ПОЧИТАНИИ РОДИТЕЛЕЙ Цена 1050₽</description>
+</offer>
+<offer id="3791" available="true">
+<name>Сад влюбленных … Ибн Каййим</name>
+<url>https://napominanie-shop.ru/tovar/3791.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3791.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3791-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3791-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3791-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3791-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сад влюбленных … Ибн Каййим Цена 2200₽</description>
+</offer>
+<offer id="3788" available="true">
+<name>Жизнеописание Пророка ﷺ (2 тома)</name>
+<url>https://napominanie-shop.ru/tovar/3788.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3788.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3788-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ЖИЗНЕОПИСАНИЕ ПРОРОКА 2 тома. Изложение событий и их анамо Али Мухаммад асСаллаби… Цена:2500₽</description>
+</offer>
+<offer id="3784" available="true">
+<name>Нити истории: книга + рабочая тетрадь</name>
+<url>https://napominanie-shop.ru/tovar/3784.html</url>
+<price>350</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3784.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3784-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3784-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3784-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 350 ₽. Серия: Книга + рабочая тетрадь «Нити истории. Земли Шама» «Палестина - сердце Шама» «Сирия - колыбель Шама» Жанр: Энциклопедия Возраст: 6+ Формат: А4 Переплет: твердый (тетради с мягком переплете) Книга Палестина: Цена:1100₽ Тетрадь Палестина: Цена:350₽ Книга Сирия: Цена: 1400₽ Тетрадь Сирия: Цена: 400₽</description>
+</offer>
+<offer id="3778" available="true">
+<name>Имена Аллаха в сказках для детей</name>
+<url>https://napominanie-shop.ru/tovar/3778.html</url>
+<price>350</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3778.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3778-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3778-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3778-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3778-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Откройте детям мир Имен Аллаха через сказки! В серии книг «Кто такой Аллах?» представлен доступный детский тафсир: каждое имя Всевышнего и Его прекрасные качества раскрываются в увлекательных историях. Начните знакомить ребенка с Творцом с самых ранних лет — пусть вера растет вместе с ним в радость и понимание.» ✨Формат: 205*205 ✨Объем: 32 стр. ✨Рекомендованный возраст: 0+ Цена: 350₽</description>
+</offer>
+<offer id="3770" available="true">
+<name>Сундук бархатный под Коран с вырезкой</name>
+<url>https://napominanie-shop.ru/tovar/3770.html</url>
+<price>4500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3770.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3770-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3770-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3770-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3770-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сундук бархатный под Коран с вырезкой Ручная работа Цена: 4500₽</description>
+</offer>
+<offer id="3767" available="true">
+<name>Сундук бархатный под Коран с вырезкой</name>
+<url>https://napominanie-shop.ru/tovar/3767.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3767.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3767-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3767-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3767-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Сундук бархатный под Коран с вырезкой Цена: 2500₽</description>
+</offer>
+<offer id="3757" available="true">
+<name>Кораны с крупным шрифтом</name>
+<url>https://napominanie-shop.ru/tovar/3757.html</url>
+<price>3000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3757.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3757-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3757-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3757-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3757-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Кораны с крупным шрифтом, который очень легко читается ✨ Размер:17*24 Цена: 3.000₽</description>
+</offer>
+<offer id="3755" available="true">
+<name>Набор «Для него и для неё»</name>
+<url>https://napominanie-shop.ru/tovar/3755.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3755.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3755-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3755-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Для него и для нее 😻 Пара: 2500₽</description>
+</offer>
+<offer id="3751" available="true">
+<name>Будь сподвижником</name>
+<url>https://napominanie-shop.ru/tovar/3751.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3751.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3751-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3751-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3751-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3751-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Будь сподвижником… Новинка! Цена 1500₽ стр 513</description>
+</offer>
+<offer id="3744" available="true">
+<name>Коврики с арабской вышивкой</name>
+<url>https://napominanie-shop.ru/tovar/3744.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3744.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3744-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3744-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3744-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3744-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Наши новые коврики с арабской вышивкой 😍 Цена:3500₽</description>
+</offer>
+<offer id="3742" available="true">
+<name>Разъяснение важных уроков</name>
+<url>https://napominanie-shop.ru/tovar/3742.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3742.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3742-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Разъяснение важных уроков Цена: 1300₽ стр 432</description>
+</offer>
+<offer id="3741" available="true">
+<name>Радость глаз Единобожников</name>
+<url>https://napominanie-shop.ru/tovar/3741.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3741.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3741-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Радость глаз Единобожников.. Цена : 1300₽</description>
+</offer>
+<offer id="3740" available="true">
+<name>Достоверные пророческие рассказы</name>
+<url>https://napominanie-shop.ru/tovar/3740.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3740.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3740-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Достоверные пророческие рассказы.. Цена: 1500₽</description>
+</offer>
+<offer id="3739" available="true">
+<name>Божественный дар: 40 хадисов имама ан-Навави</name>
+<url>https://napominanie-shop.ru/tovar/3739.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3739.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3739-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>БОЖЕСТВЕННЫЙ ДАР В разъяснении 40 ХАДИСОВ ИМАМА АН-НАВАВИ Цена: 1300р Страниц 448</description>
+</offer>
+<offer id="3725" available="true">
+<name>Набор подарочный в тубусе</name>
+<url>https://napominanie-shop.ru/tovar/3725.html</url>
+<price>7500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3725.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3725-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3725-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Набор подарочный в тубусе В наборе: коврик для намаза,четки,Коран,зеркало и платье Цена: 7500₽</description>
+</offer>
+<offer id="3723" available="true">
+<name>Набор подарочный</name>
+<url>https://napominanie-shop.ru/tovar/3723.html</url>
+<price>6000</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3723.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3723-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3723-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Набор подарочный Коврик и Коран с вышивкой Есть разнообразие цвета Цена: 6000₽</description>
+</offer>
+<offer id="3720" available="true">
+<name>Редкие книги о праведных халифах</name>
+<url>https://napominanie-shop.ru/tovar/3720.html</url>
+<price>2500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3720.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3720-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Как вы знаете эти книги дорогие и трудно доступные У нас есть 5 книг Усман Ибн Аффан 2500₽</description>
+</offer>
+<offer id="3719" available="true">
+<name>Психология через призму ислама</name>
+<url>https://napominanie-shop.ru/tovar/3719.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3719.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3719-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Психология через призму ислама Цена: 1500₽</description>
+</offer>
+<offer id="3714" available="true">
+<name>Ежедневник</name>
+<url>https://napominanie-shop.ru/tovar/3714.html</url>
+<price>1800</price><currencyId>RUR</currencyId>
+<categoryId>9</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3714.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3714-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3714-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3714-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3714-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Ежедневник Цена ежедневника с гравировкой Цена: 1800₽</description>
+</offer>
+<offer id="3710" available="true">
+<name>А что будет после смерти?</name>
+<url>https://napominanie-shop.ru/tovar/3710.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3710.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3710-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3710-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3710-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3710-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>А что будет после смерти? Цена 1000₽</description>
+</offer>
+<offer id="3688" available="true">
+<name>Краткое Изложение правил Исламского права</name>
+<url>https://napominanie-shop.ru/tovar/3688.html</url>
+<price>1150</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3688.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3688-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3688-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Краткое Изложение правил Исламского права Краткое Изложение основ Исламского права. Цена 1150₽</description>
+</offer>
+<offer id="3682" available="true">
+<name>Десять обрадованных раем</name>
+<url>https://napominanie-shop.ru/tovar/3682.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3682.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3682-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3682-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3682-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3682-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>ДЕСЯТЬ ОБРАДОВАННЫХ РАЕМ Яркие моменты из жизни величайших сподвижников Пророка ﷺ В этой книге вы познакомитесь с лучшими людьми мусульманской общины, которые еще при жизни были обрадованы вестью о Рае. Это были сподвижники пророка Мухаммада (да благословит его Аллах и приветствует): Абу Бакр, Умар, Усман, Али, Тальха, Аз-Зубейр, Абдуррахман, Са&#x27;д, Саид, Абу Убейда, Ибн Маджа. Их в народе называют ашара мубашшарин - десять обрадованных Раем. Эти герои Исламской Уммы внесли особый вклад в установление и распространение ислама. В данной книге вы ознакомитесь с историями и подвигами этих сподвижников. Страниц 512| Цена: 1500₽</description>
+</offer>
+<offer id="3665" available="true">
+<name>Набор: сундучок, коврик, чётки, платье</name>
+<url>https://napominanie-shop.ru/tovar/3665.html</url>
+<price>3500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3665.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3665-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3665-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3665-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3665-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 3 500 ₽. Наш новый набор 😻 В комплекте: ☁️сундучок ☁️коврик для намаза ☁️четки ☁️платье для намаза (Пожеланию можно добавить ароматизатор 3в1) Цена: 3.500₽ С ароматизатором - 4700₽</description>
+</offer>
+<offer id="3656" available="true">
+<name>Светильник-куб с тюльпанами (сделай сам)</name>
+<url>https://napominanie-shop.ru/tovar/3656.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3656.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3656-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3656-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3656-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Светильник КУБ с тюльпанами СДЕЛАЙ САМ Цена: 1000₽</description>
+</offer>
+<offer id="3652" available="true">
+<name>Лампа настольная</name>
+<url>https://napominanie-shop.ru/tovar/3652.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3652.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3652-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3652-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3652-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3652-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Лампа настольная Цена: 2200₽</description>
+</offer>
+<offer id="3648" available="true">
+<name>Хлопушка</name>
+<url>https://napominanie-shop.ru/tovar/3648.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3648.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3648-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3648-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3648-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3648-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Хлопушка 40 см Цена: 600₽</description>
+</offer>
+<offer id="3646" available="true">
+<name>Хлопушки/лепестки роз</name>
+<url>https://napominanie-shop.ru/tovar/3646.html</url>
+<price>700</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3646.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3646-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3646-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Хлопушки/лепестки роз Цена: 700₽</description>
+</offer>
+<offer id="3644" available="true">
+<name>Хлопушки «Гендер-пати»</name>
+<url>https://napominanie-shop.ru/tovar/3644.html</url>
+<price>450</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3644.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3644-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3644-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Хлопушки гендер 40 см Цена:450₽</description>
+</offer>
+<offer id="3640" available="true">
+<name>Лейла жалуется Айше</name>
+<url>https://napominanie-shop.ru/tovar/3640.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/3640.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/3640-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3640-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/3640-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Лейла жалуется Айше да будет доволен ею Аллах… Цена: 1000₽ стр 112</description>
+</offer>
+</offers>
+</shop>
+</yml_catalog>

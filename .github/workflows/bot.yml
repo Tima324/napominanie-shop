@@ -35,6 +35,7 @@ jobs:
       - name: Запустить бота
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
           RUN_SECONDS: "420"
           GH_TOKEN: ${{ github.token }}
         run: python3 bot/bot.py

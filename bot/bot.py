@@ -12,6 +12,7 @@
   STATE       — путь к файлу состояния (по умолчанию bot/state.json)
   RUN_SECONDS — сколько секунд слушать кнопки (по умолчанию 240)
   GH_TOKEN, GITHUB_REPOSITORY — чтобы после публикации сразу обновить сайт
+  VK_TOKEN    — ключ доступа сообщества VK (необязательно): товар публикуется и в группу VK
 """
 import difflib
 import html
@@ -64,6 +65,8 @@ _m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)   # токен, даже е�
 TOKEN = _m.group(0) if _m else _raw
 STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "state.json"))
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
+VK_TOKEN = re.sub(r"\s+", "", os.environ.get("VK_TOKEN", ""))
+VK_V = "5.199"
 UA = "Mozilla/5.0 (compatible; napominanie-shop-bot)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG_CACHE = {}
@@ -526,6 +529,113 @@ def draft_from_forward(st, text, photos, src):
     return new_draft(st, text, photos, src, hs, note)
 
 
+# ---------- VK ----------
+class VkError(Exception):
+    pass
+
+
+def vk(method, **params):
+    params.update(access_token=VK_TOKEN, v=VK_V)
+    body = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}).encode()
+    req = urllib.request.Request(f"https://api.vk.com/method/{method}", data=body, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read())
+    if "error" in data:
+        e = data["error"]
+        if e.get("error_code") == 6:      # слишком часто
+            time.sleep(1)
+            return vk(method, **{k: v for k, v in params.items() if k not in ("access_token", "v")})
+        raise VkError(f"{method}: {e.get('error_code')} {e.get('error_msg')}")
+    return data["response"]
+
+
+_VK_GROUP = None
+
+
+def vk_group():
+    global _VK_GROUP
+    if _VK_GROUP is None:
+        r = vk("groups.getById")
+        g = r["groups"][0] if isinstance(r, dict) else r[0]
+        _VK_GROUP = g
+    return _VK_GROUP
+
+
+def contacts():
+    try:
+        text = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        wa = re.search(r'whatsapp:\s*"(\d+)"', text).group(1)
+        return f"+{wa[0]} {wa[1:4]} {wa[4:7]}-{wa[7:9]}-{wa[9:11]}"
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def vk_text(d):
+    wa = contacts()
+    order = f"Telegram @{OWNER_USERNAME}" + (f" · WhatsApp {wa}" if wa else "")
+    return (caption(d) + f"\n\n🛒 Заказать: {order}\n"
+            f"Все товары: {SITE.rstrip('/').replace('https://', '')}\n"
+            f"Telegram-канал: t.me/{CHANNEL.lstrip('@')}")
+
+
+def vk_photos(gid, d):
+    """Загружает фото товара на стену группы. Возвращает вложения photo<owner>_<id>."""
+    att = []
+    srv = vk("photos.getWallUploadServer", group_id=gid)
+    for p in (d.get("photos") or [])[:6]:
+        f = api("getFile", file_id=p["file_id"])
+        data = fetch(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", True)
+        body, ctype = multipart({}, {"photo": data})
+        req = urllib.request.Request(srv["upload_url"], data=body, headers={"Content-Type": ctype})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            up = json.loads(r.read())
+        saved = vk("photos.saveWallPhoto", group_id=gid, photo=up["photo"], server=up["server"], hash=up["hash"])
+        att.append(f"photo{saved[0]['owner_id']}_{saved[0]['id']}")
+    return att
+
+
+def vk_publish(st, d):
+    """Публикует товар в группу VK. Возвращает строку для отчёта владельцу."""
+    if not VK_TOKEN:
+        return None
+    try:
+        g = vk_group()
+        gid = g["id"]
+        try:
+            att = vk_photos(gid, d)
+            photo_err = None
+        except Exception as e:  # noqa: BLE001
+            att, photo_err = [], str(e)[:150]
+        if not att and d.get("post"):
+            att = [f"https://t.me/{CHANNEL.lstrip('@')}/{d['post']}"]
+        r = vk("wall.post", owner_id=-gid, from_group=1, message=vk_text(d), attachments=",".join(att))
+        url = f"https://vk.com/wall-{gid}_{r['post_id']}"
+        d["vk"] = url
+        note = f"✅ VK: <a href=\"{url}\">пост в группе</a>"
+        if photo_err:
+            note += f"\n⚠️ Фото в VK не загрузились ({html.escape(photo_err)}) — поставил ссылку на пост."
+        return note
+    except Exception as e:  # noqa: BLE001
+        print("  ! VK: " + str(e)[:300], file=sys.stderr)
+        return f"⚠️ В VK не опубликовано: {html.escape(str(e)[:200])}"
+
+
+def vk_check():
+    if not VK_TOKEN:
+        return "VK не подключён: нет секрета VK_TOKEN."
+    try:
+        g = vk_group()
+    except Exception as e:  # noqa: BLE001
+        return f"⚠️ VK: ключ не работает — {html.escape(str(e)[:200])}"
+    out = [f"✅ VK подключён: группа «{html.escape(g.get('name', ''))}» (vk.com/{g.get('screen_name', '')})"]
+    try:
+        vk("photos.getWallUploadServer", group_id=g["id"])
+        out.append("✅ Загрузка фото на стену доступна.")
+    except Exception as e:  # noqa: BLE001
+        out.append(f"⚠️ Загрузка фото: {html.escape(str(e)[:200])}")
+    return "\n".join(out)
+
+
 def publish(st, d):
     cap = caption(d)
     if len(cap) > 1024:
@@ -546,6 +656,11 @@ def publish(st, d):
     refresh(st, d, f"✅ <b>Опубликовано</b>: <a href=\"https://t.me/{ch}/{mid}\">пост в канале</a>\n"
                    f"<blockquote>{html.escape(cap)}</blockquote>\nНа сайте появится в течение нескольких минут.")
     st["publish_happened"] = True
+    note = vk_publish(st, d)
+    if note and st.get("owner"):
+        safe(api, "sendMessage", chat_id=st["owner"], text=note, parse_mode="HTML",
+             disable_web_page_preview=True,
+             reply_parameters={"message_id": d.get("ctrl"), "allow_sending_without_reply": True} if d.get("ctrl") else None)
 
 
 # ---------- обработка сообщений ----------
@@ -555,7 +670,7 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
         "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас")
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK")
 
 
 def is_owner(st, user):
@@ -680,6 +795,9 @@ def handle_message(st, msg):
         n = daily_digest(st, force=True)
         if not n:
             safe(api, "sendMessage", chat_id=st["owner"], text="Новых товаров за месяц не нашёл — всё уже есть у вас или вы их пропустили 👍")
+        return
+    if text.startswith("/vk"):
+        safe(api, "sendMessage", chat_id=st["owner"], text=vk_check(), parse_mode="HTML", disable_web_page_preview=True)
         return
     if text.startswith("/list"):
         waiting = [d for d in st["drafts"].values() if d["status"] == "new"]
