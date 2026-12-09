@@ -414,6 +414,11 @@ def save_state(st):
 
 # ---------- черновики ----------
 def keyboard(d):
+    if d.get("kind") == "review":
+        return {"inline_keyboard": [
+            [{"text": "✏️ Изменить подпись", "callback_data": f"at:{d['id']}"}],
+            [{"text": "✅ Опубликовать отзыв", "callback_data": f"pub:{d['id']}"},
+             {"text": "❌ Пропустить", "callback_data": f"skip:{d['id']}"}]]}
     rows = []
     base = cost_of(d)
     pr = []
@@ -434,6 +439,12 @@ def keyboard(d):
 
 def control_text(d):
     e = html.escape
+    if d.get("kind") == "review":
+        return (f"⭐ <b>Отзыв №{d['id']}</b>" + (f" ({e(d['note'])})" if d.get("note") else "") + "\n"
+                "Проверьте, что на фото <b>не видно имени, номера и аватарки</b> клиента.\n\n"
+                f"<i>Подпись в канале:</i>\n<blockquote>{e(d['text'])}</blockquote>\n\n"
+                "Чтобы поменять подпись — нажмите «Изменить подпись» или ответьте на это сообщение текстом.\n"
+                "На сайте отзыв появится сам в разделе «Отзывы».")
     src = (f'из <a href="https://t.me/{d["src"]}">@{e(d["src"].split("/")[0])}</a>'
            if d.get("src") else "пересланный пост")
     info = []
@@ -514,6 +525,102 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
     st["drafts"][did] = d
     send_draft(st, d)
     return d
+
+
+# ---------- отзывы ----------
+REVIEW_TEXT = "Отзыв клиента 🤍"
+REVIEW_MINUTES = 30
+FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation",
+             "/usr/share/fonts/truetype/freefont", "/usr/share/fonts/dejavu"]
+
+
+def font(names, size):
+    from PIL import ImageFont
+    for d in FONT_DIRS:
+        for n in names:
+            try:
+                return ImageFont.truetype(os.path.join(d, n), size)
+            except OSError:
+                pass
+    try:
+        return ImageFont.load_default(size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def wrap(draw, text, fnt, width):
+    lines = []
+    for para in text.split("\n"):
+        words, cur = para.split(), ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if draw.textlength(t, font=fnt) <= width:
+                cur = t
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = w
+        lines.append(cur)
+    return lines
+
+
+def review_card(text):
+    """Красивая карточка-отзыв из текста клиента (имя и номер не попадают)."""
+    from PIL import Image, ImageDraw
+    text = re.sub(r"\+?\d[\d\s()-]{8,}\d|@\w+|https?://\S+", "", text)
+    text = re.sub(r"[ \t]{2,}", " ", EMOJI.sub("", text)).strip()   # эмодзи шрифт не рисует
+    W = 1080
+    img = Image.new("RGB", (W, W), (251, 248, 246))
+    dr = ImageDraw.Draw(img)
+    wine, gold, ink = (122, 24, 52), (191, 146, 64), (45, 30, 34)
+    dr.rectangle((0, 0, W, 14), fill=wine)
+    dr.rectangle((0, W - 14, W, W), fill=wine)
+    dr.rectangle((40, 40, W - 40, W - 40), outline=gold, width=3)
+    title = font(["DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf", "FreeSerifBold.ttf"], 56)
+    dr.text((W / 2, 120), "Отзыв клиента", font=title, fill=wine, anchor="mm")
+    dr.line((W / 2 - 90, 170, W / 2 + 90, 170), fill=gold, width=3)
+    size = 46
+    while size > 24:
+        body = font(["DejaVuSerif.ttf", "LiberationSerif-Regular.ttf", "FreeSerif.ttf"], size)
+        lines = wrap(dr, text, body, W - 220)
+        lh = int(size * 1.4)
+        if len(lines) * lh <= W - 420:
+            break
+        size -= 3
+    q = font(["DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf"], 150)
+    dr.text((110, 230), "«", font=q, fill=(232, 214, 180), anchor="mm")
+    y = (W - len(lines) * lh) / 2 + 30
+    for l in lines:
+        dr.text((W / 2, y), l, font=body, fill=ink, anchor="mt")
+        y += lh
+    small = font(["DejaVuSans.ttf", "LiberationSans-Regular.ttf", "FreeSans.ttf"], 32)
+    dr.text((W / 2, W - 105), "Napominanie Shop · napominanie-shop.ru", font=small, fill=gold, anchor="mm")
+    b = io.BytesIO()
+    img.save(b, "JPEG", quality=92)
+    return b.getvalue()
+
+
+def review_mode(st):
+    return st.get("rev_until", 0) > time.time()
+
+
+def review_draft(st, photos, note=""):
+    did = str(st["next"])
+    st["next"] += 1
+    d = {"id": did, "kind": "review", "text": REVIEW_TEXT, "photos": photos, "status": "new",
+         "t": int(time.time()), "price": None, "note": note}
+    st["drafts"][did] = d
+    send_draft(st, d)
+    if review_mode(st):
+        st["rev_until"] = time.time() + REVIEW_MINUTES * 60
+    return d
+
+
+def review_from_text(st, text):
+    data = review_card(text)
+    key = f"card:{uuid.uuid4().hex}"
+    IMG_CACHE[key] = data
+    return review_draft(st, [{"url": key}], "карточка из текста")
 
 
 def tg_photo_hash(file_id):
@@ -1003,7 +1110,7 @@ HELP = ("Ассаляму алейкум! Я помогаю выкладыват
         "я оформлю его как пост для канала.\n"
         "• Под каждым товаром есть кнопки: цена, текст, «Опубликовать», «Пропустить».\n\n"
         "Каждый день в 10:00 присылаю подборку: товары поставщиков за последний месяц, которых нет у вас в канале.\n\n"
-        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/vk — проверить связь с группой VK\n/vkfoto — проверить загрузку фото в VK\n/sverka — сверить цены VK и Telegram")
+        "Команды:\n/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов")
 
 
 def is_owner(st, user):
@@ -1056,7 +1163,7 @@ def handle_callback(st, cq):
                 reply_parameters={"message_id": d["ctrl"], "allow_sending_without_reply": True})
         st["await"][str(m["message_id"])] = [d["id"], kind]
     elif act == "pub":
-        if not d.get("price"):
+        if not d.get("price") and d.get("kind") != "review":
             note = "Сначала укажите цену"
         else:
             try:
@@ -1118,6 +1225,7 @@ def handle_message(st, msg):
                  disable_notification=True)
             return
 
+    is_rev = review_mode(st) or bool(re.match(r"^\s*отзыв", text, re.I))
     if msg.get("photo"):
         photo = {"file_id": msg["photo"][-1]["file_id"]}
         gid = msg.get("media_group_id")
@@ -1126,9 +1234,31 @@ def handle_message(st, msg):
             a["photos"].append(photo)
             a["text"] = a["text"] or text
             a["src"] = a["src"] or fwd_src(msg)
+            a["review"] = a.get("review") or is_rev
             a["t"] = time.time()
+        elif is_rev:
+            review_draft(st, [photo])
         else:
             draft_from_forward(st, text, [photo], fwd_src(msg))
+        return
+
+    if text.startswith("/otzyv") or text.lower().strip() in ("отзывы", "/otzivy"):
+        st["rev_until"] = time.time() + REVIEW_MINUTES * 60
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=(
+            "⭐ <b>Режим отзывов включён</b> (на 30 минут).\n\n"
+            "Присылайте сюда:\n"
+            "• <b>скриншоты</b> переписок с отзывами (обрежьте имя и аватарку клиента);\n"
+            "• <b>пересланные сообщения</b> клиентов с текстом — я сделаю из них красивую карточку, "
+            "имя туда не попадёт;\n"
+            "• <b>фото</b>, которые прислали клиенты.\n\n"
+            "По каждому пришлю превью с кнопкой «Опубликовать отзыв». Закончить — /gotovo"))
+        return
+    if text.startswith("/gotovo"):
+        st.pop("rev_until", None)
+        safe(api, "sendMessage", chat_id=st["owner"], text="Режим отзывов выключен. Снова присылаю товары как обычно 👍")
+        return
+    if review_mode(st) and text and not text.startswith("/"):
+        safe(review_from_text, st, text)
         return
 
     if text.startswith("/more"):
@@ -1172,7 +1302,10 @@ def flush_albums(st, force=False):
     for gid, a in list(st["albums"].items()):
         if force or time.time() - a["t"] > 3:
             del st["albums"][gid]
-            draft_from_forward(st, a["text"], a["photos"], a["src"])
+            if a.get("review"):
+                review_draft(st, a["photos"])
+            else:
+                draft_from_forward(st, a["text"], a["photos"], a["src"])
 
 
 def poll(st, seconds):
