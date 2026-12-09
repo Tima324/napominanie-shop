@@ -40,7 +40,7 @@ FIRST_RUN_PER_SOURCE = 2             # сколько последних пос�
 MARKUPS = [30, 50, 100]              # кнопки наценки, %
 
 _raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
-_m = re.search(r"\d{5,}:[A-Za-z0-9_-]{30,}", _raw)   # токен, даже если скопировали с лишним текстом/пробелами
+_m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)   # токен, даже если скопировали с лишним текстом/пробелами
 TOKEN = _m.group(0) if _m else _raw
 STATE_PATH = os.environ.get("STATE", os.path.join(os.path.dirname(__file__), "state.json"))
 RUN_SECONDS = int(os.environ.get("RUN_SECONDS", "240"))
