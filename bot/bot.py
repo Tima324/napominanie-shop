@@ -579,8 +579,8 @@ def vk_text(d):
             f"Telegram-канал: t.me/{CHANNEL.lstrip('@')}")
 
 
-def vk_upload(url, data):
-    body, ctype = multipart({}, {"photo": data})
+def vk_upload(url, data, field="photo"):
+    body, ctype = multipart({}, {field: data})
     req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read())
@@ -891,6 +891,28 @@ def apply_vk_fixes(st):
         text += "\n\nVK не разрешает ключу группы менять это — исправьте вручную по ссылкам из сверки."
     for i in range(0, len(text), 3800):
         safe(api, "sendMessage", chat_id=st["owner"], text=text[i:i + 3800], parse_mode="HTML")
+
+
+def vk_diag():
+    """Разовая проверка способов загрузки фото (только в лог, ничего не публикует)."""
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (600, 600), (122, 24, 52)).save(b, "JPEG")
+    data = b.getvalue()
+    gid = vk_group()["id"]
+    tries = [("msg peer0 photo", "photos.getMessagesUploadServer", {"peer_id": 0}, "photo"),
+             ("msg nopeer photo", "photos.getMessagesUploadServer", {}, "photo"),
+             ("msg peer0 file", "photos.getMessagesUploadServer", {"peer_id": 0}, "file"),
+             ("msg peer-gid photo", "photos.getMessagesUploadServer", {"peer_id": -gid}, "photo"),
+             ("doc wall", "docs.getWallUploadServer", {"group_id": gid}, "file"),
+             ("doc msg", "docs.getMessagesUploadServer", {"type": "doc", "peer_id": 0}, "file")]
+    for name, m, prm, field in tries:
+        try:
+            srv = vk(m, **prm)
+            up = vk_upload(srv["upload_url"], data, field)
+            print(f"  VKDIAG {name}: {str(up)[:200]}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  VKDIAG {name}: ERR {str(e)[:200]}")
 
 
 def vk_check():
@@ -1380,6 +1402,8 @@ def main():
         for did, d in st["drafts"].items():
             if d.get("status") == "published" and (d.get("post") or 0) >= 4517 and not d.get("vk"):
                 st.setdefault("vk_queue", {})[did] = 1
+    if VK_TOKEN:
+        safe(vk_diag)
     safe(vk_retry, st)
     daily_digest(st)
     save_state(st)
