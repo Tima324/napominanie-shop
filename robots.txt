@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /stats.html
 Disallow: /love.html
 
-Sitemap: https://tima324.github.io/napominanie-shop/sitemap.xml
+Sitemap: https://napominanie-shop.ru/sitemap.xml

@@ -35,7 +35,7 @@ SOURCES = [  # открытые каналы оптовиков
 ]
 CHANNEL = "@napominanie_shop"       # куда публиковать
 OWNER_USERNAME = "timaev_e"          # кому слать черновики (без @)
-SITE = "https://tima324.github.io/napominanie-shop/"
+SITE = "https://napominanie-shop.ru/"
 FIRST_RUN_PER_SOURCE = 2             # сколько последних постов прислать при самом первом запуске
 MARKUPS = [30, 50, 100]              # кнопки наценки, %
 
