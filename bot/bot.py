@@ -1673,6 +1673,29 @@ def main_admin_check(st):
             "включите «Публикация сообщений», «Редактирование» и «Удаление сообщений» → Сохранить."))
 
 
+SITE_NEWS = (
+    "🌐 <b>Что нового на нашем сайте?</b>\n\n"
+    "Дорогие братья и сёстры! Мы потихоньку делаем napominanie-shop.ru удобнее для вас 🤍\n\n"
+    "✨ <b>Истории с акциями</b> — кружочки вверху сайта. 15 декабря там откроются 4 подарочных набора по особой цене\n\n"
+    "🔔 <b>Уведомления о новинках</b> — нажмите одну кнопку, и сайт сам сообщит, когда появится новый товар\n\n"
+    "📲 <b>Приложение на телефоне</b> — добавьте сайт на экран «Домой», и магазин всегда под рукой\n\n"
+    "⭐ <b>Отзывы и оценки</b> — делитесь впечатлениями о покупках, нам это очень важно\n\n"
+    "🛒 <b>Корзина</b> — соберите товары и отправьте весь заказ одним сообщением\n\n"
+    "👉 <a href=\"https://napominanie-shop.ru\">napominanie-shop.ru</a>\n\n"
+    "С любовью, команда Napominanie 🤍"
+)
+
+
+def site_news_draft(st):
+    with open(os.path.join(ROOT, "img/promo/site-news.jpg"), "rb") as f:
+        r = api("sendPhoto", files={"photo": f.read()}, chat_id=st["owner"], disable_notification=True)
+    fid = r["photo"][-1]["file_id"]
+    safe(api, "deleteMessage", chat_id=st["owner"], message_id=r["message_id"])
+    safe(api, "sendMessage", chat_id=st["owner"],
+         text="📝 Подготовил пост «Что нового на сайте» для канала. Нажмите «🚀 Сейчас» или «📅 В очередь» под ним.")
+    main_new(st, [{"type": "photo", "file_id": fid}], SITE_NEWS)
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
@@ -1680,6 +1703,9 @@ def main_tick(st):
     if not st.get("quiz_demo_sent"):       # один раз показать владельцу пример викторины
         st["quiz_demo_sent"] = True
         safe(quiz_demo, st)
+    if not st.get("site_news_draft"):      # один раз: готовый пост «Что нового на сайте»
+        st["site_news_draft"] = True
+        safe(site_news_draft, st)
     for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
         if d["status"] == "queued" and d["at"] <= time.time():
             main_publish(st, d)
