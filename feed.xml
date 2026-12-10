@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10T11:52+03:00">
+<yml_catalog date="2026-12-10T15:27+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,43 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4575" available="true">
+<name>Лента атласная 1см 45м</name>
+<url>https://napominanie-shop.ru/tovar/4575.html</url>
+<price>430</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4575.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4575-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4575-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4575-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Лента атласная 1см 45м Цена: 430 ₽</description>
+</offer>
+<offer id="4572" available="true">
+<name>Лента атласная 2,5см</name>
+<url>https://napominanie-shop.ru/tovar/4572.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4572.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4572-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4572-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4572-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Лента атласная 2,5см Цена: 600 ₽</description>
+</offer>
+<offer id="4565" available="true">
+<name>Свеча рамадан в коробке</name>
+<url>https://napominanie-shop.ru/tovar/4565.html</url>
+<price>650</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4565.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4565-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4565-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4565-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4565-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Свеча рамадан в коробке Цена: 650 ₽</description>
+</offer>
 <offer id="4564" available="true">
 <name>Бумажн.гирлянда с мишурой YK250908</name>
 <url>https://napominanie-shop.ru/tovar/4564.html</url>
