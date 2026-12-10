@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10T11:08+03:00">
+<yml_catalog date="2026-12-10T11:52+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,16 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4564" available="true">
+<name>Бумажн.гирлянда с мишурой YK250908</name>
+<url>https://napominanie-shop.ru/tovar/4564.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4564.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4564-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Бумажн.гирлянда с мишурой YK250908 Цена: 400 ₽</description>
+</offer>
 <offer id="4562" available="true">
 <name>Шары Рамадан 50шт YK250914</name>
 <url>https://napominanie-shop.ru/tovar/4562.html</url>
