@@ -641,7 +641,8 @@ def fb_db():
 
 
 def fb(method, path, data=None):
-    url = f"{fb_db()}/{path}.json?auth={urllib.parse.quote(FB_SECRET)}"
+    path, _, q = path.partition("?")
+    url = f"{fb_db()}/{path}.json?auth={urllib.parse.quote(FB_SECRET)}" + (f"&{q}" if q else "")
     body = json.dumps(data).encode() if data is not None else None
     req = urllib.request.Request(url, data=body, method=method, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -2200,7 +2201,11 @@ def handle_message(st, msg):
             "По каждому пришлю превью с кнопкой «Опубликовать отзыв». Закончить — /gotovo"))
         return
     if text.startswith("/stat") or text.lower().strip() in ("статистика", "/статистика"):
-        safe(site_stats, st)
+        try:
+            site_stats(st)
+        except Exception as e:  # noqa: BLE001
+            print("  ! stat:", e, file=sys.stderr)
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"Не получилось собрать статистику: {str(e)[:150]}")
         return
     if text.startswith("/sajt") or text.startswith("/site"):
         safe(list_site_reviews, st)
