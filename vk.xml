@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10T15:27+03:00">
+<yml_catalog date="2026-12-10T19:10+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,16 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4578" available="true">
+<name>Детям Тафсир Корана</name>
+<url>https://napominanie-shop.ru/tovar/4578.html</url>
+<price>2400</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4578-0.jpg</picture>
+<description>Детям Тафсир Корана
+Ханифия религия Ибрахима мир ему
+Цена: 2 400 ₽</description>
+</offer>
 <offer id="4575" available="true">
 <name>Лента атласная 1см 45м</name>
 <url>https://napominanie-shop.ru/tovar/4575.html</url>
