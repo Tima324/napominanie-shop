@@ -1087,6 +1087,7 @@ const CONFIG = {
     sv.classList.toggle('soon',soon); if(soon){count();clearInterval(tick);tick=setInterval(count,30000);}
     sv.hidden=false;document.body.style.overflow='hidden';show(+b.dataset.i);
     try{if(window.ym&&CONFIG.metrika) ym(CONFIG.metrika,'reachGoal','story_'+mode);}catch(e){}
+    try{const sk=['her','him','kids','home'][+b.dataset.i];const kk='so_'+sk+'_'+window.statDay;if(window.statInc&&!localStorage.getItem(kk)){localStorage.setItem(kk,1);statInc(`s/${window.statDay}/${sk}`);}}catch(e){}
   });
   document.getElementById('svX').addEventListener('click',close);
   // тап по левой/правой части картинки — назад/вперёд, как в сторис
@@ -1142,6 +1143,22 @@ const CONFIG = {
     txt.textContent='Подключаю…';
     try{await subscribe();}catch(e){txt.textContent='Уведомления о новинках';open('Не получилось','<p>Попробуйте ещё раз чуть позже.</p><button class="btn btn-gold ok">Хорошо</button>');}
   });
+})();
+
+// ===== Счётчик посещений (для статистики в боте): 1 раз в день с одного устройства =====
+(function(){
+  const DBU=(CONFIG.firebase||'').replace(/\/+$/,''); if(!DBU) return;
+  const day=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+  const inc=path=>fetch(`${DBU}/stat/${path}.json`,{method:'PUT',body:JSON.stringify({'.sv':{increment:1}})}).catch(()=>{});
+  window.statInc=inc; window.statDay=day;
+  try{
+    if(localStorage.getItem('vday')===day) return;
+    const first=!localStorage.getItem('vday');
+    localStorage.setItem('vday',day);
+    inc(`d/${day}/u`);
+    if(first) inc(`d/${day}/n`);
+    if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/source=app/.test(location.search)) inc(`d/${day}/app`);
+  }catch(e){}
 })();
 </script>
 </body>

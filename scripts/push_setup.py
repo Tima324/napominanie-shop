@@ -40,6 +40,18 @@ want = {"$sid": {
     ".write": "!data.exists() && newData.exists()",
     ".validate": "newData.hasChildren(['endpoint','keys']) && newData.child('endpoint').isString() && newData.child('endpoint').val().beginsWith('https://') && newData.child('endpoint').val().length < 800"
 }}
+INC = "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+want_stat = {
+    "d": {"$day": {".validate": "$day.matches(/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/)",
+                   "$f": {".write": INC, ".validate": "$f.matches(/^(u|n|app)$/)"}}},
+    "s": {"$day": {".validate": "$day.matches(/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/)",
+                   "$k": {".write": INC, ".validate": "$k.matches(/^[a-z]{2,8}$/)"}}},
+}
+if r.get("stat") != want_stat:
+    r["stat"] = want_stat
+    r["subs"] = want
+    req("PUT", ".settings/rules.json", json.dumps(rules, ensure_ascii=False, indent=2), raw=True)
+    print("Правила: добавлен раздел stat")
 if r.get("subs") != want:
     r["subs"] = want
     req("PUT", ".settings/rules.json", json.dumps(rules, ensure_ascii=False, indent=2), raw=True)

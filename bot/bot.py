@@ -1260,8 +1260,36 @@ def site_stats(st):
 
     subs = fb("GET", "subs?shallow=true") or {}
     revs = fb("GET", "reviews?shallow=true") or {}
+    stat = fb("GET", "stat") or {}
+    days = stat.get("d") or {}
+
+    def vsum(n, f="u"):
+        keys = [msk_day(i) for i in range(n)]
+        return sum(int((days.get(k) or {}).get(f, 0)) for k in keys)
+
+    all_u = sum(int(v.get("u", 0)) for v in days.values() if isinstance(v, dict))
+    all_n = sum(int(v.get("n", 0)) for v in days.values() if isinstance(v, dict))
+    all_app = sum(int(v.get("app", 0)) for v in days.values() if isinstance(v, dict))
     lines = ["📊 <b>Статистика сайта</b>\n",
-             f"👁 Просмотров товаров всего: <b>{tot}</b>"]
+             "👥 <b>Посетители</b> (один человек = 1 раз в день)",
+             f"   сегодня: <b>{vsum(1)}</b> · вчера: <b>{int((days.get(msk_day(1)) or {}).get('u', 0))}</b>",
+             f"   за 7 дней: <b>{vsum(7)}</b> · за 30 дней: <b>{vsum(30)}</b>",
+             f"   всего: <b>{all_u}</b>, из них новых: <b>{all_n}</b>"]
+    if all_app:
+        lines.append(f"📲 Заходили через значок на экране «Домой»: <b>{all_app}</b>")
+    if days:
+        lines.append(f"<i>   (считаю с {min(days)[8:10]}.{min(days)[5:7]})</i>")
+    sto = stat.get("s") or {}
+    if sto:
+        names = {"her": "Для неё", "him": "Для него", "kids": "Детям", "home": "Для дома"}
+        per = {}
+        for dv in sto.values():
+            for k, n in (dv or {}).items():
+                per[k] = per.get(k, 0) + int(n)
+        lines.append("\n🎞 <b>Истории с акциями</b> (сколько человек открыли):")
+        lines.append("   " + " · ".join(f"{names.get(k, k)}: <b>{per.get(k, 0)}</b>" for k in names))
+    lines.append("")
+    lines.append(f"👁 Просмотров товаров всего: <b>{tot}</b>")
     d0, d7 = since(0), since(7)
     if d0 is not None and len(snap) >= 2:
         lines.append(f"   сегодня: <b>{d0}</b>")
