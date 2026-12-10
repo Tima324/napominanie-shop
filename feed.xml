@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10T10:37+03:00">
+<yml_catalog date="2026-12-10T11:08+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,47 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4562" available="true">
+<name>Шары Рамадан 50шт YK250914</name>
+<url>https://napominanie-shop.ru/tovar/4562.html</url>
+<price>430</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4562.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4562-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4562-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Шары Рамадан 50шт YK250914 Цена: 430 ₽</description>
+</offer>
+<offer id="4561" available="true">
+<name>*Композиция из шаров Ид</name>
+<url>https://napominanie-shop.ru/tovar/4561.html</url>
+<price>680</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4561.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4561-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>*Композиция из шаров Ид Цена: 680 ₽</description>
+</offer>
+<offer id="4560" available="true">
+<name>Гирлянда уличная 3м 10ламп</name>
+<url>https://napominanie-shop.ru/tovar/4560.html</url>
+<price>380</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4560.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4560-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда уличная 3м 10ламп Цена: 380 ₽</description>
+</offer>
+<offer id="4559" available="true">
+<name>Гирлянда уличная 3м 10ламп</name>
+<url>https://napominanie-shop.ru/tovar/4559.html</url>
+<price>380</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4559.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4559-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда уличная 3м 10ламп Цена: 380 ₽</description>
+</offer>
 <offer id="4552" available="true">
 <name>Флажки растяжка</name>
 <url>https://napominanie-shop.ru/tovar/4552.html</url>
