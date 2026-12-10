@@ -2468,6 +2468,31 @@ def upgrade_drafts(st):
         refresh(st, d)
     save_state(st)
 
+BOT_COMMANDS = [
+    ("kanal", "📚 Основной канал: присылать посты и видео"),
+    ("ochered", "🗓 Очередь основного канала"),
+    ("viktorina", "🧩 Показать следующую викторину"),
+    ("magazin", "🛍 Режим магазина (товары)"),
+    ("list", "📦 Товары, ждущие решения"),
+    ("more", "🔎 Подборка товаров поставщиков"),
+    ("stat", "📊 Статистика сайта"),
+    ("otzyv", "⭐ Выложить отзывы в канал"),
+    ("sajt", "💬 Отзывы на сайте"),
+    ("help", "❔ Что умеет бот"),
+]
+BOT_COMMANDS_V = 1
+
+
+def set_commands(st):
+    """Меню команд (кнопка слева от поля ввода). Обновляем, когда меняется список."""
+    if not st.get("owner") or st.get("cmds_v") == BOT_COMMANDS_V:
+        return
+    cmds = [{"command": c, "description": d} for c, d in BOT_COMMANDS]
+    api("setMyCommands", commands=cmds, scope={"type": "chat", "chat_id": st["owner"]})
+    api("setChatMenuButton", chat_id=st["owner"], menu_button={"type": "commands"})
+    st["cmds_v"] = BOT_COMMANDS_V
+
+
 
 def main():
     if not TOKEN:
@@ -2479,6 +2504,7 @@ def main():
     me = api("getMe")
     print(f"Бот @{me['username']}")
     upgrade_drafts(st)
+    safe(set_commands, st)
     poll(st, 1)                 # сначала разобрать накопившиеся нажатия
     check_sources(st)
     if not st.get("vk_seed1"):   # посты 09.12, которые не ушли в VK из-за ошибки с фото
