@@ -35,6 +35,7 @@ SOURCES = [  # открытые каналы оптовиков
     "Ramadansvetislama",
     "marinkinbooks",
     "sunduk_sokrovisha",
+    "ramadan_mubarak_sunduk",
     "svet_islama_magazin",
 ]
 CHANNEL = "@napominanie_shop"       # куда публиковать
