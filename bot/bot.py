@@ -1736,6 +1736,51 @@ def review_call_cb(st, cq, act):
     safe(api, "sendMessage", chat_id=chat, text=note)
 
 
+# Разовая задача: перевыложить диффузоры и аромакомплекты (старые посты удалить)
+REPOST = [  # (альбом в канале, новая подпись)
+    ([1355, 1356, 1357, 1358, 1359], "<b>Диффузоры Aksa 50 мл (с тестером)</b>\nМаленький объём — удобно для подарка 🎁\n<b>Цена:</b> 260 ₽"),
+    ([2207, 2208, 2209, 2210, 2211, 2212, 2213, 2214, 2215], "<b>Диффузоры Al Rayan</b> 🌿\n<b>Цена:</b> 500 ₽"),
+    ([2198, 2199, 2200, 2201, 2202, 2203, 2204, 2205, 2206], "<b>Аромадиффузоры Aksa 125 мл</b>\nАроматы БРЕНД 🔥\n<b>Цена:</b> 1200 ₽"),
+    ([2724, 2725], "<b>Аромакомплект диффузор + свеча</b> 🤩\n<b>Цена:</b> 900 ₽"),
+    ([2726, 2727, 2728], "<b>Аромакомплект «Цветы»</b> 🌹\n<b>Цена:</b> 1000 ₽"),
+    ([2729], "<b>Аромакомплект «Этно»</b>\n<b>Цена:</b> 1100 ₽"),
+    ([2722, 2723], "<b>Аромакомплект 3в1 в подарочном пакете</b> 🎁\n<b>Цена:</b> 1200 ₽"),
+    ([2730, 2731, 2732], "<b>Аромакомплект 3в1 в подарочном оформлении</b> 🎁\n<b>Цена:</b> 1300 ₽"),
+]
+REPOST_DUPS = [list(range(490, 499)), list(range(570, 580)), [1299, 1300, 1301], [1302]]  # старые дубли с другими ценами
+
+
+def diff_repost(st):
+    job = st.setdefault("diff_repost", {"done": []})
+    new_ids, failed_del = [], []
+    for album, cap in REPOST:
+        if album[0] in job["done"]:
+            continue
+        res = api("copyMessages", chat_id=CHANNEL, from_chat_id=CHANNEL, message_ids=album, remove_caption=True)
+        ids = [m["message_id"] for m in res]
+        safe(api, "editMessageCaption", chat_id=CHANNEL, message_id=ids[0], caption=cap, parse_mode="HTML")
+        new_ids.append(ids[0])
+        job["done"].append(album[0])
+        try:
+            api("deleteMessages", chat_id=CHANNEL, message_ids=album)
+        except TgError:
+            failed_del.append(album[0])
+        time.sleep(4)
+    for album in REPOST_DUPS:
+        try:
+            api("deleteMessages", chat_id=CHANNEL, message_ids=album)
+        except TgError:
+            failed_del.append(album[0])
+    job["new"] = job.get("new", []) + new_ids
+    job["finished"] = True
+    txt = f"🌿 Перевыложил в канал диффузоры и аромакомплекты: {len(new_ids)} шт., старые посты удалил."
+    if failed_del:
+        txt = (f"🌿 Перевыложил в канал диффузоры и аромакомплекты: {len(new_ids)} шт.\n\n"
+               "⚠️ Старые посты удалить не смог — у меня нет права «Удалять сообщения» в канале. "
+               "Удалите их вручную: " + ", ".join(f"t.me/{CHANNEL.lstrip('@')}/{i}" for i in failed_del))
+    safe(api, "sendMessage", chat_id=st["owner"], text=txt, disable_web_page_preview=True)
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
@@ -1746,6 +1791,12 @@ def main_tick(st):
     if not st.get("site_news_draft"):      # один раз: готовый пост «Что нового на сайте»
         st["site_news_draft"] = True
         safe(site_news_draft, st)
+    if not (st.get("diff_repost") or {}).get("finished"):
+        try:
+            diff_repost(st)
+        except Exception as e:  # noqa: BLE001
+            st.setdefault("diff_repost", {})["finished"] = True
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Перевыкладка диффузоров: ошибка {e}")
     if not st.get("review_call"):          # один раз: обращение «оставьте отзыв» на подтверждение
         st["review_call"] = {"tried": 1}
         safe(review_call_draft, st)
