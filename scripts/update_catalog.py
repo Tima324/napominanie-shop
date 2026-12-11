@@ -198,6 +198,8 @@ def save_reviews(revs):
 
 def is_review(p):
     low = p["text"].lower()
+    if re.search(r"остав(ьте|ить|ляйте) отзыв", low):  # наши обращения «оставьте отзыв» — не отзыв
+        return False
     return bool(p["imgs"]) and not prices(p["text"]) and any(w in low for w in REVIEW_WORDS)
 
 
