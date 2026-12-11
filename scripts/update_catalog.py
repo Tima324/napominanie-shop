@@ -274,7 +274,7 @@ def main():
         if not p:
             continue
         pr = prices(p["text"])
-        if pr and p["text"] != item["d"]:
+        if pr and p["text"] != item["d"] and not item.get("lock"):  # lock — текст/цену правили вручную
             item["d"], item["p"], item["m"] = p["text"], min(pr), len(set(pr)) > 1
             changes += 1
             print(f"  ~ {pid} обновлён текст/цена: {item['p']} ₽")

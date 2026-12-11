@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-11T10:28+03:00">
+<yml_catalog date="2026-12-11T19:39+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -282,6 +282,94 @@
 <description>Ихрам Турецкий
 1.350/1.500гр
 Цена: 2 200 ₽</description>
+</offer>
+<offer id="2730" available="true">
+<name>Аромакомплект 3в1 в подарочном оформлении</name>
+<url>https://napominanie-shop.ru/tovar/2730.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2730-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2730-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2730-2.jpg</picture>
+<description>Аромакомплект 3в1 в подарочном оформлении
+Цена: 1300₽</description>
+</offer>
+<offer id="2729" available="true">
+<name>Аромакомплект этно</name>
+<url>https://napominanie-shop.ru/tovar/2729.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2729-0.jpg</picture>
+<description>Аромакомплект этно 
+Цена 1100₽</description>
+</offer>
+<offer id="2726" available="true">
+<name>Аромакомплект цветы</name>
+<url>https://napominanie-shop.ru/tovar/2726.html</url>
+<price>1000</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2726-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2726-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2726-2.jpg</picture>
+<description>Аромакомплект цветы 🌹 
+Цена: 1000₽</description>
+</offer>
+<offer id="2724" available="true">
+<name>Аромакомплект диффузор+свеча</name>
+<url>https://napominanie-shop.ru/tovar/2724.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2724-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2724-1.jpg</picture>
+<description>Аромакомплект диффузор+свеча🤩
+Цена: 900₽</description>
+</offer>
+<offer id="2722" available="true">
+<name>Аромакомплект 3в1 в подарочном пакете</name>
+<url>https://napominanie-shop.ru/tovar/2722.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2722-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2722-1.jpg</picture>
+<description>Аромакомплект 3в1 в подарочном пакете 
+Цена: 1200₽</description>
+</offer>
+<offer id="2207" available="true">
+<name>Диффузоры Al Rayan</name>
+<url>https://napominanie-shop.ru/tovar/2207.html</url>
+<price>500</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2207-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2207-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2207-2.jpg</picture>
+<description>диффузоры Al Rayan
+
+Цена: 500₽</description>
+</offer>
+<offer id="2198" available="true">
+<name>Аромадиффузоры Aksa 125 мл</name>
+<url>https://napominanie-shop.ru/tovar/2198.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/2198-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2198-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/2198-2.jpg</picture>
+<description>Аромадиффузоры от «Aksa»
+Ароматы БРЕНД 🔥😍
+🔻Объём: 125 мл
+Цена: 1200₽</description>
+</offer>
+<offer id="1355" available="true">
+<name>Диффузоры Aksa 50 мл (с тестером)</name>
+<url>https://napominanie-shop.ru/tovar/1355.html</url>
+<price>260</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/1355-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/1355-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/1355-2.jpg</picture>
+<description>🎊НОВИНКА🎊
+🔻Диффузоры Aksa в маленьком объеме 50мл (с тестером)
+Цена: 260₽</description>
 </offer>
 </offers>
 </shop>
