@@ -1283,7 +1283,8 @@ def site_stats(st):
         lines.append(f"<i>   (считаю с {min(days)[8:10]}.{min(days)[5:7]})</i>")
     sto = stat.get("s") or {}
     if sto:
-        names = {"her": "Для неё", "him": "Для него", "kids": "Детям", "home": "Для дома"}
+        names = {"her": "Для неё", "him": "Для него", "kids": "Детям", "home": "Для дома",
+                 "namaz": "Для намаза", "aroma": "Аромат дома", "gift": "Ей в подарок"}
         per = {}
         for dv in sto.values():
             for k, n in (dv or {}).items():
@@ -1782,6 +1783,43 @@ def diff_repost(st):
     safe(api, "sendMessage", chat_id=st["owner"], text=txt, disable_web_page_preview=True)
 
 
+# Разовая задача: наборы из товаров «Свет ислама» в канал магазина
+SET_NOTE = ("\n\n🔄 Если какой-то вещи не окажется в наличии, заменим её на равноценную "
+            "(такой же или большей стоимости) или пересчитаем цену — как вам удобнее.\n"
+            "⏳ Акция до 30 декабря\n\n"
+            "Заказать: @timaev_e или WhatsApp +7 988 092-96-96")
+SVET_SETS = [
+    ("img/promo/svet-namaz.jpg",
+     "🕌 <b>Подарочный набор «Для намаза»</b>\n\n"
+     "▫️ Коврик «Равза» в мединском стиле\n▫️ Коран 14×20 в шкатулке\n▫️ Чётки\n"
+     "▫️ Аромадиффузор JoRi 100 мл\n▫️ Бахурница каменная\n▫️ Бахур Zaafaran в банке\n\n"
+     "<b>Цена:</b> 7 090 ₽ (выгода 12%)"),
+    ("img/promo/svet-aroma.jpg",
+     "🌿 <b>Подарочный набор «Аромат дома»</b>\n\n"
+     "▫️ Бахурница-сет с чашей и подносом\n▫️ Светильник с аромасвечой\n▫️ Бахур Satee Lattafa\n"
+     "▫️ Плитки бахура\n▫️ Мыло Disaar парфюмированное\n▫️ Аромадиффузор JoRi 100 мл\n\n"
+     "<b>Цена:</b> 6 490 ₽ (выгода 13%)"),
+    ("img/promo/svet-gift.jpg",
+     "🌸 <b>Подарочный набор «Для неё»</b>\nНежный подарок маме, сестре, супруге\n\n"
+     "▫️ Набор: Коран, чётки и закладка\n▫️ Мягкий коврик с кожаными вставками\n▫️ Аромадиффузор JoRi 100 мл\n"
+     "▫️ Мыло Disaar парфюмированное\n▫️ Светильник с аромасвечой\n▫️ Бахур Zaafaran в банке\n\n"
+     "<b>Цена:</b> 8 590 ₽ (выгода 12%)"),
+]
+
+
+def svet_sets_post(st):
+    done = st.setdefault("svet_sets", [])
+    for path, cap in SVET_SETS:
+        if path in done:
+            continue
+        promo_photo(path, cap + SET_NOTE)
+        done.append(path)
+        time.sleep(3)
+    safe(api, "sendMessage", chat_id=st["owner"],
+         text="🎁 Выложил в канал магазина 3 набора («Для намаза», «Аромат дома», «Для неё»). "
+              "На сайте они в историях до 30 декабря.")
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
@@ -1798,6 +1836,12 @@ def main_tick(st):
         except Exception as e:  # noqa: BLE001
             st.setdefault("diff_repost", {})["finished"] = True
             safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Перевыкладка диффузоров: ошибка {e}")
+    if len(st.get("svet_sets", [])) < len(SVET_SETS) and not st.get("svet_sets_err"):
+        try:
+            svet_sets_post(st)
+        except Exception as e:  # noqa: BLE001
+            st["svet_sets_err"] = 1
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Наборы в канал: ошибка {e}")
     if not st.get("review_call"):          # один раз: обращение «оставьте отзыв» на подтверждение
         st["review_call"] = {"tried": 1}
         safe(review_call_draft, st)

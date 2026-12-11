@@ -1053,19 +1053,23 @@ const CONFIG = {
   const mode=force||(now>=END?'off':now>=START?'live':'soon');
   if(mode==='off') return;
   const soon=mode==='soon';
+  // img — основа имени картинки (img/promo/<img>.jpg, -thumb.jpg, -soon.jpg); now:1 — акция уже идёт (без тизера)
   const S=[
-    {k:'',     lbl:'Для неё',  soonT:'Набор к Рамадану',  name:'Подарочный набор «Рамадан для неё»', price:'4 290'},
-    {k:'-him', lbl:'Для него', soonT:'Набор для мужчины', name:'Подарочный набор «Для него»',        price:'4 890'},
-    {k:'-kids',lbl:'Детям',    soonT:'Набор для детей',   name:'Набор для детей «Учим алфавит»',     price:'2 490'},
-    {k:'-home',lbl:'Для дома', soonT:'Набор для дома',    name:'Набор для дома «Уют Рамадана»',      price:'3 790'}];
+    {img:'svet-namaz',now:1,st:'namaz',lbl:'Для намаза', name:'Подарочный набор «Для намаза»', price:'7 090'},
+    {img:'svet-aroma',now:1,st:'aroma',lbl:'Аромат',name:'Подарочный набор «Аромат дома»',price:'6 490'},
+    {img:'svet-gift', now:1,st:'gift', lbl:'Подарок',name:'Подарочный набор «Для неё»',   price:'8 590'},
+    {img:'nabor',     st:'her', lbl:'Для неё',  soonT:'Набор к Рамадану',  name:'Подарочный набор «Рамадан для неё»', price:'4 290'},
+    {img:'nabor-him', st:'him', lbl:'Для него', soonT:'Набор для мужчины', name:'Подарочный набор «Для него»',        price:'4 890'},
+    {img:'nabor-kids',st:'kids',lbl:'Детям',    soonT:'Набор для детей',   name:'Набор для детей «Учим алфавит»',     price:'2 490'},
+    {img:'nabor-home',st:'home',lbl:'Для дома', soonT:'Набор для дома',    name:'Набор для дома «Уют Рамадана»',      price:'3 790'}];
+  S.forEach(x=>x.soon=soon&&!x.now);
   const box=document.getElementById('stories'), sv=document.getElementById('sv');
   box.hidden=false;
-  box.innerHTML=S.map((x,i)=>`<button class="story${soon?' soon':''}" type="button" data-i="${i}"><span class="ring"><img alt="" src="img/promo/nabor${x.k}-thumb${soon?'-soon':''}.jpg"></span><small>${soon?'Скоро':x.lbl}</small></button>`).join('');
+  box.innerHTML=S.map((x,i)=>`<button class="story${x.soon?' soon':''}" type="button" data-i="${i}"><span class="ring"><img alt="" src="img/promo/${x.img}-thumb${x.soon?'-soon':''}.jpg"></span><small>${x.soon?'Скоро':x.lbl}</small></button>`).join('');
   const img=document.getElementById('svImg'), when=document.getElementById('svWhen'), cd=document.getElementById('svCd');
   const tg=document.getElementById('svTg'), wa=document.getElementById('svWa');
   if(!CONFIG.whatsapp) wa.remove();
   let t0, raf, tick, cur=0;
-  const DUR=soon?6000:12000;
   const pad=n=>String(n).padStart(2,'0');
   const count=()=>{let ms=Math.max(0,START-Date.now());const d=Math.floor(ms/864e5);ms%=864e5;const h=Math.floor(ms/36e5);ms%=36e5;const m=Math.floor(ms/6e4);
     cd.innerHTML=`<div><b>${d}</b><small>дн</small></div><div><b>${pad(h)}</b><small>ч</small></div><div><b>${pad(m)}</b><small>мин</small></div>`;};
@@ -1073,21 +1077,21 @@ const CONFIG = {
   const show=i=>{
     if(i<0) i=0; if(i>=S.length) return close();
     cur=i; const x=S[i];
-    img.src=`img/promo/nabor${x.k}${soon?'-soon':''}.jpg`; img.alt=x.name;
-    document.getElementById('svSoonT').textContent=x.soonT+' · откроется 15 декабря';
-    when.textContent=soon?'· откроется 15.12':'· до 30 декабря';
+    img.src=`img/promo/${x.img}${x.soon?'-soon':''}.jpg`; img.alt=x.name;
+    sv.classList.toggle('soon',x.soon); clearInterval(tick); if(x.soon){count();tick=setInterval(count,30000);}
+    if(x.soon) document.getElementById('svSoonT').textContent=x.soonT+' · откроется 15 декабря';
+    when.textContent=x.soon?'· откроется 15.12':'· до 30 декабря';
     const text=`Ассаляму алейкум! Хочу заказать ${x.name} по акции за ${x.price} ₽.`;
     tg.href=`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
     if(CONFIG.whatsapp) wa.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
     document.querySelector('.sv-bar').innerHTML=S.map((_,j)=>`<span><i style="width:${j<i?100:0}%"></i></span>`).join('');
     t0=performance.now(); cancelAnimationFrame(raf); step();
   };
-  const step=()=>{const k=Math.min(1,(performance.now()-t0)/DUR);const bars=sv.querySelectorAll('.sv-bar i');if(bars[cur]) bars[cur].style.width=k*100+'%';if(k<1) raf=requestAnimationFrame(step); else show(cur+1);};
+  const step=()=>{const k=Math.min(1,(performance.now()-t0)/(S[cur].soon?6000:12000));const bars=sv.querySelectorAll('.sv-bar i');if(bars[cur]) bars[cur].style.width=k*100+'%';if(k<1) raf=requestAnimationFrame(step); else show(cur+1);};
   box.addEventListener('click',e=>{const b=e.target.closest('.story');if(!b) return;
-    sv.classList.toggle('soon',soon); if(soon){count();clearInterval(tick);tick=setInterval(count,30000);}
     sv.hidden=false;document.body.style.overflow='hidden';show(+b.dataset.i);
-    try{if(window.ym&&CONFIG.metrika) ym(CONFIG.metrika,'reachGoal','story_'+mode);}catch(e){}
-    try{const sk=['her','him','kids','home'][+b.dataset.i];const kk='so_'+sk+'_'+window.statDay;if(window.statInc&&!localStorage.getItem(kk)){localStorage.setItem(kk,1);statInc(`s/${window.statDay}/${sk}`);}}catch(e){}
+    try{if(window.ym&&CONFIG.metrika) ym(CONFIG.metrika,'reachGoal','story_'+(S[+b.dataset.i].soon?'soon':'live'));}catch(e){}
+    try{const sk=S[+b.dataset.i].st;const kk='so_'+sk+'_'+window.statDay;if(window.statInc&&!localStorage.getItem(kk)){localStorage.setItem(kk,1);statInc(`s/${window.statDay}/${sk}`);}}catch(e){}
   });
   document.getElementById('svX').addEventListener('click',close);
   // тап по левой/правой части картинки — назад/вперёд, как в сторис
