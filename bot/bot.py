@@ -1696,6 +1696,46 @@ def site_news_draft(st):
     main_new(st, [{"type": "photo", "file_id": fid}], SITE_NEWS)
 
 
+REVIEW_CALL = (
+    "⭐ <b>Дорогие покупатели!</b>\n\n"
+    "Если вы уже заказывали у нас, пожалуйста, оставьте отзыв на нашем сайте 🤍\n\n"
+    "Расскажите, как всё прошло:\n"
+    "📦 как был упакован заказ\n"
+    "🚚 как быстро дошла посылка\n"
+    "✨ довольны ли вы качеством товара\n"
+    "💬 как вам общение с нами\n\n"
+    "Можно добавить фото и поставить оценку ⭐ Ваши отзывы помогают другим покупателям "
+    "сделать выбор, а нам — становиться лучше.\n\n"
+    "👉 <a href=\"https://napominanie-shop.ru/#otzyv\">Оставить отзыв</a>\n\n"
+    "Джазакумуллаху хайран за доверие! 🤍"
+)
+REVIEW_KB = {"inline_keyboard": [[{"text": "⭐ Оставить отзыв", "url": "https://napominanie-shop.ru/#otzyv"}]]}
+
+
+def review_call_draft(st):
+    with open(os.path.join(ROOT, "img/promo/review-call.jpg"), "rb") as f:
+        r = api("sendPhoto", files={"photo": f.read()}, chat_id=st["owner"], caption=REVIEW_CALL, parse_mode="HTML",
+                reply_markup={"inline_keyboard": [
+                    [{"text": "✅ Опубликовать в канал магазина", "callback_data": "rv1:pub"}],
+                    [{"text": "❌ Не публиковать", "callback_data": "rv1:no"}]]})
+    st["review_call"] = {"fid": r["photo"][-1]["file_id"], "mid": r["message_id"]}
+
+
+def review_call_cb(st, cq, act):
+    rc = st.get("review_call") or {}
+    chat = cq["message"]["chat"]["id"]
+    if act == "pub" and not rc.get("posted"):
+        mid = api("sendPhoto", chat_id=CHANNEL, photo=rc["fid"], caption=REVIEW_CALL, parse_mode="HTML",
+                  reply_markup=REVIEW_KB)["message_id"]
+        rc["posted"] = mid
+        note = "✅ Опубликовано в канале магазина"
+    else:
+        note = "✅ Уже опубликовано" if rc.get("posted") else "Хорошо, не публикую"
+    safe(api, "editMessageReplyMarkup", chat_id=chat, message_id=cq["message"]["message_id"], reply_markup={"inline_keyboard": []})
+    safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=note)
+    safe(api, "sendMessage", chat_id=chat, text=note)
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
@@ -1706,6 +1746,9 @@ def main_tick(st):
     if not st.get("site_news_draft"):      # один раз: готовый пост «Что нового на сайте»
         st["site_news_draft"] = True
         safe(site_news_draft, st)
+    if not st.get("review_call"):          # один раз: обращение «оставьте отзыв» на подтверждение
+        st["review_call"] = {"tried": 1}
+        safe(review_call_draft, st)
     if not st.get("site_story_sent"):      # один раз: картинка для истории (9:16)
         st["site_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-news-story.jpg"), "rb") as f:
@@ -2060,6 +2103,13 @@ def handle_callback(st, cq):
     if mm:
         try:
             main_handle_cb(st, cq, mm.group(1), mm.group(2), mm.group(3))
+        except Exception as e:  # noqa: BLE001
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
+        return
+    vm = re.match(r"^rv1:(pub|no)$", cq.get("data") or "")
+    if vm:
+        try:
+            review_call_cb(st, cq, vm.group(1))
         except Exception as e:  # noqa: BLE001
             safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
         return
