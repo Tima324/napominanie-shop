@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-11T22:26+03:00">
+<yml_catalog date="2026-12-12T11:17+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,83 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4627" available="true">
+<name>Светильник свечка Рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4627.html</url>
+<price>160</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4627-0.jpg</picture>
+<description>Светильник свечка Рамадан
+Размер: 14 × 6см
+Цена: 160 ₽</description>
+</offer>
+<offer id="4626" available="true">
+<name>Подарочный набор «Для неё»</name>
+<url>https://napominanie-shop.ru/tovar/4626.html</url>
+<price>8590</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4626-0.jpg</picture>
+<description>🌸 Подарочный набор «Для неё»
+Нежный подарок маме, сестре, супруге
+
+▫️ Набор: Коран, чётки и закладка
+▫️ Мягкий коврик с кожаными вставками
+▫️ Аромадиффузор JoRi 100 мл
+▫️ Мыло Disaar парфюмированное
+▫️ Светильник с аромасвечой
+▫️ Бахур Zaafaran в банке
+
+Цена: 8 590 ₽ (выгода 12%)
+
+🔄 Если какой-то вещи не окажется в наличии, заменим её на равноценную (такой же или большей стоимости) или пересчитаем цену — как вам удобнее.
+⏳ Акция до 30 декабря
+
+Заказать: @timaev_e или WhatsApp +7 988 092-96-96</description>
+</offer>
+<offer id="4625" available="true">
+<name>Подарочный набор «Аромат дома»</name>
+<url>https://napominanie-shop.ru/tovar/4625.html</url>
+<price>6490</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4625-0.jpg</picture>
+<description>🌿 Подарочный набор «Аромат дома»
+
+▫️ Бахурница-сет с чашей и подносом
+▫️ Светильник с аромасвечой
+▫️ Бахур Satee Lattafa
+▫️ Плитки бахура
+▫️ Мыло Disaar парфюмированное
+▫️ Аромадиффузор JoRi 100 мл
+
+Цена: 6 490 ₽ (выгода 13%)
+
+🔄 Если какой-то вещи не окажется в наличии, заменим её на равноценную (такой же или большей стоимости) или пересчитаем цену — как вам удобнее.
+⏳ Акция до 30 декабря
+
+Заказать: @timaev_e или WhatsApp +7 988 092-96-96</description>
+</offer>
+<offer id="4624" available="true">
+<name>Подарочный набор «Для намаза»</name>
+<url>https://napominanie-shop.ru/tovar/4624.html</url>
+<price>7090</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4624-0.jpg</picture>
+<description>🕌 Подарочный набор «Для намаза»
+
+▫️ Коврик «Равза» в мединском стиле
+▫️ Коран 14×20 в шкатулке
+▫️ Чётки
+▫️ Аромадиффузор JoRi 100 мл
+▫️ Бахурница каменная
+▫️ Бахур Zaafaran в банке
+
+Цена: 7 090 ₽ (выгода 12%)
+
+🔄 Если какой-то вещи не окажется в наличии, заменим её на равноценную (такой же или большей стоимости) или пересчитаем цену — как вам удобнее.
+⏳ Акция до 30 декабря
+
+Заказать: @timaev_e или WhatsApp +7 988 092-96-96</description>
+</offer>
 <offer id="4621" available="true">
 <name>Аромакомплект 3в1 в подарочном оформлении</name>
 <url>https://napominanie-shop.ru/tovar/4621.html</url>
