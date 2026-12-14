@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-14T16:58+03:00">
+<yml_catalog date="2026-12-14T21:31+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,38 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4652" available="true">
+<name>Подушки Рамадан 2шт 40/40см</name>
+<url>https://napominanie-shop.ru/tovar/4652.html</url>
+<price>980</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4652-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4652-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4652-2.jpg</picture>
+<description>Подушки Рамадан 2шт 40/40см
+Цена: 980 ₽</description>
+</offer>
+<offer id="4650" available="true">
+<name>Светильник Рамадан «Дом»</name>
+<url>https://napominanie-shop.ru/tovar/4650.html</url>
+<price>220</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4650-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4650-1.jpg</picture>
+<description>Светильник Рамадан «Дом»
+Размер: 9*7*15см
+Цена: 220 ₽</description>
+</offer>
+<offer id="4649" available="true">
+<name>Светильник малютка</name>
+<url>https://napominanie-shop.ru/tovar/4649.html</url>
+<price>120</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4649-0.jpg</picture>
+<description>Светильник малютка
+Размер: 4 × 4 × 9см
+Цена: 120 ₽</description>
+</offer>
 <offer id="4646" available="true">
 <name>Тарелка «Рамадан»</name>
 <url>https://napominanie-shop.ru/tovar/4646.html</url>
