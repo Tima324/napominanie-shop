@@ -1842,6 +1842,15 @@ def main_tick(st):
         except Exception as e:  # noqa: BLE001
             st["svet_sets_err"] = 1
             safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Наборы в канал: ошибка {e}")
+    if not st.get("quiz_vk_demo") and (st.get("quiz") or {}).get("plan"):   # один раз: пример викторины для ВК
+        st["quiz_vk_demo"] = True
+        import random
+        e, q, c, w, f = quiz_bank()[st["quiz"]["plan"]["q"]]
+        opts = w[:] + [c]
+        random.shuffle(opts)
+        safe(api, "sendMessage", chat_id=st["owner"],
+             text="Теперь в день викторины я буду присылать её и для ВК. Вот как это будет выглядеть 👇")
+        safe(quiz_vk, st, f"{e} {q}", opts + ["Не знаю, но очень хочу узнать ответ"], f)
     if not st.get("review_call"):          # один раз: обращение «оставьте отзыв» на подтверждение
         st["review_call"] = {"tried": 1}
         safe(review_call_draft, st)
@@ -2070,6 +2079,22 @@ def quiz_preview(st):
     p["ctrl"] = api("sendMessage", chat_id=st["owner"], text=txt[:4000], parse_mode="HTML", reply_markup=kb, disable_notification=True)["message_id"]
 
 
+def quiz_vk(st, question, opts, fol):
+    """Владельцу — та же викторина в виде, удобном для опроса в ВК (нажатие на текст копирует его)."""
+    from html import escape, unescape
+    lines = ["📘 <b>Викторина для ВК</b> — нажмите на текст, чтобы скопировать\n",
+             "<b>Пост → Опрос.</b> Тема опроса:", f"<code>{escape(question)}</code>\n", "<b>Варианты:</b>"]
+    lines += [f"<code>{escape(o)}</code>" for o in opts]
+    lines += ["\n<b>Текст поста над опросом:</b>",
+              "<code>✍️ Пишите в комментариях, почему так думаете! Ответ — через час 👇</code>",
+              "\nВ настройках: ✅ анонимный, ⏱ ограничить время — 1 час."]
+    api("sendMessage", chat_id=st["owner"], text="\n".join(lines), parse_mode="HTML")
+    plain = re.sub(r"<br\s*/?>", "\n", fol)
+    plain = unescape(re.sub(r"<[^>]+>", "", plain)).strip()
+    api("sendMessage", chat_id=st["owner"], parse_mode="HTML",
+        text="📗 <b>Пост с ответом для ВК</b> — выложите через час после опроса:\n\n<pre>" + escape(plain) + "</pre>")
+
+
 def quiz_post(st):
     import random
     p = st["quiz"]["plan"]
@@ -2081,6 +2106,7 @@ def quiz_post(st):
         type="quiz", correct_option_id=opts.index(c), is_anonymous=True)
     p["posted"] = time.time()
     st["quiz"]["used"].append(p["q"])
+    safe(quiz_vk, st, f"{e} {q}", opts, f)
     safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=p.get("ctrl"), reply_markup={"inline_keyboard": []})
     safe(api, "sendMessage", chat_id=st["owner"], text=f"🧩 Викторина опубликована. Ответ с доводом выйдет {msk_fmt(p['fol'])}.", disable_notification=True)
 
