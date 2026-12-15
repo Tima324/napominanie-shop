@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-14T21:31+03:00">
+<yml_catalog date="2026-12-15T15:01+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,46 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4659" available="true">
+<name>АКЦИЯ! Набор для дома «Уют Рамадана»</name>
+<url>https://napominanie-shop.ru/tovar/4659.html</url>
+<price>630</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4659.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4659-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 630 ₽. 🎁 АКЦИЯ! Набор для дома «Уют Рамадана» Свет, тепло и праздничное настроение в каждой комнате: • Светильник «Луна» с мечетью • Неоновая луна со звездой • Подушки «Ramadan Kareem», 2 шт. • Конфетница «Луна» • Подвеска «Рамадан» 3 в 1 • Гирлянда-фонарики 2,5 м 4 420 ₽ → 3 790 ₽ (выгода 630 ₽) ⏳ Акция действует с 15 по 30 декабря. Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍 napominanie-shop.ru</description>
+</offer>
+<offer id="4658" available="true">
+<name>АКЦИЯ! Набор для детей «Учим алфавит»</name>
+<url>https://napominanie-shop.ru/tovar/4658.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4658.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4658-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 400 ₽. 🎁 АКЦИЯ! Набор для детей «Учим алфавит» Развивающие игры с арабским алфавитом — радость и польза: • Магнитный пазл «Алфавит» • Книга-алфавит с фломастером • Деревянная доска с арабским алфавитом • Пазлы 4 в 1 в футляре • Деревянное домино • Сумка-коробка «Рамадан / Ид» 2 890 ₽ → 2 490 ₽ (выгода 400 ₽) ⏳ Акция действует с 15 по 30 декабря. Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍 napominanie-shop.ru</description>
+</offer>
+<offer id="4657" available="true">
+<name>АКЦИЯ! Подарочный набор «Для него»</name>
+<url>https://napominanie-shop.ru/tovar/4657.html</url>
+<price>760</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4657.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4657-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 760 ₽. 🎁 АКЦИЯ! Подарочный набор «Для него» 6 нужных вещей для мужчины — уже собрано за вас: • Кольцо-счётчик для зикра Zikr Ring • Книга «Будь сподвижником» • Арафатка с бубенчиками • Тюбетейка вязаная • Чётки • Мисвак 5 650 ₽ → 4 890 ₽ (выгода 760 ₽) ⏳ Акция действует с 15 по 30 декабря. Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍 napominanie-shop.ru</description>
+</offer>
+<offer id="4656" available="true">
+<name>АКЦИЯ! Подарочный набор «Рамадан для неё»</name>
+<url>https://napominanie-shop.ru/tovar/4656.html</url>
+<price>660</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4656.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4656-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 660 ₽. 🎁 АКЦИЯ! Подарочный набор «Рамадан для неё» 6 подарков в красивой упаковке — уже собрано за вас: • Коврик-гобелен для намаза • Книга «Будь сподвижницей» • Аромасвеча Artemis с бантом • Дуа и зикры на каждый день • Открытка Eid Mubarak • Пакет-конверт с лентой 4 950 ₽ → 4 290 ₽ (выгода 660 ₽) ⏳ Акция действует с 15 по 30 декабря. Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍 napominanie-shop.ru</description>
+</offer>
 <offer id="4652" available="true">
 <name>Подушки Рамадан 2шт 40/40см</name>
 <url>https://napominanie-shop.ru/tovar/4652.html</url>
