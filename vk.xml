@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-17T03:01+03:00">
+<yml_catalog date="2026-12-17T07:27+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,34 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4663" available="true">
+<name>Тафсир ибн Аббаса 2 том</name>
+<url>https://napominanie-shop.ru/tovar/4663.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4663-0.jpg</picture>
+<description>Тафсир ибн Аббаса 2 том
+Цена: 1 650 ₽</description>
+</offer>
+<offer id="4661" available="true">
+<name>Салфетки в тубусе Ид 3в1</name>
+<url>https://napominanie-shop.ru/tovar/4661.html</url>
+<price>360</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4661-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4661-1.jpg</picture>
+<description>Салфетки в тубусе Ид 3в1
+Цена: 360 ₽</description>
+</offer>
+<offer id="4660" available="true">
+<name>Знания — лучшая инвестиция, которая всегда окупается сполна</name>
+<url>https://napominanie-shop.ru/tovar/4660.html</url>
+<price>16400</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4660-0.jpg</picture>
+<description>Знания — лучшая инвестиция, которая всегда окупается сполна!
+Цена: 16 400 ₽</description>
+</offer>
 <offer id="4659" available="true">
 <name>АКЦИЯ! Набор для дома «Уют Рамадана»</name>
 <url>https://napominanie-shop.ru/tovar/4659.html</url>
