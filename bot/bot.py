@@ -1961,6 +1961,12 @@ def main_tick(st):
             safe(api, "sendDocument", files={"document": f.read()}, chat_id=st["owner"],
                  caption="📱 Картинка для истории (9:16). Сохраните и выложите в историю канала, "
                          "внизу добавьте ссылку napominanie-shop.ru")
+    if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
+        st["site_link_story_sent"] = True
+        with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
+            safe(api, "sendDocument", files={"document": f.read()}, chat_id=st["owner"],
+                 caption="📱 История «Весь каталог на сайте» (9:16). Пунктирная рамка внизу — "
+                         "место для стикера-ссылки napominanie-shop.ru (в Telegram и ВК: стикер «Ссылка»)")
     for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
         if d["status"] == "queued" and d["at"] <= time.time():
             main_publish(st, d)
