@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-17T10:12+03:00">
+<yml_catalog date="2026-12-17T15:43+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,36 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4695" available="true">
+<name>Конфетницы</name>
+<url>https://napominanie-shop.ru/tovar/4695.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4695.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4695-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Конфетницы Цена: 850 ₽</description>
+</offer>
+<offer id="4694" available="true">
+<name>Подсвечник</name>
+<url>https://napominanie-shop.ru/tovar/4694.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4694.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4694-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Подсвечник Цена: 1 350 ₽</description>
+</offer>
+<offer id="4693" available="true">
+<name>Горки</name>
+<url>https://napominanie-shop.ru/tovar/4693.html</url>
+<price>2100</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4693.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4693-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Горки Цена: 2 100 ₽</description>
+</offer>
 <offer id="4692" available="true">
 <name>Марс Эйдолон</name>
 <url>https://napominanie-shop.ru/tovar/4692.html</url>
