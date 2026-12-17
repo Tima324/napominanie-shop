@@ -1882,6 +1882,39 @@ def svet_sets_post(st):
               "На сайте они в историях до 30 декабря.")
 
 
+# Разовая задача: фонари из видео «Сундук сокровищ» — черновики с умеренной ценой
+LAMP_DRAFTS = [  # (пост поставщика, кадры, текст с ценой поставщика, наша цена)
+    (1802, ["1802-0", "1802-2", "1802-1"], "Фонарик-домик с мечетью\nЦвета: чёрный, белый\nСветится\n200/250₽", 290),
+    (1799, ["1799-0", "1799-1"], "Золотой фонарик «Рамадан»\nСветится\n250/300₽", 350),
+    (1801, ["1801-0", "1801-1", "1801-2"], "Фонарь-шестигранник со свечой\nЦвета: чёрный, бело-золотой\n400/450₽", 520),
+    (1788, ["1788-1", "1788-0"], "Светодиодный фонарь «Рамадан»\nС арабской надписью\n650₽", 750),
+    (1804, ["1804-0", "1804-2", "1803-1"], "Фонарик-домик со свечой\nЦвета: красный, золотой, белый\n200/250₽", 290),
+    (1789, ["1789-0", "1789-1"], "Светильник-свеча\nЭлектронная свеча с мерцающим пламенем\n80/100₽", 130),
+    (1790, ["1790-0", "1790-2"], "Хрустальный светильник\nС мерцающим светом\n200/250₽", 290),
+]
+
+
+def lamp_drafts(st):
+    done = st.setdefault("lamp_drafts", [])
+    safe(api, "sendMessage", chat_id=st["owner"],
+         text="🏮 Фонари из видео «Сундука сокровищ» — черновики с умеренной наценкой. "
+              "Проверьте цену и нажмите «✅ Опубликовать».")
+    for pid, frames, text, price in LAMP_DRAFTS:
+        if pid in done:
+            continue
+        photos = []
+        for fr in frames:
+            url = f"local:img/drafts/lamp-{fr}.jpg"
+            with open(os.path.join(ROOT, "img/drafts", f"lamp-{fr}.jpg"), "rb") as f:
+                IMG_CACHE[url] = f.read()
+            photos.append({"url": url})
+        d = new_draft(st, text, photos, src=f"ramadan_mubarak_sunduk/{pid}")
+        d["price"] = price
+        refresh(st, d)
+        done.append(pid)
+        time.sleep(2)
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
@@ -1913,6 +1946,12 @@ def main_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"],
              text="Теперь в день викторины я буду присылать её и для ВК. Вот как это будет выглядеть 👇")
         safe(quiz_vk, st, f"{e} {q}", opts + ["Не знаю, но очень хочу узнать ответ"], f)
+    if len(st.get("lamp_drafts", [])) < len(LAMP_DRAFTS) and not st.get("lamp_err"):
+        try:
+            lamp_drafts(st)
+        except Exception as e:  # noqa: BLE001
+            st["lamp_err"] = 1
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Фонари: ошибка {e}")
     if not st.get("review_call"):          # один раз: обращение «оставьте отзыв» на подтверждение
         st["review_call"] = {"tried": 1}
         safe(review_call_draft, st)
