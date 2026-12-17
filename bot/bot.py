@@ -232,6 +232,34 @@ def clean_text(text):
     return body[:850]
 
 
+def find_items(text):
+    """Несколько товаров в одном посте: строки «Название 1650/1850₽». Возвращает [] если товар один."""
+    items = []
+    for line in text.split("\n"):
+        if not PRICE_LINE.search(line):
+            continue
+        m = re.search(r"(?:💰|цена\s*:?)?\s*(?:" + NUM + r")(?:\s*/\s*(?:" + NUM + r"))*\s*(?:₽|руб\w*|р\b\.?)", line, re.I)
+        name = line[:m.start()] if m and m.start() > 0 else clean_text(line)
+        name = EMOJI.sub("", name).strip(" \t-–—•:|,.")
+        name = re.sub(r"\s{2,}", " ", name)
+        name = name[:1].upper() + name[1:]
+        if len(re.sub(r"[^A-Za-zА-Яа-яЁё]", "", name)) < 3:
+            continue
+        o, r = find_prices(m.group(0) if m else line)
+        if not (o or r):
+            continue
+        items.append({"n": name, "opt": o or r, "retail": r or o, "line": line})
+    return items if len(items) >= 2 else []
+
+
+def item_price(it, markup=None):
+    c = it.get("retail") or it.get("opt")
+    if markup is not None:
+        return round_price(c * (1 + markup / 100))
+    v, _ = suggest_for({"opt": it.get("opt"), "retail": it.get("retail")})
+    return v
+
+
 def round_price(v):
     step = 10 if v < 1000 else (50 if v < 5000 else 100)
     return int(math.ceil(v / step) * step)
@@ -372,7 +400,7 @@ def caption_html(d):
     lines = caption(d).split("\n")
     out = []
     for i, l in enumerate(lines):
-        m = re.match(r"^([А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z .()-]{0,30}):\s*(.*)$", l)
+        m = re.match(r"^([А-Яа-яЁёA-Za-z0-9][А-Яа-яЁёA-Za-z0-9 .()-]{0,30}):\s*(.*)$", l)
         if m:
             out.append(f"<b>{html.escape(m.group(1))}:</b> {html.escape(m.group(2))}")
         elif i == 0:
@@ -384,6 +412,9 @@ def caption_html(d):
 
 def caption(d):
     t = d["text"].strip()
+    if d.get("items"):
+        lines = [f"{it['n']}: {fmt(it['price'])}" for it in d["items"]]
+        return (t + "\n\n" if t else "") + "\n".join(lines)
     return (t + "\n" if t else "") + (f"Цена: {fmt(d['price'])}" if d.get("price") else "")
 
 
@@ -422,6 +453,15 @@ def keyboard(d):
             [{"text": "✏️ Изменить подпись", "callback_data": f"at:{d['id']}"}],
             [{"text": "✅ Опубликовать отзыв", "callback_data": f"pub:{d['id']}"},
              {"text": "❌ Пропустить", "callback_data": f"skip:{d['id']}"}]]}
+    if d.get("items"):
+        i = d["id"]
+        return {"inline_keyboard": [
+            [{"text": "💡 По формуле", "callback_data": f"pm:{i}:f"}] +
+            [{"text": f"+{m}% ко всем", "callback_data": f"pm:{i}:{m}"} for m in MARKUPS[:2]],
+            [{"text": "💰 Свои цены", "callback_data": f"ap:{i}"},
+             {"text": "✏️ Изменить текст", "callback_data": f"at:{i}"}],
+            [{"text": "✅ Опубликовать", "callback_data": f"pub:{i}"},
+             {"text": "❌ Пропустить", "callback_data": f"skip:{i}"}]]}
     rows = []
     base = cost_of(d)
     pr = []
@@ -458,6 +498,20 @@ def control_text(d):
     if d.get("cost"):
         info.append(f"вы берёте за {fmt(d['cost'])}")
     head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n"
+    if d.get("items"):
+        head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n<b>В посте {len(d['items'])} товаров</b>, цена на каждый:\n"
+        for n, it in enumerate(d["items"], 1):
+            c = it.get("retail") or it.get("opt")
+            head += (f"{n}. {e(it['n'])}: <b>{fmt(it['price'])}</b> "
+                     f"<i>(у поставщика {fmt(it['opt'])}/{fmt(it['retail'])}, +{fmt(it['price'] - c)})</i>\n")
+        head += ("\n<i>Свои цены: нажмите «💰 Свои цены» или ответьте на это сообщение ценами по порядку, "
+                 "через пробел или с новой строки.</i>\n")
+        for p in d.get("sim", []):
+            head += f"🔎 У вас похожий: «{e(p['title'])}»\n"
+        if d.get("dup"):
+            head += f"⚠️ <b>Возможно, повтор</b>: {e(d['dup'])}\n"
+        return (head + "\n<i>Так пост будет выглядеть в канале:</i>\n"
+                f"<blockquote>{e(caption(d))}</blockquote>")
     if info:
         head += "У поставщика: " + ", ".join(info) + "\n"
     head += f"Ваша цена: <b>{fmt(d['price']) if d.get('price') else 'не указана — выберите ниже'}</b>\n"
@@ -523,6 +577,14 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
          "sim": [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(body))]}
     d["sug"], d["why"] = suggest_for(d)
     d["price"] = d["sug"]
+    items = find_items(text)
+    if items:
+        lines = {it.pop("line") for it in items}
+        d["text"] = clean_text("\n".join(l for l in text.split("\n") if l not in lines)).strip()
+        for it in items:
+            it["price"] = item_price(it)
+        d["items"] = items
+        d["price"] = min(it["price"] for it in items)
     if src:
         mark_done(st, src)
     st["drafts"][did] = d
@@ -2264,7 +2326,14 @@ def handle_callback(st, cq):
         return
     act = parts[0]
     note = None
-    if act == "p":
+    if act == "pm" and d.get("items"):
+        mk = None if parts[2] == "f" else int(parts[2])
+        for it in d["items"]:
+            it["price"] = item_price(it, mk)
+        d["price"] = min(it["price"] for it in d["items"])
+        refresh(st, d)
+        note = "Цены по формуле" if mk is None else f"+{mk}% ко всем"
+    elif act == "p":
         d["price"] = int(parts[2])
         refresh(st, d)
         note = f"Цена: {fmt(d['price'])}"
@@ -2272,6 +2341,9 @@ def handle_callback(st, cq):
         kind = "price" if act == "ap" else "text"
         q = ("Напишите цену числом, например 1450" if kind == "price" else
              "Пришлите новый текст поста (без цены — её я добавлю сам)")
+        if kind == "price" and d.get("items"):
+            q = (f"Напишите {len(d['items'])} цен по порядку через пробел, например: "
+                 + " ".join(str(it["price"]) for it in d["items"]))
         m = api("sendMessage", chat_id=st["owner"], text=f"Товар №{d['id']}: {q}",
                 reply_markup={"force_reply": True, "input_field_placeholder": "1450" if kind == "price" else "Текст"},
                 reply_parameters={"message_id": d["ctrl"], "allow_sending_without_reply": True})
@@ -2338,6 +2410,19 @@ def handle_message(st, msg):
                 refresh(st, d)
                 safe(api, "sendMessage", chat_id=st["owner"], disable_notification=True,
                      text=f"Закупка {fmt(d['cost'])} — предлагаю {fmt(d['price'])} 👆")
+                return
+            nums = [int(x) for x in re.findall(r"\d+", re.sub(r"(?<=\d)[ .](?=\d{3}\b)", "", text))]
+            if d.get("items") and kind != "text" and nums and not re.search(r"[A-Za-zА-Яа-яЁё]{3,}", text):
+                if len(nums) != len(d["items"]):
+                    safe(api, "sendMessage", chat_id=st["owner"],
+                         text=f"Нужно {len(d['items'])} цен по порядку, а я вижу {len(nums)}. Пришлите ещё раз.")
+                    return
+                for it, v in zip(d["items"], nums):
+                    it["price"] = v
+                d["price"] = min(nums)
+                refresh(st, d)
+                safe(api, "sendMessage", chat_id=st["owner"], text=f"Готово, цены товара №{d['id']} обновлены 👆",
+                     disable_notification=True)
                 return
             digits = re.sub(r"[\s₽рруб.]", "", text, flags=re.I)
             if kind != "text" and digits.isdigit():
