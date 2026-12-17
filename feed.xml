@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-17T09:58+03:00">
+<yml_catalog date="2026-12-17T10:12+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,26 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4692" available="true">
+<name>Марс Эйдолон</name>
+<url>https://napominanie-shop.ru/tovar/4692.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4692.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4692-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 900 ₽. Марс Эйдолон Страниц: 368 Опт: 900 ₽ Роз: 1 250 ₽</description>
+</offer>
+<offer id="4691" available="true">
+<name>Марс записи из космоса</name>
+<url>https://napominanie-shop.ru/tovar/4691.html</url>
+<price>1250</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4691.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4691-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Марс записи из космоса Страниц: 368 Цена: 1 250 ₽</description>
+</offer>
 <offer id="4689" available="true">
 <name>Хрустальный светильник</name>
 <url>https://napominanie-shop.ru/tovar/4689.html</url>
