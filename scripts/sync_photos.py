@@ -46,29 +46,28 @@ def owner_id():
 
 def post_photos(owner, pid):
     """Фото поста pid и следующих сообщений того же альбома. Возвращает (ссылки на файлы, текст)."""
-    urls, text, group = [], "", None
+    # У пересланных сообщений нет признака альбома, поэтому альбомом считаем следующие
+    # фото без подписи, опубликованные в ту же секунду, что и сам пост.
+    urls, text, when = [], "", None
     for mid in range(pid, pid + 10):
         try:
             m = api("forwardMessage", chat_id=owner, from_chat_id=CHANNEL, message_id=mid, disable_notification=True)
         except RuntimeError:
             if mid == pid:
                 return None, ""
-            break
+            continue  # удалённое сообщение внутри альбома — смотрим дальше
         try:
             api("deleteMessage", chat_id=owner, message_id=m["message_id"])
         except RuntimeError:
             pass
-        g = m.get("media_group_id")
-        if mid > pid and (not group or g != group):
-            break
-        group = group or g
+        date = (m.get("forward_origin") or {}).get("date") or m.get("forward_date")
         if mid == pid:
-            text = m.get("caption") or m.get("text") or ""
+            text, when = m.get("caption") or m.get("text") or "", date
+        elif not m.get("photo") or m.get("caption") or m.get("text") or abs((date or 0) - (when or 0)) > 2:
+            break
         if m.get("photo"):
             f = api("getFile", file_id=m["photo"][-1]["file_id"])
             urls.append(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}")
-        if not group:
-            break
         time.sleep(0.3)
     return urls, text
 
