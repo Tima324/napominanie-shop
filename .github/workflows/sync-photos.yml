@@ -1,0 +1,51 @@
+name: Обновить фото товаров из канала
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Номера постов, через пробел (можно добавить --remove 123 — убрать с сайта)"
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # только чтобы узнать id владельца — состояние бота не меняем и не сохраняем
+      - name: Загрузить состояние бота
+        uses: actions/cache/restore@v4
+        with:
+          path: bot/state.json
+          key: bot-state-none
+          restore-keys: bot-state-
+
+      - run: pip install --quiet pillow
+
+      - name: Забрать фото через бота
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: python scripts/sync_photos.py $IDS
+
+      - run: python scripts/build_pages.py
+
+      - name: Сохранить изменения
+        run: |
+          rm -f bot/state.json
+          git config user.name "catalog-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A products.js img tovar sitemap.xml feed.xml vk.xml index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Фото товаров обновлены из канала"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*5))
+          done
