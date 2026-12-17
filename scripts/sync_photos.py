@@ -11,6 +11,7 @@
 import glob
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -18,7 +19,9 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import update_catalog as u  # noqa: E402
 
-TOKEN = os.environ["BOT_TOKEN"].strip()
+_raw = re.sub(r"\s+", "", os.environ.get("BOT_TOKEN", ""))
+_m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)   # как в боте: токен даже с лишними символами
+TOKEN = _m.group(0) if _m else _raw
 ROOT = u.ROOT
 CHANNEL = "@" + u.CHANNEL
 
