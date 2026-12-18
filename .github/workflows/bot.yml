@@ -29,8 +29,8 @@ jobs:
           key: bot-state-${{ github.run_id }}
           restore-keys: bot-state-
 
-      - name: Установить Pillow (сравнение фото)
-        run: pip install --quiet pillow
+      - name: Установить Pillow и OpenCV (сравнение фото, удаление логотипов)
+        run: pip install --quiet pillow opencv-python-headless
 
       - name: Запустить бота
         env:

@@ -497,9 +497,10 @@ def control_text(d):
         info.append(f"опт {fmt(d['opt'])} (если брать много)")
     if d.get("cost"):
         info.append(f"вы берёте за {fmt(d['cost'])}")
-    head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n"
+    wm = f"🧽 С фото убран логотип поставщика ({d['wm']} шт.)\n" if d.get("wm") else ""
+    head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n" + wm
     if d.get("items"):
-        head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n<b>В посте {len(d['items'])} товаров</b>, цена на каждый:\n"
+        head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n{wm}<b>В посте {len(d['items'])} товаров</b>, цена на каждый:\n"
         for n, it in enumerate(d["items"], 1):
             c = it.get("retail") or it.get("opt")
             head += (f"{n}. {e(it['n'])}: <b>{fmt(it['price'])}</b> "
@@ -535,15 +536,29 @@ def send_draft(st, d):
     msgs = None
     if d.get("photos"):
         media, files = [], {}
+        w0 = WM_COUNT[0]
         for i, ph in enumerate(d["photos"][:10]):
+            data = None
             if ph.get("file_id"):
-                media.append({"type": "photo", "media": ph["file_id"]})
+                if d.get("src") and not d.get("wm_checked"):   # фото поставщика — проверим на логотип
+                    raw = tg_file(ph["file_id"])
+                    data, n = no_watermark(raw) if raw else (None, 0)
+                    if not n:
+                        data = None
+                if not data:
+                    media.append({"type": "photo", "media": ph["file_id"]})
+                    continue
             else:
                 data = IMG_CACHE.get(ph["url"]) or safe(fetch, ph["url"], True)
                 if not data:
                     continue
-                files[f"p{i}"] = data
-                media.append({"type": "photo", "media": f"attach://p{i}"})
+                if not d.get("wm_checked"):
+                    data, n = no_watermark(data)
+            files[f"p{i}"] = data
+            media.append({"type": "photo", "media": f"attach://p{i}"})
+        d["wm_checked"] = True
+        if WM_COUNT[0] > w0:
+            d["wm"] = WM_COUNT[0] - w0
         if media:
             msgs = safe(api, "sendMediaGroup", files=files or None, chat_id=owner, media=media,
                         disable_notification=True)
@@ -802,6 +817,28 @@ def list_site_reviews(st):
     for key, r in sorted(revs.items(), key=lambda kv: -(kv[1].get("t") or 0))[:30]:
         safe(api, "sendMessage", chat_id=st["owner"], text=review_msg(key, r, "ok"), parse_mode="HTML",
              disable_web_page_preview=True, reply_markup=review_kb(key, r, "ok"))
+
+
+def tg_file(file_id):
+    f = safe(api, "getFile", file_id=file_id)
+    if not isinstance(f, dict) or not f.get("file_path"):
+        return None
+    return safe(fetch, f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", True)
+
+
+WM_COUNT = [0]
+
+
+def no_watermark(data):
+    """Убирает логотипы поставщиков (bot/wm/*.png). → (байты, сколько убрано)."""
+    try:
+        import watermark
+    except Exception as ex:          # нет OpenCV — шлём как есть
+        print("watermark off:", ex)
+        return data, 0
+    out, n = watermark.clean(data)
+    WM_COUNT[0] += n
+    return out, n
 
 
 def tg_photo_hash(file_id):
@@ -1257,10 +1294,29 @@ def vk_check():
     return "\n".join(out)
 
 
+def clean_old_photos(st, d):
+    """Стирает логотипы с фото уже присланного черновика: чистые фото грузим в Telegram заново
+    (через чат владельца, сразу удаляя) и подменяем file_id."""
+    d["wm_checked"] = True
+    owner = st.get("owner")
+    for ph in d.get("photos") or []:
+        raw = ph.get("file_id") and tg_file(ph["file_id"])
+        data, n = no_watermark(raw) if raw else (None, 0)
+        if not n or not owner:
+            continue
+        m = safe(api, "sendPhoto", files={"photo": data}, chat_id=owner, disable_notification=True)
+        if isinstance(m, dict) and m.get("photo"):
+            ph["file_id"] = m["photo"][-1]["file_id"]
+            d["wm"] = d.get("wm", 0) + n
+            safe(api, "deleteMessage", chat_id=owner, message_id=m["message_id"])
+
+
 def publish(st, d):
     cap = caption(d)
     if len(cap) > 1024:
         cap = cap[:1000].rsplit("\n", 1)[0] + "\n" + f"Цена: {fmt(d['price'])}"
+    if d.get("photos") and d.get("src") and not d.get("wm_checked"):
+        clean_old_photos(st, d)      # черновик пришёл до появления очистки логотипов
     if d.get("photos"):
         media = [{"type": "photo", "media": p["file_id"]} for p in d["photos"][:10]]
         media[0]["caption"] = caption_html(d) if len(caption(d)) <= 1024 else cap
