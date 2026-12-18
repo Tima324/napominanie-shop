@@ -103,6 +103,7 @@ header .btn{padding:9px 11px}header .btn span{display:none}
 h1{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,4vw,32px);line-height:1.2}
 .price{font-size:28px;font-weight:700}.price small{font-size:15px;font-weight:500;color:var(--muted)}
 .sold{background:var(--soldbg);color:var(--soldtx);border-radius:10px;padding:10px 14px;font-size:15px}
+.pre{background:var(--warn);color:var(--ink);border:1px solid #e9c77b;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.45}
 .desc{white-space:pre-line;line-height:1.55;color:var(--ink2);font-size:15px;background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 6px var(--shadow)}
 .buy{display:grid;gap:10px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 150px}
@@ -145,18 +146,22 @@ def page(p, cats, related, cfg, base):
     og = og_image(p)
     og_url = f"{base}img/og/{pid}.jpg" if og else f"{base}img/og/site.jpg"
     imgs = [f"../{i}" for i in p.get("i", [])]
-    text = f"Ассаляму алейкум! Интересует товар: «{p['t']}» ({price}).\n{url}"
+    sold = bool(p.get("s"))
+    pre = bool(p.get("o")) and not sold          # закончился — можно оформить предзаказ
+    text = (f"Ассаляму алейкум! Хочу оформить предзаказ: «{p['t']}» ({price}). "
+            f"Напишите мне, пожалуйста, когда товар появится.\n{url}" if pre else
+            f"Ассаляму алейкум! Интересует товар: «{p['t']}» ({price}).\n{url}")
     from urllib.parse import quote
     wa = f"https://wa.me/{cfg['wa']}?text={quote(text)}"
     tg = f"https://t.me/{cfg['tg']}?text={quote(text)}"
     post = f"https://t.me/{cfg['channel']}/{pid}"
-    sold = bool(p.get("s"))
+    act = "Предзаказ" if pre else "Заказать"
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": p["t"],
         "description": short_desc(p), "image": [base + i for i in p.get("i", [])],
         "category": cat, "brand": {"@type": "Brand", "name": SHOP},
         "offers": {"@type": "Offer", "url": url, "priceCurrency": "RUB", "price": p["p"],
-                   "availability": "https://schema.org/" + ("SoldOut" if sold else "InStock")},
+                   "availability": "https://schema.org/" + ("SoldOut" if sold else "PreOrder" if pre else "InStock")},
     }
     thumbs = "".join(
         f'<img src="{e(s)}" alt="" data-i="{k}"{" class=on" if k == 0 else ""} loading="lazy">'
@@ -205,12 +210,13 @@ def page(p, cats, related, cfg, base):
       <h1>{e(p['t'])}</h1>
       <div class="price">{"<small>от </small>" if p.get("m") else ""}{fmt_price(p['p'])}</div>
       {'<div class="sold">Этот товар уже продан. Напишите нам — подскажем, будет ли снова или предложим похожий.</div>' if sold else ''}
-      <div class="desc">{e(p.get('d') or '')}</div>
+      {'<div class="pre">🔔 <b>Товар закончился — ждём поступление.</b><br>Оформите предзаказ: мы напишем вам первыми, как только он придёт, и отложим для вас.</div>' if pre else ''}
+      <div class="desc">{e(re.sub(r"(?im)^.*в\s+наличии.*(\n|$)", "", p.get('d') or '').strip() if pre else p.get('d') or '')}</div>
       <div class="buy">
-        <a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Заказать в WhatsApp</a>
-        <a class="btn btn-tg" href="{e(tg)}" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Заказать в Telegram</a>
+        <a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>{act} в WhatsApp</a>
+        <a class="btn btn-tg" href="{e(tg)}" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>{act} в Telegram</a>
         <div class="row">
-          <a class="btn btn-gold" href="../#p{pid}">В корзину / в каталоге</a>
+          <a class="btn btn-gold" href="../#p{pid}">{"Открыть в каталоге" if pre or sold else "В корзину / в каталоге"}</a>
           <a class="btn btn-line" href="{post}" target="_blank" rel="noopener">Пост в канале</a>
         </div>
         <a class="btn btn-line" href="../#otzyv-{pid}"><b style="color:var(--gold);letter-spacing:2px">★★★★★</b> Оставить отзыв</a>

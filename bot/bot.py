@@ -2352,7 +2352,8 @@ HELP = ("Ассаляму алейкум! Я помогаю вести ваши 
         "• Перешлите мне пост из любого канала или пришлите фото с подписью — я оформлю его как товар.\n"
         "• Каждый день в 10:00 присылаю подборку товаров поставщиков, которых у вас ещё нет.\n"
         "/list — товары, ждущие решения\n/more — ещё подборку прямо сейчас\n/otzyv — выложить отзывы клиентов\n"
-        "/sajt — отзывы на сайте\n/stat — статистика сайта\n\n"
+        "/sajt — отзывы на сайте\n/stat — статистика сайта\n"
+        "/nalichie — закончившиеся товары (на сайте — «Предзаказ»). Отметить: «закончился 4330» / «есть 4330»\n\n"
         "📚 <b>Основной канал @napominanie444</b>\n"
         "/kanal — режим основного канала: всё, что пришлёте, пойдёт туда\n"
         "/magazin — вернуться к товарам магазина\n"
@@ -2419,6 +2420,9 @@ def handle_callback(st, cq):
             safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=msg["message_id"],
                  reply_markup={"inline_keyboard": []})
         apply_vk_fixes(st)
+        return
+    if (cq.get("data") or "").startswith("stk:"):
+        stock_cb(st, cq)
         return
     parts = (cq.get("data") or "").split(":")
     d = st["drafts"].get(parts[1]) if len(parts) > 1 else None
@@ -2538,6 +2542,12 @@ def handle_message(st, msg):
                  disable_notification=True)
             return
 
+    if text.startswith("/nalichie") or text.lower().strip() in ("наличие", "/наличие"):
+        stock_list(st)
+        return
+    if (text and not main_mode(st) and not msg.get("forward_origin") and not msg_media(msg)
+            and stock_text(st, text)):
+        return
     if text.startswith("/kanal"):
         st["main_mode"] = True
         safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=(
@@ -2874,6 +2884,135 @@ def trigger_site_update():
     safe(urllib.request.urlopen, req, timeout=30)
 
 
+# ---------- наличие: «закончился» (на сайте — предзаказ) ----------
+# слова — только с «закончился/появился»; короткие «нет/есть» — только с номером поста
+STOCK_OUT = re.compile(r"^\s*(?:(?:закончил\w*|нет в наличии)\s+(.{2,60})|(?:/net|/нет|нет)\s+(\d{3,6}(?:[\s,]+\d{3,6})*))\s*$",
+                       re.I | re.S)
+STOCK_IN = re.compile(r"^\s*(?:(?:снова в наличии|появил\w*)\s+(.{2,60})|(?:/est|/есть|есть|в наличии)\s+(\d{3,6}(?:[\s,]+\d{3,6})*))\s*$",
+                      re.I | re.S)
+
+
+def site_products():
+    try:
+        src = open(os.path.join(ROOT, "products.js"), encoding="utf-8").read()
+        return json.loads(re.search(r"window\.PRODUCTS\s*=\s*(\[.*\]);", src, re.S).group(1))
+    except Exception as ex:  # noqa: BLE001
+        print("  ! products.js:", ex, file=sys.stderr)
+        return []
+
+
+def stock_find(q):
+    """Товары сайта по номерам постов или по словам из названия."""
+    prods = site_products()
+    ids = [int(x) for x in re.findall(r"\d{3,6}", q)]
+    if ids:
+        return [p for p in prods if p["id"] in ids]
+    words = [w for w in re.findall(r"[а-яёa-z]{3,}", q.lower())]
+    stem = lambda w: w[:max(4, len(w) - 2)]
+    return [p for p in prods if words and all(stem(w) in p["t"].lower() for w in words)]
+
+
+def stock_state(st, pid):
+    """1 — закончился, 0 — в наличии (с учётом отметок, которые ещё не дошли до сайта)."""
+    v = st.get("stock_pend", {}).get(str(pid))
+    if v is not None:
+        return v
+    p = next((x for x in site_products() if x["id"] == pid), None)
+    return 1 if p and p.get("o") else 0
+
+
+def stock_set(st, ids, out):
+    tok, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not tok or not repo:
+        return False
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/workflows/set-stock.yml/dispatches",
+        data=json.dumps({"ref": "main", "inputs": {"mode": "out" if out else "in",
+                                                   "ids": " ".join(map(str, ids))}}).encode(), method="POST",
+        headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+    if safe(urllib.request.urlopen, req, timeout=30) is None:
+        return False
+    pend = st.setdefault("stock_pend", {})
+    for i in ids:
+        pend[str(i)] = 1 if out else 0
+    return True
+
+
+def stock_done(st, ids, out):
+    e = html.escape
+    prods = {p["id"]: p for p in site_products()}
+    names = "\n".join(f"• {e(prods[i]['t'])} (№{i})" for i in ids if i in prods)
+    if not stock_set(st, ids, out):
+        return f"Не получилось отметить — попробуйте ещё раз чуть позже.\n{names}"
+    if out:
+        return (f"🔔 <b>Отметил «Закончился»</b>:\n{names}\n\nНа сайте через 2–3 минуты вместо «Заказать» будет "
+                "кнопка «Предзаказ». Покупатели напишут вам в Telegram/WhatsApp — запишите их и сообщите первыми, "
+                "когда товар придёт.\nКогда появится — напишите «есть» и номер, например <code>есть "
+                f"{ids[0]}</code>")
+    return (f"✅ <b>Снова в наличии</b>:\n{names}\n\nНа сайте вернётся кнопка «Заказать» через 2–3 минуты.\n"
+            "Не забудьте написать тем, кто оформил предзаказ 🙂")
+
+
+def stock_list(st):
+    e = html.escape
+    site = {p["id"]: 1 if p.get("o") else 0 for p in site_products()}
+    pend = st.setdefault("stock_pend", {})
+    for k in [k for k, v in pend.items() if site.get(int(k)) == v]:
+        del pend[k]                    # сайт уже обновился
+    outs = [p for p in site_products() if stock_state(st, p["id"])]
+    outs += [p for p in site_products() if not p.get("o") and st.get("stock_pend", {}).get(str(p["id"])) == 1
+             and p not in outs]
+    head = ("📦 <b>Наличие товаров</b>\n\n"
+            "Закончился товар — напишите <code>закончился</code> и номер поста или слова из названия, например "
+            "<code>закончился пропись</code>. На сайте у него появится кнопка «Предзаказ».\n"
+            "Пришёл — напишите <code>есть</code> и номер или нажмите кнопку ниже.\n\n")
+    if not outs:
+        return safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+                    text=head + "Сейчас все товары в наличии.")
+    kb = [[{"text": f"✅ Есть: {p['t'][:40]}", "callback_data": f"stk:i:{p['id']}"}] for p in outs[:20]]
+    safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+         text=head + "<b>Закончились (на сайте — предзаказ):</b>\n" +
+              "\n".join(f"• {e(p['t'])} (№{p['id']})" for p in outs),
+         reply_markup={"inline_keyboard": kb})
+
+
+def stock_text(st, text):
+    """«закончился …» / «есть …». True — сообщение обработано."""
+    m_out, m_in = STOCK_OUT.match(text), STOCK_IN.match(text)
+    m = m_out or m_in
+    if not m:
+        return False
+    out = bool(m_out)
+    q = m.group(1) or m.group(2)
+    found = stock_find(q)
+    if not found:
+        safe(api, "sendMessage", chat_id=st["owner"], text=(
+            "Не нашёл такой товар на сайте. Напишите номер поста (он в конце ссылки на пост, "
+            "например t.me/napominanie_shop/4330 → 4330) или другие слова из названия."))
+        return True
+    if len(found) == 1 or re.search(r"\d{3,6}", q):
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+             text=stock_done(st, [p["id"] for p in found], out))
+        return True
+    e = html.escape
+    kb = [[{"text": ("🔔 Закончился: " if out else "✅ Есть: ") + p["t"][:40],
+            "callback_data": f"stk:{'o' if out else 'i'}:{p['id']}"}] for p in found[:15]]
+    safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+         text=f"Нашёл несколько товаров ({len(found)}). Какой отметить?", reply_markup={"inline_keyboard": kb})
+    return True
+
+
+def stock_cb(st, cq):
+    _, act, pid = (cq.get("data") or "::").split(":")[:3]
+    out = act == "o"
+    msg = cq.get("message") or {}
+    text = stock_done(st, [int(pid)], out)
+    safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Готово" if "Не получилось" not in text else "Ошибка")
+    safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=text,
+         reply_parameters={"message_id": msg["message_id"], "allow_sending_without_reply": True}
+         if msg.get("message_id") else None)
+
+
 def upgrade_drafts(st):
     """Черновики из прошлых версий бота: пересчитать рекомендуемую цену и прибыль."""
     if not st["owner"]:
@@ -2898,12 +3037,13 @@ BOT_COMMANDS = [
     ("magazin", "🛍 Режим магазина (товары)"),
     ("list", "📦 Товары, ждущие решения"),
     ("more", "🔎 Подборка товаров поставщиков"),
+    ("nalichie", "📦 Закончилось / снова в наличии"),
     ("stat", "📊 Статистика сайта"),
     ("otzyv", "⭐ Выложить отзывы в канал"),
     ("sajt", "💬 Отзывы на сайте"),
     ("help", "❔ Что умеет бот"),
 ]
-BOT_COMMANDS_V = 1
+BOT_COMMANDS_V = 2
 
 
 def set_commands(st):

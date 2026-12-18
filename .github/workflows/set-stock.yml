@@ -1,0 +1,47 @@
+name: Наличие товаров (закончился / снова есть)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "out — закончился (на сайте «Предзаказ»), in — снова в наличии"
+        required: true
+        type: choice
+        options: [out, in]
+      ids:
+        description: "Номера постов через пробел"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: set-stock
+  cancel-in-progress: false
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Отметить
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: python scripts/set_stock.py "$MODE" $(echo "$IDS" | tr -cd '0-9 ')
+      - run: python scripts/build_pages.py
+      - name: Сохранить изменения
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A products.js tovar sitemap.xml feed.xml vk.xml
+          git diff --cached --quiet && exit 0
+          git commit -m "Наличие товаров: $MODE"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*5))
+          done

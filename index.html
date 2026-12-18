@@ -178,6 +178,12 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-t
 /* sold */
 .card.sold .ph img{filter:grayscale(1);opacity:.65}
 .badge.sold{background:var(--wine);color:#fff}
+/* закончился — предзаказ */
+#mCart[hidden]{display:none}
+.badge.pre{background:#f3d58f;color:#3a0d18;font-weight:600}
+.card.pre .ph img{opacity:.8}
+.card .order .btn-pre{flex:1;padding:9px 6px;font-size:13px;border:0;cursor:pointer;font-family:inherit;font-weight:600;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1e08}
+.prenote{background:var(--warn);color:var(--ink);border:1px solid #e9c77b;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
 .soldnote{background:var(--soldbg);color:var(--soldtx);border-radius:10px;padding:10px 14px;font-size:14px}
 /* cart */
 .addc{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--night);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
@@ -606,14 +612,15 @@ footer{background:linear-gradient(180deg,var(--night),#1c0a11);border-top:1px so
       <div class="price" id="mPrice"></div>
       <div class="views" id="mViews"></div>
       <div class="soldnote" id="mSold" hidden>Сейчас нет в наличии — напишите нам, подскажем, будет ли поступление.</div>
+      <div class="prenote" id="mPre" hidden>🔔 <b>Товар закончился — ждём поступление.</b><br>Оформите предзаказ: мы напишем вам первыми, как только он придёт, и отложим для вас.</div>
       <div class="desc" id="mDesc"></div>
       <div class="mrow">
         <button class="btn btn-line" id="mCart"><svg><use href="#i-bag"/></svg><span>В корзину</span></button>
         <button class="btn btn-line" id="mShare"><svg><use href="#i-share"/></svg>Поделиться</button>
       </div>
       <div class="buy">
-        <a class="btn btn-tg" id="mTg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Заказать в Telegram</a>
-        <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Заказать в WhatsApp</a>
+        <a class="btn btn-tg" id="mTg" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span>Заказать в Telegram</span></a>
+        <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>Заказать в WhatsApp</span></a>
       </div>
       <div class="note">Сообщение с названием товара скопируется автоматически — просто вставьте его в чат.</div>
       <button class="revbtn" id="mRev" type="button"><b>★★★★★</b> Оставить отзыв о товаре</button>
@@ -667,7 +674,9 @@ const CONFIG = {
   const DB = (CONFIG.firebase || '').replace(/\/+$/, '');
   const VIEWS = {};
   const NEW_SINCE = (() => { const d = new Date(Date.now() - 21 * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
-  const msg = p => p
+  const msg = p => p && p.o
+    ? `Ассаляму алейкум! Хочу оформить предзаказ: «${p.t}» (${p.m?'от ':''}${fmt(p.p)}). Напишите мне, пожалуйста, когда товар появится.\nhttps://t.me/${CONFIG.channel}/${p.id}`
+    : p
     ? `Ассаляму алейкум! Интересует товар: «${p.t}» (${p.m?'от ':''}${fmt(p.p)}).\nhttps://t.me/${CONFIG.channel}/${p.id}`
     : 'Ассаляму алейкум! Хочу сделать заказ.';
   const tgLink = p => `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(msg(p))}`;
@@ -710,7 +719,7 @@ const CONFIG = {
     if (st.sort === 'cheap') r = r.slice().sort((a, b) => a.p - b.p);
     if (st.sort === 'exp') r = r.slice().sort((a, b) => b.p - a.p);
     if (st.sort === 'pop') r = r.slice().sort((a, b) => (VIEWS[b.id] || 0) - (VIEWS[a.id] || 0));
-    return r.filter(p => !p.s).concat(r.filter(p => p.s));
+    return r.filter(p => !p.s && !p.o).concat(r.filter(p => p.o && !p.s), r.filter(p => p.s));
   }
   function render() {
     const r = list();
@@ -718,20 +727,20 @@ const CONFIG = {
     $('#empty').hidden = r.length > 0;
     $('#more').hidden = r.length <= st.limit;
     $('#grid').innerHTML = r.slice(0, st.limit).map(p => `
-      <article class="card${p.s ? ' sold' : ''}" data-id="${p.id}">
+      <article class="card${p.s ? ' sold' : p.o ? ' pre' : ''}" data-id="${p.id}">
         <div class="ph">
           <img src="${p.i[0]}" alt="${esc(p.t)}" loading="lazy">
-          ${p.s ? '<span class="badge sold">Продано</span>' : p.dt >= NEW_SINCE ? '<span class="badge">Новинка</span>' : ''}
-          ${p.s ? '' : `<button class="addc${CART[p.id] ? ' on' : ''}" data-add="${p.id}" aria-label="В корзину"><svg><use href="#i-${CART[p.id] ? 'check' : 'bag'}"/></svg></button>`}
+          ${p.s ? '<span class="badge sold">Продано</span>' : p.o ? '<span class="badge pre">Закончился</span>' : p.dt >= NEW_SINCE ? '<span class="badge">Новинка</span>' : ''}
+          ${p.s || p.o ? '' : `<button class="addc${CART[p.id] ? ' on' : ''}" data-add="${p.id}" aria-label="В корзину"><svg><use href="#i-${CART[p.id] ? 'check' : 'bag'}"/></svg></button>`}
           ${p.i.length > 1 ? `<span class="nphoto">📷 ${p.i.length}</span>` : ''}
         </div>
         <div class="body">
           <h3>${esc(p.t)}</h3>
           <div class="meta"><div class="price">${priceHtml(p)}</div><span class="views" data-v="${p.id}">${viewsHtml(p.id)}</span></div>
-          <div class="order${hasWA ? ' two' : ''}">
+          ${p.o && !p.s ? `<div class="order"><button class="btn btn-pre" data-pre>🔔 Предзаказ</button></div>` : `<div class="order${hasWA ? ' two' : ''}">
             <a class="btn btn-tg" href="${tgLink(p)}" target="_blank" rel="noopener" data-copy><svg><use href="#i-tg"/></svg><span>Заказать</span></a>
             ${hasWA ? `<a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>` : ''}
-          </div>
+          </div>`}
         </div>
       </article>`).join('');
   }
@@ -762,9 +771,12 @@ const CONFIG = {
     $('#mPrice').innerHTML = priceHtml(p);
     countView(p.id);
     $('#mViews').innerHTML = viewsHtml(p.id, true);
-    $('#mDesc').textContent = p.d;
+    $('#mDesc').textContent = p.o ? p.d.replace(/^.*в\s+наличии.*(\n|$)/gim, '').trim() : p.d;
     $('#mSold').hidden = !p.s;
-    $('#mCart').hidden = !!p.s;
+    $('#mPre').hidden = !(p.o && !p.s);
+    $('#mCart').hidden = !!(p.s || p.o);
+    $('#mTg span').textContent = p.o && !p.s ? 'Предзаказ в Telegram' : 'Заказать в Telegram';
+    $('#mWa span').textContent = p.o && !p.s ? 'Предзаказ в WhatsApp' : 'Заказать в WhatsApp';
     paintModalCart();
     $('#mTg').href = tgLink(p); $('#mTg').onclick = () => copy(p);
     if (hasWA) $('#mWa').href = waLink(p); else $('#mWa').style.display = 'none';
@@ -835,7 +847,7 @@ const CONFIG = {
 
   // ===== Корзина =====
   const CART = (() => { try { return JSON.parse(localStorage.getItem('cart') || '{}'); } catch (e) { return {}; } })();
-  for (const id in CART) if (!P.some(p => p.id == id && !p.s)) delete CART[id];
+  for (const id in CART) if (!P.some(p => p.id == id && !p.s && !p.o)) delete CART[id];
   const cartItems = () => Object.keys(CART).map(id => ({ p: P.find(x => x.id == id), q: CART[id] })).filter(x => x.p);
   function saveCart() { try { localStorage.setItem('cart', JSON.stringify(CART)); } catch (e) {} paintCart(); }
   function toggleCart(id) {
