@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-18T20:44+03:00">
+<yml_catalog date="2026-12-18T22:38+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,61 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4706" available="true">
+<name>Декор подушки Пара луна/звезда Рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4706.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4706-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4706-1.jpg</picture>
+<description>Декор подушки Пара луна/звезда Рамадан
+Цена: 1 200 ₽</description>
+</offer>
+<offer id="4705" available="true">
+<name>Открытки Рамадан 9в1</name>
+<url>https://napominanie-shop.ru/tovar/4705.html</url>
+<price>100</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4705-0.jpg</picture>
+<description>Открытки Рамадан 9в1
+/*10см
+Цена: 100 ₽</description>
+</offer>
+<offer id="4704" available="true">
+<name>Пакет Ид мал детские</name>
+<url>https://napominanie-shop.ru/tovar/4704.html</url>
+<price>100</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4704-0.jpg</picture>
+<description>Пакет Ид мал детские
+Цена: 100 ₽</description>
+</offer>
+<offer id="4702" available="true">
+<name>Баннер рамадан 38х60см</name>
+<url>https://napominanie-shop.ru/tovar/4702.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4702-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4702-1.jpg</picture>
+<description>Баннер рамадан 38х60см
+Цена: 850 ₽</description>
+</offer>
+<offer id="4696" available="true">
+<name>Книги уже в наличии</name>
+<url>https://napominanie-shop.ru/tovar/4696.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4696-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4696-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4696-2.jpg</picture>
+<description>Книги уже в наличии
+Многие из вас спрашивали — успейте заказать!
+
+Качество праведной женщины: 1 500 ₽
+Книга знания: 1 500 ₽
+Вехи осознанности: 1 950 ₽
+Влияние Шариатских наук: 400 ₽</description>
+</offer>
 <offer id="4695" available="true">
 <name>Конфетницы</name>
 <url>https://napominanie-shop.ru/tovar/4695.html</url>
