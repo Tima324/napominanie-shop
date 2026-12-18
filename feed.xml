@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-18T23:14+03:00">
+<yml_catalog date="2026-12-18T23:31+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -2831,17 +2831,6 @@
 <picture>https://napominanie-shop.ru/img/p/3896-3.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Несколько вариантов, цена от 1 500 ₽. Новинки 😻 Коврик 3000₽ Мешочек 1500₽</description>
-</offer>
-<offer id="3894" available="true">
-<name>Прописи Корана (все 114 сур)</name>
-<url>https://napominanie-shop.ru/tovar/3894.html</url>
-<price>1700</price><currencyId>RUR</currencyId>
-<categoryId>7</categoryId>
-<picture>https://napominanie-shop.ru/img/og/3894.jpg</picture>
-<picture>https://napominanie-shop.ru/img/p/3894-0.webp</picture>
-<picture>https://napominanie-shop.ru/img/p/3894-1.webp</picture>
-<delivery>true</delivery><pickup>false</pickup>
-<description>Несколько вариантов, цена от 1 700 ₽. Прописи Корана (все 114 сур) Завтра будут в наличии 🌹 Зелёный Черный Белый Розового увы не будет ( Цена: 2000₽ От 5 штук - 1700₽</description>
 </offer>
 <offer id="3887" available="true">
 <name>О зависти и завистниках</name>

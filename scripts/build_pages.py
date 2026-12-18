@@ -427,6 +427,10 @@ def main():
         s2 = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{base}">', s2)
     else:
         s2 = s2.replace('<meta property="og:image"', f'<meta property="og:url" content="{base}">\n<meta property="og:type" content="website">\n<meta property="og:image"', 1)
+    # products.js?v=… — чтобы телефоны не показывали старый каталог из кэша
+    import hashlib
+    ver = hashlib.md5((ROOT / "products.js").read_bytes()).hexdigest()[:8]
+    s2 = re.sub(r'<script src="products\.js(?:\?v=\w+)?"></script>', f'<script src="products.js?v={ver}"></script>', s2)
     if s2 != s:
         idx.write_text(s2, encoding="utf-8")
     yml_feed(prods, cats, base)
