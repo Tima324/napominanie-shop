@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T14:35+03:00">
+<yml_catalog date="2026-12-19T14:42+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,46 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4748" available="true">
+<name>Декор 3 яруса с куполом</name>
+<url>https://napominanie-shop.ru/tovar/4748.html</url>
+<price>2250</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4748.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4748-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор 3 яруса с куполом 1-70х20см 2-50х15см Цена: 2 250 ₽</description>
+</offer>
+<offer id="4747" available="true">
+<name>Декор 3 яруса с куполом 43х13см</name>
+<url>https://napominanie-shop.ru/tovar/4747.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4747.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4747-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор 3 яруса с куполом 43х13см Цена: 1 650 ₽</description>
+</offer>
+<offer id="4746" available="true">
+<name>Декор светильник</name>
+<url>https://napominanie-shop.ru/tovar/4746.html</url>
+<price>10400</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4746.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4746-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник Размер: 120 × 60 × 10см Цена: 10 400 ₽</description>
+</offer>
+<offer id="4745" available="true">
+<name>Декор светильник луна/звезда 100х95х13см</name>
+<url>https://napominanie-shop.ru/tovar/4745.html</url>
+<price>10400</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4745.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4745-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Декор светильник луна/звезда 100х95х13см Цена: 10 400 ₽</description>
+</offer>
 <offer id="4743" available="true">
 <name>Декор светильник напольный 80см</name>
 <url>https://napominanie-shop.ru/tovar/4743.html</url>
