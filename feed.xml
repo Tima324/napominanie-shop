@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T00:56+03:00">
+<yml_catalog date="2026-12-19T07:43+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -170,12 +170,12 @@
 <offer id="4692" available="true">
 <name>Марс Эйдолон</name>
 <url>https://napominanie-shop.ru/tovar/4692.html</url>
-<price>900</price><currencyId>RUR</currencyId>
+<price>1900</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4692.jpg</picture>
 <picture>https://napominanie-shop.ru/img/p/4692-0.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
-<description>Несколько вариантов, цена от 900 ₽. Марс Эйдолон Страниц: 368 Опт: 900 ₽ Роз: 1 250 ₽</description>
+<description>Марс Эйдолон Страниц: 368 Цена: 1 900 ₽</description>
 </offer>
 <offer id="4691" available="true">
 <name>Марс записи из космоса</name>
@@ -242,13 +242,13 @@
 <offer id="4672" available="true">
 <name>Арабские прописи</name>
 <url>https://napominanie-shop.ru/tovar/4672.html</url>
-<price>160</price><currencyId>RUR</currencyId>
+<price>400</price><currencyId>RUR</currencyId>
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4672.jpg</picture>
 <picture>https://napominanie-shop.ru/img/p/4672-0.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4672-1.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
-<description>Несколько вариантов, цена от 160 ₽. Арабские прописи Размер 59х84 Опт: 160 ₽ Роз: 200 ₽</description>
+<description>Арабские прописи Размер 59×84 Цена: 400 ₽</description>
 </offer>
 <offer id="4664" available="true">
 <name>Образовательные игры</name>
