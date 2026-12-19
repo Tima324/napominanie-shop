@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T10:06+03:00">
+<yml_catalog date="2026-12-19T11:31+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,89 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4737" available="true">
+<name>Календарь рамадан с цифрами 29х17х4см</name>
+<url>https://napominanie-shop.ru/tovar/4737.html</url>
+<price>360</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4737-0.jpg</picture>
+<description>Календарь рамадан с цифрами 29х17х4см
+Цена: 360 ₽</description>
+</offer>
+<offer id="4736" available="true">
+<name>Календарь рамадан луна/мечеть</name>
+<url>https://napominanie-shop.ru/tovar/4736.html</url>
+<price>400</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4736-0.jpg</picture>
+<description>Календарь рамадан луна/мечеть
+Размер: 22 × 22 × 5см
+Цена: 400 ₽</description>
+</offer>
+<offer id="4735" available="true">
+<name>Декор календарь рамадан с цифрами 20х16х5см</name>
+<url>https://napominanie-shop.ru/tovar/4735.html</url>
+<price>770</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4735-0.jpg</picture>
+<description>Декор календарь рамадан с цифрами 20х16х5см
+Цена: 770 ₽</description>
+</offer>
+<offer id="4734" available="true">
+<name>Декор висячка Ramadan mubarak ДЕРЕВО</name>
+<url>https://napominanie-shop.ru/tovar/4734.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4734-0.jpg</picture>
+<description>Декор висячка Ramadan mubarak ДЕРЕВО
+Цена: 900 ₽</description>
+</offer>
+<offer id="4730" available="true">
+<name>Разделы вероубеждения</name>
+<url>https://napominanie-shop.ru/tovar/4730.html</url>
+<price>900</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4730-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4730-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4730-2.jpg</picture>
+<description>Разделы вероубеждения
+Абдуль-Азиз Ат-Тарифи
+▶ В современном мире нашу веру постоянно пытаются пошатнуть сомнения
+Как защитить свой иман
+Данная книга родилась как прямой ответ на запрос людей из Шама в период тяжелейших испытаний, когда в религии начали распространяться искажения и сомнения
+Автор собрал самое необходимое, что должен знать каждый мусульманин, и разделил книгу на 16 четких разделов. Здесь вы найдете простые и ясные ответы на главные вопросы : что такое вера и как она увеличивается и уменьшается? В чем суть лицемерия? И какова степень невежества в вопросах религии?
+Эта книга - надежный щит для вашего разума и сердца. Она развеивает сомнения и дает твердую опору в вероубеждении
+Обязательно к прочтению!
+Стр : 160
+Цена: 900 ₽</description>
+</offer>
+<offer id="4726" available="true">
+<name>Одеяние женщины</name>
+<url>https://napominanie-shop.ru/tovar/4726.html</url>
+<price>360</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4726-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4726-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4726-2.jpg</picture>
+<description>Одеяние женщины
+Абдуллах ибн Салих аль-Фаузан
+Одежда - это не просто ткань. Это великая милость Аллаха, наша защита и украшение. Но как найти правильный баланс между красотой и требованиями шариата в современном мире?
+Книга шейха Абдуллаха ибн Салиха аль-Фаузана «Одеяние женщины» - это четкое, ясное и практическое руководство, основанное исключительно на Коране и Сунне
+Автор подробно разбирает главные условия, которым должна соответствовать одежда мусульманка : она обязана покрывать всё тело, быть не прозрачной и не облегающей, не уподобляться мужской или одежде неверующих, и не быть одеждой тщеславия
+Кроме того, в книге затронуты очень важные бытовые вопросы : ношение украшений, парфюмерии, современной косметики и даже требования к одежде во время намаза
+Это незаменимое пособие для каждой мусульманки, а также для отцов и мужей, которые з
+Цена: 360 ₽</description>
+</offer>
+<offer id="4724" available="true">
+<name>Декор бусы с висячкой</name>
+<url>https://napominanie-shop.ru/tovar/4724.html</url>
+<price>240</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4724-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4724-1.jpg</picture>
+<description>Декор бусы с висячкой
+Цена: 240 ₽</description>
+</offer>
 <offer id="4723" available="true">
 <name>Цилиндр с ручкой ид 10см</name>
 <url>https://napominanie-shop.ru/tovar/4723.html</url>
