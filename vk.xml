@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T20:00+03:00">
+<yml_catalog date="2026-12-19T23:45+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,29 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4755" available="true">
+<name>Чтобы аллах полюбил тебя</name>
+<url>https://napominanie-shop.ru/tovar/4755.html</url>
+<price>1050</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4755-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4755-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4755-2.jpg</picture>
+<description>Чтобы аллах полюбил тебя
+Лейла Хамдан
+Любовь к Всевышнему - жизнь сердца и высшая цель поклонения
+Как часто мы изнемогаем в погоне за признанием людей, забывая о цели, выше которой нет ничего?
+Книга Лейлы Хамдан - собрание размышлений и писем, рождённых из стремления вернуть сердце к Аллаху
+Она написана для тех, кто устал от мирской суеты и хочет, чтобы поклонение перестало быть привычкой и вновь обрело дух
+На страницах книги вы найдёте
+Истинную природу любви к Всевышнему как основу веры
+Признаки искренности, плоды любви в делах и стойкость в испытаниях
+17 признаков того, что Аллах полюбил Своего раба - от мягкости нрава до благого конца
+Опираясь на Коран, Сунну и труды учёных, автор говорит просто о важном, и тепло и вдохновляюще о необходимом для души
+Это книга не о земной любви, а о той, которой мы надеемся удостоиться на небесах
+«О Ал
+Цена: 1 050 ₽</description>
+</offer>
 <offer id="4749" available="true">
 <name>⌚ Часы SKMEI — акция: любые модели по 2 000 ₽</name>
 <url>https://napominanie-shop.ru/tovar/4749.html</url>
