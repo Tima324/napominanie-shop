@@ -540,7 +540,7 @@ def send_draft(st, d):
         for i, ph in enumerate(d["photos"][:10]):
             data = None
             if ph.get("file_id"):
-                if d.get("src") and not d.get("wm_checked"):   # фото поставщика — проверим на логотип
+                if d.get("src") and d.get("wm_checked") != WM_VER:   # фото поставщика — проверим на логотип
                     raw = tg_file(ph["file_id"])
                     data, n = no_watermark(raw) if raw else (None, 0)
                     if not n:
@@ -552,11 +552,11 @@ def send_draft(st, d):
                 data = IMG_CACHE.get(ph["url"]) or safe(fetch, ph["url"], True)
                 if not data:
                     continue
-                if not d.get("wm_checked"):
+                if d.get("wm_checked") != WM_VER:
                     data, n = no_watermark(data)
             files[f"p{i}"] = data
             media.append({"type": "photo", "media": f"attach://p{i}"})
-        d["wm_checked"] = True
+        d["wm_checked"] = WM_VER
         if WM_COUNT[0] > w0:
             d["wm"] = WM_COUNT[0] - w0
         if media:
@@ -827,6 +827,9 @@ def tg_file(file_id):
 
 
 WM_COUNT = [0]
+
+
+WM_VER = 2   # растёт при добавлении новых образцов логотипов: черновики проверяются заново
 
 
 def no_watermark(data):
@@ -1297,7 +1300,7 @@ def vk_check():
 def clean_old_photos(st, d):
     """Стирает логотипы с фото уже присланного черновика: чистые фото грузим в Telegram заново
     (через чат владельца, сразу удаляя) и подменяем file_id."""
-    d["wm_checked"] = True
+    d["wm_checked"] = WM_VER
     owner = st.get("owner")
     for ph in d.get("photos") or []:
         raw = ph.get("file_id") and tg_file(ph["file_id"])
@@ -1315,7 +1318,7 @@ def publish(st, d):
     cap = caption(d)
     if len(cap) > 1024:
         cap = cap[:1000].rsplit("\n", 1)[0] + "\n" + f"Цена: {fmt(d['price'])}"
-    if d.get("photos") and d.get("src") and not d.get("wm_checked"):
+    if d.get("photos") and d.get("src") and d.get("wm_checked") != WM_VER:
         clean_old_photos(st, d)      # черновик пришёл до появления очистки логотипов
     if d.get("photos"):
         media = [{"type": "photo", "media": p["file_id"]} for p in d["photos"][:10]]
