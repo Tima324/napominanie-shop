@@ -2032,6 +2032,28 @@ def main_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
              text="🧾 Убрал из постов оптовую цену поставщика, поставил вашу цену по формуле:\n" + "\n".join(done)
                   + "\n\nЕсли хотите другую цену — отредактируйте пост в канале, сайт обновится сам.")
+    if not st.get("skmei_draft_sent") and st.get("owner"):   # один раз: акция на часы SKMEI (фото от владельца)
+        st["skmei_draft_sent"] = True
+        photos = []
+        for k in range(1, 7):
+            key = f"local:skmei/{k}"
+            with open(os.path.join(ROOT, f"img/promo/skmei/{k}.jpg"), "rb") as fh:
+                IMG_CACHE[key] = fh.read()
+            photos.append({"url": key})
+        did = str(st["next"]); st["next"] += 1
+        d = {"id": did, "src": None, "v": 2, "photos": photos, "status": "new", "t": int(time.time()), "h": [],
+             "opt": None, "retail": None, "price": 2000, "sug": 2000, "why": "цена акции", "sim": [], "dup": None,
+             "wm_checked": WM_VER,
+             "text": "⌚ Часы SKMEI — акция: любые модели по 2 000 ₽\n\n"
+                     "• Мужские хронографы на стальном браслете — чёрный, серебристый и синий циферблат\n"
+                     "• Женские на кожаном ремешке — серебро и золото\n"
+                     "• Классические на кожаном ремешке — коричневый и чёрный\n"
+                     "• Прямоугольные на стальном браслете — серебристые и чёрные\n\n"
+                     "Выбирайте модель по фото и пишите, какие понравились 📸\n"
+                     "Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍\n"
+                     "napominanie-shop.ru"}
+        st["drafts"][did] = d
+        send_draft(st, d)
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
