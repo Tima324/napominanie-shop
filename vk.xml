@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T11:46+03:00">
+<yml_catalog date="2026-12-19T14:35+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,47 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4743" available="true">
+<name>Декор светильник напольный 80см</name>
+<url>https://napominanie-shop.ru/tovar/4743.html</url>
+<price>6000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4743-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4743-1.jpg</picture>
+<description>Декор светильник напольный 80см
+Цена: 6 000 ₽</description>
+</offer>
+<offer id="4742" available="true">
+<name>Декор люкс 125х90см</name>
+<url>https://napominanie-shop.ru/tovar/4742.html</url>
+<price>13000</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4742-0.jpg</picture>
+<description>Декор люкс 125х90см
+Цена: 13 000 ₽</description>
+</offer>
+<offer id="4741" available="true">
+<name>Декор 2в1 рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4741.html</url>
+<price>4550</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4741-0.jpg</picture>
+<description>Декор 2в1 рамадан
+1-50см
+2-40см
+Цена: 4 550 ₽</description>
+</offer>
+<offer id="4740" available="true">
+<name>Декор 2в1 рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4740.html</url>
+<price>6500</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4740-0.jpg</picture>
+<description>Декор 2в1 рамадан
+1-80см
+2-60см
+Цена: 6 500 ₽</description>
+</offer>
 <offer id="4739" available="true">
 <name>Декор 3в1 рамадан</name>
 <url>https://napominanie-shop.ru/tovar/4739.html</url>
