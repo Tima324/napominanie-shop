@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T14:58+03:00">
+<yml_catalog date="2026-12-19T19:26+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,19 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4749" available="true">
+<name>⌚ Часы SKMEI — акция: любые модели по 2 000 ₽</name>
+<url>https://napominanie-shop.ru/tovar/4749.html</url>
+<price>2000</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4749.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4749-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4749-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4749-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4749-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>⌚ Часы SKMEI — акция: любые модели по 2 000 ₽ • Мужские хронографы на стальном браслете — чёрный, серебристый и синий циферблат • Женские на кожаном ремешке — серебро и золото • Классические на кожаном ремешке — коричневый и чёрный • Прямоугольные на стальном браслете — серебристые и чёрные Выбирайте модель по фото и пишите, какие понравились 📸 Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍 napominanie-shop.ru Цена: 2 000 ₽</description>
+</offer>
 <offer id="4748" available="true">
 <name>Декор 3 яруса с куполом</name>
 <url>https://napominanie-shop.ru/tovar/4748.html</url>
