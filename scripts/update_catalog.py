@@ -113,6 +113,9 @@ def parse_page(page):
 
 def prices(text):
     out = []
+    # «5 650 ₽ → 4 890 ₽ (выгода 760 ₽)»: старая цена и сумма выгоды — не цена товара
+    text = re.sub(r"\(?\s*(?:выгода|экономия|скидка)\s*:?\s*[\d\s ]+\s*(?:₽|руб\w*|р\b\.?)\s*\)?", "", text, flags=re.I)
+    text = re.sub(r"[\d\s ]+\s*(?:₽|руб\w*|р\b\.?)\s*(?:→|->|⟶|➡️?)", "", text)
     for m in PRICE.finditer(text):
         v = int(re.sub(r"\D", "", m.group(1) or m.group(2)))
         if 30 <= v <= 300000:

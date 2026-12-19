@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T07:43+03:00">
+<yml_catalog date="2026-12-19T07:45+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -25,6 +25,7 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4721-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4721-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4721-2.jpg</picture>
 <description>*Сет шаров на рамадан
 Цена: 340 ₽</description>
 </offer>
@@ -34,6 +35,7 @@
 <price>2100</price><currencyId>RUR</currencyId>
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4720-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4720-1.jpg</picture>
 <description>Вабиль
 Благодатный дождь
 Цена: 2 100 ₽</description>
@@ -57,6 +59,7 @@
 <price>600</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4710-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4710-1.jpg</picture>
 <description>Светильник 3д дерево+акрил
 Цена: 600 ₽</description>
 </offer>
@@ -66,6 +69,7 @@
 <price>850</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4709-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4709-1.jpg</picture>
 <description>Финансы Мусульманина
 Страниц: 112
 Цена: 850 ₽</description>
@@ -76,6 +80,7 @@
 <price>1300</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4708-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4708-1.jpg</picture>
 <description>Тени Аль Андалуса
 Страниц: 288
 Цена: 1 300 ₽</description>
@@ -87,6 +92,7 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4706-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4706-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4706-2.jpg</picture>
 <description>Декор подушки Пара луна/звезда Рамадан
 Цена: 1 200 ₽</description>
 </offer>
@@ -96,6 +102,7 @@
 <price>100</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4705-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4705-1.jpg</picture>
 <description>Открытки Рамадан 9в1
 /*10см
 Цена: 100 ₽</description>
@@ -106,6 +113,7 @@
 <price>100</price><currencyId>RUR</currencyId>
 <categoryId>8</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4704-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4704-1.jpg</picture>
 <description>Пакет Ид мал детские
 Цена: 100 ₽</description>
 </offer>
@@ -116,6 +124,7 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4702-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4702-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4702-2.jpg</picture>
 <description>Баннер рамадан 38х60см
 Цена: 850 ₽</description>
 </offer>
@@ -141,6 +150,7 @@
 <price>850</price><currencyId>RUR</currencyId>
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4695-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4695-1.jpg</picture>
 <description>Конфетницы
 Цена: 850 ₽</description>
 </offer>
@@ -150,6 +160,7 @@
 <price>1350</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4694-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4694-1.jpg</picture>
 <description>Подсвечник
 Цена: 1 350 ₽</description>
 </offer>
@@ -159,6 +170,7 @@
 <price>2100</price><currencyId>RUR</currencyId>
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4693-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4693-1.jpg</picture>
 <description>Горки
 Цена: 2 100 ₽</description>
 </offer>
@@ -168,6 +180,7 @@
 <price>1900</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4692-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4692-1.jpg</picture>
 <description>Марс Эйдолон
 Страниц: 368
 Цена: 1 900 ₽</description>
@@ -178,6 +191,7 @@
 <price>1250</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4691-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4691-1.jpg</picture>
 <description>Марс записи из космоса
 Страниц: 368
 Цена: 1 250 ₽</description>
@@ -210,6 +224,7 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4682-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4682-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4682-2.jpg</picture>
 <description>Светодиодный фонарь «Рамадан»
 С арабской надписью
 Цена: 750 ₽</description>
@@ -220,6 +235,7 @@
 <price>350</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4677-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4677-1.jpg</picture>
 <description>Золотой фонарик «Рамадан»
 Светится
 Цена: 350 ₽</description>
@@ -270,6 +286,7 @@
 <price>1650</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4663-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4663-1.jpg</picture>
 <description>Тафсир ибн Аббаса 2 том
 Цена: 1 650 ₽</description>
 </offer>
@@ -280,6 +297,7 @@
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4661-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4661-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4661-2.jpg</picture>
 <description>Салфетки в тубусе Ид 3в1
 Цена: 360 ₽</description>
 </offer>
@@ -289,13 +307,14 @@
 <price>16400</price><currencyId>RUR</currencyId>
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4660-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4660-1.jpg</picture>
 <description>Знания — лучшая инвестиция, которая всегда окупается сполна!
 Цена: 16 400 ₽</description>
 </offer>
 <offer id="4659" available="true">
 <name>АКЦИЯ! Набор для дома «Уют Рамадана»</name>
 <url>https://napominanie-shop.ru/tovar/4659.html</url>
-<price>630</price><currencyId>RUR</currencyId>
+<price>3790</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4659-0.jpg</picture>
 <description>🎁 АКЦИЯ! Набор для дома «Уют Рамадана»
@@ -317,7 +336,7 @@ napominanie-shop.ru</description>
 <offer id="4658" available="true">
 <name>АКЦИЯ! Набор для детей «Учим алфавит»</name>
 <url>https://napominanie-shop.ru/tovar/4658.html</url>
-<price>400</price><currencyId>RUR</currencyId>
+<price>2490</price><currencyId>RUR</currencyId>
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4658-0.jpg</picture>
 <description>🎁 АКЦИЯ! Набор для детей «Учим алфавит»
@@ -339,7 +358,7 @@ napominanie-shop.ru</description>
 <offer id="4657" available="true">
 <name>АКЦИЯ! Подарочный набор «Для него»</name>
 <url>https://napominanie-shop.ru/tovar/4657.html</url>
-<price>760</price><currencyId>RUR</currencyId>
+<price>4890</price><currencyId>RUR</currencyId>
 <categoryId>4</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4657-0.jpg</picture>
 <description>🎁 АКЦИЯ! Подарочный набор «Для него»
@@ -361,7 +380,7 @@ napominanie-shop.ru</description>
 <offer id="4656" available="true">
 <name>АКЦИЯ! Подарочный набор «Рамадан для неё»</name>
 <url>https://napominanie-shop.ru/tovar/4656.html</url>
-<price>660</price><currencyId>RUR</currencyId>
+<price>4290</price><currencyId>RUR</currencyId>
 <categoryId>4</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4656-0.jpg</picture>
 <description>🎁 АКЦИЯ! Подарочный набор «Рамадан для неё»
@@ -398,6 +417,7 @@ napominanie-shop.ru</description>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4650-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4650-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4650-2.jpg</picture>
 <description>Светильник Рамадан «Дом»
 Размер: 9*7*15см
 Цена: 220 ₽</description>
@@ -408,6 +428,7 @@ napominanie-shop.ru</description>
 <price>120</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4649-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4649-1.jpg</picture>
 <description>Светильник малютка
 Размер: 4 × 4 × 9см
 Цена: 120 ₽</description>
@@ -419,6 +440,7 @@ napominanie-shop.ru</description>
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4646-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4646-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4646-2.jpg</picture>
 <description>Тарелка «Рамадан»
 Размер: 13*22см
 Ав-9
@@ -431,6 +453,7 @@ napominanie-shop.ru</description>
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4644-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4644-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4644-2.jpg</picture>
 <description>Тарелка «Рамадан»
 Размер: 17*27см
 Ав-10
@@ -458,6 +481,7 @@ napominanie-shop.ru</description>
 <price>400</price><currencyId>RUR</currencyId>
 <categoryId>5</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4636-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4636-1.jpg</picture>
 <description>Арома свеча тематическая в ЖБ баночке с сухоцветами
 Цена: 400 ₽</description>
 </offer>
@@ -478,6 +502,7 @@ napominanie-shop.ru</description>
 <price>380</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4632-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4632-1.jpg</picture>
 <description>Светильник Рамадан «Замок»
 Размер: 9*9*20см
 Цена: 380 ₽</description>
@@ -500,6 +525,7 @@ napominanie-shop.ru</description>
 <price>140</price><currencyId>RUR</currencyId>
 <categoryId>8</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4628-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4628-1.jpg</picture>
 <description>Пакет Ид «пластик»
 Размер: 30*20*12см
 Цена: 140 ₽</description>
@@ -510,6 +536,7 @@ napominanie-shop.ru</description>
 <price>160</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4627-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4627-1.jpg</picture>
 <description>Светильник свечка Рамадан
 Размер: 14 × 6см
 Цена: 160 ₽</description>
@@ -599,6 +626,7 @@ napominanie-shop.ru</description>
 <categoryId>5</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4619-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4619-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4619-2.jpg</picture>
 <description>Аромакомплект 3в1 в подарочном пакете 🎁
 Цена: 1200 ₽</description>
 </offer>
@@ -629,6 +657,7 @@ napominanie-shop.ru</description>
 <categoryId>5</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4613-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4613-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4613-2.jpg</picture>
 <description>Аромакомплект диффузор + свеча 🤩
 Цена: 900 ₽</description>
 </offer>
@@ -691,6 +720,7 @@ napominanie-shop.ru</description>
 <price>140</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4586-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4586-1.jpg</picture>
 <description>Светильник свечка Рамадан
 Размер: 16 × 6см
 Цена: 140 ₽</description>
@@ -701,6 +731,7 @@ napominanie-shop.ru</description>
 <price>220</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4585-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4585-1.jpg</picture>
 <description>Светильник Рамадан дом
 Цена: 220 ₽</description>
 </offer>
@@ -710,6 +741,7 @@ napominanie-shop.ru</description>
 <price>160</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4584-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4584-1.jpg</picture>
 <description>Светильник Ид/Рамадан
 Размер: 5 × 5 × 15см
 Цена: 160 ₽</description>
@@ -720,6 +752,7 @@ napominanie-shop.ru</description>
 <price>2400</price><currencyId>RUR</currencyId>
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4578-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4578-1.jpg</picture>
 <description>Детям Тафсир Корана
 Ханифия религия Ибрахима мир ему
 Цена: 2 400 ₽</description>
@@ -782,6 +815,7 @@ napominanie-shop.ru</description>
 <price>680</price><currencyId>RUR</currencyId>
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4561-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4561-1.jpg</picture>
 <description>*Композиция из шаров Ид
 Цена: 680 ₽</description>
 </offer>
@@ -853,6 +887,7 @@ napominanie-shop.ru</description>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4537-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4537-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4537-2.jpg</picture>
 <description>Фольгированные шары 5в1
 Цена: 240 ₽</description>
 </offer>
@@ -895,6 +930,7 @@ napominanie-shop.ru</description>
 <price>510</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4518-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4518-1.jpg</picture>
 <description>Оформление шары/гирлянда
 Цена: 510 ₽</description>
 </offer>
@@ -904,6 +940,7 @@ napominanie-shop.ru</description>
 <price>340</price><currencyId>RUR</currencyId>
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4517-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4517-1.jpg</picture>
 <description>Светильник 3д висячка
 Размер: 15 × 13 × 3см
 Цена: 340 ₽</description>
@@ -928,6 +965,7 @@ napominanie-shop.ru</description>
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/vk/4506-0.jpg</picture>
 <picture>https://napominanie-shop.ru/img/vk/4506-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4506-2.jpg</picture>
 <description>Ихрам Турецкий
 1.350/1.500гр
 Цена: 2 200 ₽</description>
