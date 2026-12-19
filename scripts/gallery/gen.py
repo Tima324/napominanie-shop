@@ -3,6 +3,7 @@ R = "/home/user/love-for-Allah/"
 SC = "/tmp/claude-0/s/858120509165/scratchpad/"
 P = json.loads(re.search(r"window\.PRODUCTS\s*=\s*(\[.*\]);", open(R + "products.js").read(), re.S).group(1))
 CATS = json.loads(re.search(r"window\.CATEGORIES\s*=\s*(\{.*?\});", open(R + "products.js").read(), re.S).group(1))
+ORIG = {q["id"]: q["i"] for q in json.loads(re.search(r"window\.PRODUCTS\s*=\s*(\[.*\]);", open(SC + "products.orig.js").read(), re.S).group(1))}
 ST = json.load(open(SC + "cut_stats.json"))
 E = re.compile(r"[\U0001F000-\U0001FFFF☀-➿⬀-⯿️‍*]+")
 COLORS = [("Белый", (240, 240, 236)), ("Молочный", (238, 228, 210)), ("Бежевый", (214, 192, 160)), ("Золотой", (200, 160, 70)),
@@ -53,9 +54,10 @@ def name_of(p):
     return t[:1].upper() + t[1:]
 REJECT = set(json.load(open(SC + "reject.json"))) if os.path.exists(SC + "reject.json") else set()
 LABELS = {4304: ["Розовый", "Графит", "Изумруд", "Чёрный"], 4343: ["Белый", "Чёрный"], 4118: ["Белый", "Чёрный · серебро", "Чёрный · золото"]}
+LIGHT = json.load(open(SC + "light.json"))
 spec = []
 for p in P:
-    keys = [os.path.basename(f).rsplit(".", 1)[0] for f in p["i"] if not f.endswith("-s.webp")]
+    keys = [os.path.basename(f).rsplit(".", 1)[0] for f in ORIG.get(p["id"], p["i"]) if "img/p/" in f and not f.endswith("-s.webp")]
     goods = [k for k in keys if good(k)]
     f, badges, items = facts(p)
     if len(items) >= 2 and re.search(r"набор", p["t"], re.I):
@@ -70,6 +72,7 @@ for p in P:
         if p["id"] in LABELS and len(LABELS[p["id"]]) == len(c["colors"]):
             c["colors_title"] = "Цвета на выбор"
             for x, n in zip(c["colors"], LABELS[p["id"]]): x[1] = n
+    if goods and max(LIGHT.get(k, 0) for k in goods[:4]) > .33: c["dark"] = True   # светлый товар — на тёмный фон
     spec.append(c)
 json.dump(spec, open(SC + "spec_all.json", "w"), ensure_ascii=False, indent=0)
 print(len(spec), sum(1 for c in spec if c["goods"]), sum(1 for c in spec if len(c["feats"]) >= 2), sum(1 for c in spec if c.get("colors")))

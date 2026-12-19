@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19T08:20+03:00">
+<yml_catalog date="2026-12-19T09:11+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -307,7 +307,6 @@
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4664.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4664-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4664-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4664-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4664-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4664-3.webp</picture>
@@ -422,7 +421,6 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4650.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4650-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4650-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4650-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4650-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
@@ -437,7 +435,6 @@
 <picture>https://napominanie-shop.ru/img/og/4649.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4649-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4649-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4649-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Светильник малютка Размер: 4 × 4 × 9см Цена: 120 ₽</description>
@@ -463,7 +460,6 @@
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4644.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4644-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4644-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4644-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4644-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
@@ -521,7 +517,6 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4632.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4632-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4632-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Светильник Рамадан «Замок» Размер: 9*9*20см Цена: 380 ₽</description>
@@ -622,7 +617,6 @@
 <categoryId>5</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4619.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4619-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4619-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4619-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
@@ -646,8 +640,6 @@
 <categoryId>5</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4615.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4615-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4615-2.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4615-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4615-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4615-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
@@ -809,7 +801,6 @@
 <categoryId>10</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4572.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4572-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4572-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4572-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4572-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4572-2.webp</picture>
@@ -989,7 +980,6 @@
 <picture>https://napominanie-shop.ru/img/og/4521.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4521-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4521-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4521-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4521-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4521-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4521-3.webp</picture>
@@ -1135,9 +1125,7 @@
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4488.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4488-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4488-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4488-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4488-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4488-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4488-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4488-3.webp</picture>
@@ -1437,7 +1425,6 @@
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4422.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4422-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4422-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Кофенабор 2 в 1 Al-Rayan Цена: 1 150 ₽</description>
@@ -1449,7 +1436,6 @@
 <categoryId>2</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4421.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4421-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4421-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Кофенабор 6 в 1 Al-Rayan Цена: 1 950 ₽</description>
@@ -1461,7 +1447,6 @@
 <categoryId>8</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4419.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4419-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4419-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4419-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4419-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
@@ -1500,7 +1485,6 @@
 <picture>https://napominanie-shop.ru/img/og/4415.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4415-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4415-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4415-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4415-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
@@ -1513,7 +1497,6 @@
 <categoryId>8</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4413.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4413-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4413-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4413-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4413-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
@@ -1554,7 +1537,6 @@
 <picture>https://napominanie-shop.ru/img/og/4409.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4409-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4409-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4409-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Пакет-конверт с лентой Размер: 16 × 26 см Количество в упаковке: 12 шт. Цена: 450 ₽</description>
@@ -1734,7 +1716,6 @@
 <picture>https://napominanie-shop.ru/img/og/4394.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4394-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4394-3.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4394-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Размер: 13 × 18 см Количество в упаковке: 100 шт. Цена: 200р</description>
@@ -2127,7 +2108,6 @@
 <categoryId>4</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4330.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4330-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4330-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4330-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4330-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4330-2.webp</picture>
@@ -2718,7 +2698,6 @@
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4164.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4164-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4164-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Развивающая игра «Думай бро!» Погрузитесь в мир увлекательных интеллектуальных соревнований с настольной игрой «Думай, БРО!» Эта игра подходит для игры в компании до 10 человек. В неё входят 120 карточек и 60 уникальных вопросов, она предлагает интересные задания, которые развлекают и обучают одновременно. Цена: 1000р</description>
@@ -2784,7 +2763,6 @@
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4150.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4150-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4150-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>Наука о чтении Священного Корана Цена:750₽</description>
@@ -2822,8 +2800,6 @@
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4141.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4141-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4141-2.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4141-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4141-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4141-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4141-3.webp</picture>
@@ -2919,7 +2895,6 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4091.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4091-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4091-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/4091-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4091-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4091-2.webp</picture>
@@ -3109,8 +3084,6 @@
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4003.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/4003-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4003-2.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/4003-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4003-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4003-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4003-3.webp</picture>
@@ -3453,7 +3426,6 @@
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/og/3878.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/3878-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/3878-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>МАЛЫШ АБДУРАХМАН И ПРЕКРАСНЫЕ ИМЕНА АЛЛАХА… Цена:300₽</description>
@@ -3479,7 +3451,6 @@
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/3869.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/3869-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/3869-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
 <description>ВСЯ ПРАВДА О ПАЛЕСТИНЕ Цена: 800₽</description>
@@ -3761,7 +3732,6 @@
 <categoryId>7</categoryId>
 <picture>https://napominanie-shop.ru/img/og/3784.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/3784-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/3784-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/3784-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/3784-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/3784-2.webp</picture>
@@ -3927,7 +3897,6 @@
 <categoryId>4</categoryId>
 <picture>https://napominanie-shop.ru/img/og/3725.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/3725-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/3725-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/3725-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
@@ -4101,7 +4070,6 @@
 <categoryId>1</categoryId>
 <picture>https://napominanie-shop.ru/img/og/3644.jpg</picture>
 <picture>https://napominanie-shop.ru/img/g/3644-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/g/3644-4.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/3644-1.webp</picture>
 <picture>https://napominanie-shop.ru/img/g/why.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>

@@ -661,7 +661,7 @@ const CONFIG = {
   firebase: "https://napominanie-shop-default-rtdb.europe-west1.firebasedatabase.app"               // адрес базы Firebase для просмотров, например https://xxx-default-rtdb.europe-west1.firebasedatabase.app
 };
 </script>
-<script src="products.js?v=b18f3af5"></script>
+<script src="products.js?v=0b734784"></script>
 
 <script>
 (() => {
@@ -700,9 +700,10 @@ const CONFIG = {
 
   // state
   const st = { cat: 'all', q: '', sort: 'new', limit: 24 };
-  const counts = P.reduce((a, p) => (a[p.c] = (a[p.c] || 0) + 1, a), {});
+  const VIS = P.filter(p => !p.h); // h — скрыт из каталога (акции живут в сторис)
+  const counts = VIS.reduce((a, p) => (a[p.c] = (a[p.c] || 0) + 1, a), {});
   const order = Object.keys(CATS).filter(c => counts[c]);
-  $('#chips').innerHTML = [`<button class="chip on" data-c="all">Все<small>${P.length}</small></button>`]
+  $('#chips').innerHTML = [`<button class="chip on" data-c="all">Все<small>${VIS.length}</small></button>`]
     .concat(order.map(c => `<button class="chip" data-c="${c}">${CATS[c]}<small>${counts[c]}</small></button>`)).join('');
   $('#chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -714,7 +715,7 @@ const CONFIG = {
   $('#more').onclick = () => { st.limit += 24; render(); };
 
   function list() {
-    let r = P.filter(p => (st.cat === 'all' || p.c === st.cat) &&
+    let r = VIS.filter(p => (st.cat === 'all' || p.c === st.cat) &&
       (!st.q || (p.t + ' ' + p.d).toLowerCase().includes(st.q)));
     if (st.sort === 'cheap') r = r.slice().sort((a, b) => a.p - b.p);
     if (st.sort === 'exp') r = r.slice().sort((a, b) => b.p - a.p);

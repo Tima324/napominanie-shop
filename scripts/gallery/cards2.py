@@ -39,6 +39,15 @@ h1{font-family:Caladea,"DejaVu Serif",serif;font-weight:700;color:#3a0d18}
 .why{position:absolute;left:70px;right:70px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .w{border-radius:28px;padding:30px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(243,213,143,.35)}
 .w i{font-style:normal;font-size:52px}.w b{display:block;font-size:30px;color:#f3d58f;margin-top:12px}.w span{display:block;font-size:23px;color:rgba(255,255,255,.82);margin-top:6px;line-height:1.35}
+.dk{background:radial-gradient(ellipse 60% 50% at 50% 45%,#7a2240 0%,#4a0f22 55%,#2a0712 100%);color:#fff}
+.dk .brand b{color:#f3d58f}.dk h1{color:#fff}.dk .sub{color:#e9c98a}
+.dk .glow{background:radial-gradient(closest-side,rgba(243,213,143,.28),rgba(243,213,143,0))}
+.dk .pod .top{background:radial-gradient(ellipse at 50% 40%,#8a3050 0%,#5a1530 60%,#3a0a1c 100%);box-shadow:inset 0 -6px 14px rgba(0,0,0,.35),0 0 0 3px #d8b06a}
+.dk .pod .side{background:linear-gradient(90deg,#2a0712 0%,#5a1530 30%,#7a2a48 50%,#4a1028 72%,#22050f 100%);box-shadow:0 30px 50px rgba(0,0,0,.45)}
+.dk .prod{filter:drop-shadow(0 26px 22px rgba(0,0,0,.5)) drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.dk .f{background:rgba(255,255,255,.08);border-color:rgba(243,213,143,.4);box-shadow:none}
+.dk .f b{color:#e9c98a}.dk .f span{color:#fff}
+.dk .f i{background:linear-gradient(135deg,#f6dc9a,#d4a14a);color:#3a0d18}
 """
 def podium(cx_w, top_y, h_top=90, h_side=70, rim=True):
     return (f'<div class="pod" style="width:{cx_w}px;top:{top_y}px;height:{h_top/2+h_side}px">'
@@ -118,6 +127,8 @@ def slides(c):
     if len(c["items"]) >= 2: out.append(("3", items(c)))
     elif len(c["feats"]) >= 2: out.append(("3", feats(c)))
     if c["goods"]: out.append(("4", photo(c, c["keys"][0])))
+    if c.get("dark"):
+        out = [(k, b.replace('<div class="s">', '<div class="s dk">', 1) if k != "4" else b) for k, b in out]
     return out
 def main(spec, outdir, ids=None):
     C = json.load(open(spec)); os.makedirs(outdir + "/html", exist_ok=True)
