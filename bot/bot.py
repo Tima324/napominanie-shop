@@ -2017,6 +2017,18 @@ def main_tick(st):
             safe(api, "sendDocument", files={"document": f.read()}, chat_id=st["owner"],
                  caption="📱 Картинка для истории (9:16). Сохраните и выложите в историю канала, "
                          "внизу добавьте ссылку napominanie-shop.ru")
+    if not st.get("opt_fix_done"):          # один раз: убрать оптовые цены из двух постов канала
+        st["opt_fix_done"] = True
+        done = []
+        for mid, text, price in OPT_FIX:
+            r = safe(api, "editMessageCaption", chat_id=CHANNEL, message_id=mid,
+                     caption=caption_html({"text": text, "price": price}), parse_mode="HTML")
+            done.append(f"{'✅' if r else '⚠️ не вышло:'} {html.escape(text.split(chr(10))[0])} — {fmt(price)} "
+                        f"(t.me/{CHANNEL.lstrip('@')}/{mid})")
+        trigger_site_update()
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
+             text="🧾 Убрал из постов оптовую цену поставщика, поставил вашу цену по формуле:\n" + "\n".join(done)
+                  + "\n\nЕсли хотите другую цену — отредактируйте пост в канале, сайт обновится сам.")
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
@@ -3011,6 +3023,12 @@ def stock_cb(st, cq):
     safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", text=text,
          reply_parameters={"message_id": msg["message_id"], "allow_sending_without_reply": True}
          if msg.get("message_id") else None)
+
+
+OPT_FIX = [  # посты, где покупателям была видна оптовая цена
+    (4692, "Марс Эйдолон\nСтраниц: 368", 1900),
+    (4672, "Арабские прописи\nРазмер 59×84", 400),
+]
 
 
 def upgrade_drafts(st):
