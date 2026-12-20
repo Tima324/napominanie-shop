@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-20T20:19+03:00">
+<yml_catalog date="2026-12-20T21:10+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,31 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4773" available="true">
+<name>Постигают испытания!: 770 ₽</name>
+<url>https://napominanie-shop.ru/tovar/4773.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4773-0.jpg</picture>
+<description>ПОСТИГАЮТ ИСПЫТАНИЯ!: 770 ₽
+ДЕТЯМ О РАМАДАНЕ: 680 ₽
+Детям о Пророке Мухаммаде да благословит его Аллах и приветствует: 830 ₽
+ЗНАНИИ: 770 ₽
+О МОЛЬБЕ: 770 ₽
+ПРАВЕДНЫХ ДЕТЕЙ?: 850 ₽
+ИХ ГОСПОДА: 600 ₽
+НАДЕЖНАЯ ЗАЩИТА МУСУЛЬМАНИНА: 770 ₽
+ПОСЛЕ СМЕРТИ?: 770 ₽</description>
+</offer>
+<offer id="4772" available="true">
+<name>Каков он мой Господь?: 980 ₽</name>
+<url>https://napominanie-shop.ru/tovar/4772.html</url>
+<price>980</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4772-0.jpg</picture>
+<description>Каков он мой Господь?: 980 ₽
+Избранные Хадисы детям: 980 ₽</description>
+</offer>
 <offer id="4770" available="true">
 <name>Стелла-календарь Рамадан</name>
 <url>https://napominanie-shop.ru/tovar/4770.html</url>
