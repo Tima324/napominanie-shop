@@ -15,6 +15,7 @@
   FIREBASE_SECRET — секрет базы Firebase: отзывы с сайта (проверка и публикация)
   VK_TOKEN    — ключ доступа сообщества VK (необязательно): товар публикуется и в группу VK
 """
+from textfix import tidy_name, fix_spelling, sentence_case
 import difflib
 import html
 import io
@@ -233,22 +234,27 @@ def clean_text(text):
 
 
 def find_items(text):
-    """Несколько товаров в одном посте: строки «Название 1650/1850₽». Возвращает [] если товар один."""
-    items = []
+    """Несколько товаров в одном посте: «Название 1650/1850₽». Название может идти в несколько строк
+    («ПОЧЕМУ НАС / ПОСТИГАЮТ ИСПЫТАНИЯ! 450₽»), цена — отдельной строкой. Возвращает [] если товар один."""
+    items, buf = [], []
     for line in text.split("\n"):
+        if not line.strip():
+            buf = []
+            continue
         if not PRICE_LINE.search(line):
+            buf.append(line)
             continue
         m = re.search(r"(?:💰|цена\s*:?)?\s*(?:" + NUM + r")(?:\s*/\s*(?:" + NUM + r"))*\s*(?:₽|руб\w*|р\b\.?)", line, re.I)
-        name = line[:m.start()] if m and m.start() > 0 else clean_text(line)
-        name = EMOJI.sub("", name).strip(" \t-–—•:|,.")
-        name = re.sub(r"\s{2,}", " ", name)
-        name = name[:1].upper() + name[1:]
-        if len(re.sub(r"[^A-Za-zА-Яа-яЁё]", "", name)) < 3:
-            continue
+        head = line[:m.start()] if m and m.start() > 0 else ("" if m else clean_text(line))
+        name = " ".join(EMOJI.sub("", x).strip(" \t-–—•:|,.") for x in buf[-4:] + [head])
+        name = tidy_name(name)
         o, r = find_prices(m.group(0) if m else line)
-        if not (o or r):
+        if (len(re.sub(r"[^A-Za-zА-Яа-яЁё]", "", name)) < 3 or not (o or r)
+                or re.fullmatch(r"(?i)(акционная|старая|новая|наша|оптовая|розничная)?\s*(цена|опт|розница|скидка)\w*", name)):
+            buf = []
             continue
-        items.append({"n": name, "opt": o or r, "retail": r or o, "line": line})
+        items.append({"n": name, "opt": o or r, "retail": r or o, "line": line, "lines": buf[-4:]})
+        buf = []
     return items if len(items) >= 2 else []
 
 
@@ -400,6 +406,10 @@ def caption_html(d):
     lines = caption(d).split("\n")
     out = []
     for i, l in enumerate(lines):
+        mi = re.match(r"^(.{3,120}?):\s*(\d[\d\s]*₽)$", l) if d.get("items") else None
+        if mi:
+            out.append(f"<b>{html.escape(mi.group(1))}:</b> {html.escape(mi.group(2))}")
+            continue
         m = re.match(r"^([А-Яа-яЁёA-Za-z0-9][А-Яа-яЁёA-Za-z0-9 .()-]{0,30}):\s*(.*)$", l)
         if m:
             out.append(f"<b>{html.escape(m.group(1))}:</b> {html.escape(m.group(2))}")
@@ -587,6 +597,9 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
     st["next"] += 1
     opt, retail = find_prices(text)
     body = clean_text(text)
+    if body:   # заголовок капсом → обычный, явные опечатки поставщика — исправить
+        first, _, rest = body.partition("\n")
+        body = fix_spelling(sentence_case(first) + ("\n" + rest if rest else ""))
     d = {"id": did, "src": src, "text": body, "opt": opt, "retail": retail, "v": 2, "photos": photos, "status": "new",
          "t": int(time.time()), "h": hashes or [], "dup": dup,
          "sim": [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(body))]}
@@ -594,7 +607,10 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
     d["price"] = d["sug"]
     items = find_items(text)
     if items:
-        lines = {it.pop("line") for it in items}
+        lines = set()
+        for it in items:
+            lines.add(it.pop("line"))
+            lines.update(it.pop("lines", []))
         d["text"] = clean_text("\n".join(l for l in text.split("\n") if l not in lines)).strip()
         for it in items:
             it["price"] = item_price(it)
@@ -2032,6 +2048,15 @@ def main_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
              text="🧾 Убрал из постов оптовую цену поставщика, поставил вашу цену по формуле:\n" + "\n".join(done)
                   + "\n\nЕсли хотите другую цену — отредактируйте пост в канале, сайт обновится сам.")
+    if not st.get("fix_4773_done"):          # один раз: исправить названия книг в посте 4773
+        st["fix_4773_done"] = True
+        d = {"text": "", "items": [{"n": n, "price": p} for n, p in FIX_4773]}
+        r = safe(api, "editMessageCaption", chat_id=CHANNEL, message_id=4773,
+                 caption=caption_html(d), parse_mode="HTML")
+        trigger_site_update()
+        safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+             text=("✅" if r else "⚠️ Не вышло:") + " исправил названия книг в посте "
+                  f"t.me/{CHANNEL.lstrip('@')}/4773 и добавил пропавшую «12 прав…» (600 ₽).")
     if not st.get("skmei_draft_sent") and st.get("owner"):   # один раз: акция на часы SKMEI (фото от владельца)
         st["skmei_draft_sent"] = True
         photos = []
@@ -3050,6 +3075,11 @@ def stock_cb(st, cq):
          if msg.get("message_id") else None)
 
 
+FIX_4773 = [("Почему нас постигают испытания?", 770), ("Детям о Рамадане", 680),
+            ("Детям о Пророке Мухаммаде ﷺ", 830), ("12 прав, которые мы должны соблюдать", 600),
+            ("Детям о достоинстве приобретения знаний", 770), ("Детям и взрослым о мольбе", 770),
+            ("Как воспитать праведных детей?", 850), ("Детям о книге их Господа", 600),
+            ("Надёжная защита мусульманина", 770), ("А что будет после смерти?", 770)]
 OPT_FIX = [  # посты, где покупателям была видна оптовая цена
     (4692, "Марс Эйдолон\nСтраниц: 368", 1900),
     (4672, "Арабские прописи\nРазмер 59×84", 400),

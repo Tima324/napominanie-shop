@@ -30,7 +30,7 @@ jobs:
           restore-keys: bot-state-
 
       - name: Установить Pillow и OpenCV (сравнение фото, удаление логотипов)
-        run: pip install --quiet pillow opencv-python-headless
+        run: pip install --quiet pillow opencv-python-headless pymorphy3
 
       - name: Запустить бота
         env:
