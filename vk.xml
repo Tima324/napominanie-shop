@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-20T21:43+03:00">
+<yml_catalog date="2026-12-20T22:26+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,15 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4774" available="true">
+<name>Изысканные баночки в тематике Рамадана — стильное хранение любимых…</name>
+<url>https://napominanie-shop.ru/tovar/4774.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4774-0.jpg</picture>
+<description>Изысканные баночки в тематике Рамадана — стильное хранение любимых сладостей!
+Цена: 850 ₽</description>
+</offer>
 <offer id="4773" available="true">
 <name>Постигают испытания!: 770 ₽</name>
 <url>https://napominanie-shop.ru/tovar/4773.html</url>
