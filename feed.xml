@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-20T15:07+03:00">
+<yml_catalog date="2026-12-20T16:03+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,18 +18,29 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
-<offer id="4755" available="true">
-<name>Чтобы аллах полюбил тебя</name>
-<url>https://napominanie-shop.ru/tovar/4755.html</url>
-<price>1050</price><currencyId>RUR</currencyId>
-<categoryId>3</categoryId>
-<picture>https://napominanie-shop.ru/img/og/4755.jpg</picture>
-<picture>https://napominanie-shop.ru/img/p/4755-0.webp</picture>
-<picture>https://napominanie-shop.ru/img/p/4755-1.webp</picture>
-<picture>https://napominanie-shop.ru/img/p/4755-2.webp</picture>
-<picture>https://napominanie-shop.ru/img/p/4755-3.webp</picture>
+<offer id="4770" available="true">
+<name>Стелла-календарь Рамадан</name>
+<url>https://napominanie-shop.ru/tovar/4770.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4770.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4770-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4770-1.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
-<description>Чтобы аллах полюбил тебя Лейла Хамдан Любовь к Всевышнему - жизнь сердца и высшая цель поклонения Как часто мы изнемогаем в погоне за признанием людей, забывая о цели, выше которой нет ничего? Книга Лейлы Хамдан - собрание размышлений и писем, рождённых из стремления вернуть сердце к Аллаху Она написана для тех, кто устал от мирской суеты и хочет, чтобы поклонение перестало быть привычкой и вновь обрело дух На страницах книги вы найдёте Истинную природу любви к Всевышнему как основу веры Признаки искренности, плоды любви в делах и стойкость в испытаниях 17 признаков того, что Аллах полюбил Своего раба - от мягкости нрава до благого конца Опираясь на Коран, Сунну и труды учёных, автор говорит просто о важном, и тепло и вдохновляюще о необходимом для души Это книга не о земной любви, а о той, которой мы надеемся удостоиться на небесах «О Ал Цена: 1 050 ₽</description>
+<description>Стелла-календарь Рамадан Цена: 1 350 ₽</description>
+</offer>
+<offer id="4760" available="true">
+<name>Гирлянда бол 3м 10ламп в коробке</name>
+<url>https://napominanie-shop.ru/tovar/4760.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4760.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4760-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4760-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4760-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4760-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Гирлянда бол 3м 10ламп в коробке Цена: 850 ₽</description>
 </offer>
 <offer id="4749" available="true">
 <name>⌚ Часы SKMEI — акция: любые модели по 2 000 ₽</name>
