@@ -91,9 +91,12 @@ def _github(task, photo, item_names):
             "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
-                data = json.load(r)
-            out = json.loads(data["choices"][0]["message"]["content"])
-            return _check(out, item_names)
+                raw = r.read()
+            LAST_ERROR[0] = f"{model}: ответ {raw[:300].decode(errors='replace')}"
+            data = json.loads(raw)
+            txt = data["choices"][0]["message"]["content"].strip()
+            txt = txt[txt.find("{"):txt.rfind("}") + 1]     # на случай ```json … ```
+            return _check(json.loads(txt), item_names)
         except urllib.error.HTTPError as e:
             LAST_ERROR[0] = f"{model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
             print("ИИ (GitHub Models):", LAST_ERROR[0])
