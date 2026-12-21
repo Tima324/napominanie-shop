@@ -37,7 +37,7 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
           FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}         # бесплатный ИИ Gemini (необязательно)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY2 || secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}         # бесплатный ИИ Gemini (необязательно)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # платный ИИ Claude (необязательно)
           RUN_SECONDS: "420"
           GH_TOKEN: ${{ github.token }}
