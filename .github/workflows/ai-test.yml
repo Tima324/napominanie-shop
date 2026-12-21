@@ -8,6 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/ai_probe.py; python3 scripts/ai_test.py
+      - name: probe
         env:
           GH_MODELS_TOKEN: ${{ github.token }}
+        run: |
+          r=$(curl -sS -i https://models.github.ai/catalog/models -H "Authorization: Bearer $GH_MODELS_TOKEN" | head -c 400 | tr '\r\n' '  ')
+          echo "::notice::catalog: $r"
+          r=$(curl -sS -i -X POST https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $GH_MODELS_TOKEN" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" \
+            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Say hi"}]}' | head -c 700 | tr '\r\n' '  ')
+          echo "::notice::chat: $r"
+          echo "::notice::proxy: ${HTTPS_PROXY:-none} ${https_proxy:-none}"
