@@ -1,0 +1,43 @@
+name: Ежедневное напоминание (картинка + пояснение)
+
+on:
+  schedule:
+    - cron: "7 5 * * *"      # каждый день в 08:07 по Москве
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Куда отправить: owner — только мне на проверку, channel — в канал @napominanie444"
+        default: owner
+        type: choice
+        options: [owner, channel]
+      card:
+        description: "Номер карточки (пусто — по дате)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # из состояния основного бота берём только ваш чат (чтобы прислать вам на проверку)
+      - name: Загрузить состояние бота
+        uses: actions/cache/restore@v4
+        with:
+          path: bot/state.json
+          key: bot-state-daily-${{ github.run_id }}
+          restore-keys: bot-state-
+
+      - run: pip install --quiet pillow
+
+      - name: Отправить карточку
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          # по расписанию: пока «owner» (вам на проверку). Чтобы слать в канал — заменить на channel
+          TARGET: ${{ inputs.target || 'owner' }}
+          CARD_INDEX: ${{ inputs.card }}
+        run: python3 bot/daily/post.py
