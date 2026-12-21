@@ -104,7 +104,7 @@ def _github(task, photo, item_names):
                 continue
             return None
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
-            LAST_ERROR[0] = f"{model}: {e}"
+            LAST_ERROR[0] = f"{LAST_ERROR[0]} | {e}"
             print("ИИ (GitHub Models):", LAST_ERROR[0])
             return None
     return None
