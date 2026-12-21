@@ -8,6 +8,7 @@
 """
 import base64
 import json
+import re
 import os
 import urllib.error
 import urllib.request
@@ -63,9 +64,20 @@ def enabled():
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GEMINI_API_KEY"))
 
 
+_GEN = {"Хадиджа": "Хадиджи", "Аиша": "Аиши", "Фатима": "Фатимы", "Марьям": "Марьям", "Сумайя": "Сумайи"}
+
+
+def _decline(t):
+    # «о жизни Хадиджа» → «о жизни Хадиджи» (ИИ иногда не склоняет имена)
+    return re.sub(r"(жизни|истории|биографии|судьбы|детства|рода|семьи) (" + "|".join(_GEN) + r")\b",
+                  lambda m: m.group(1) + " " + _GEN[m.group(2)], t)
+
+
 def _check(out, item_names):
     if not isinstance(out, dict) or not str(out.get("title", "")).strip():
         return None
+    if isinstance(out.get("lines"), list):
+        out["lines"] = [_decline(str(l)) for l in out["lines"]]
     for k, v in (("lines", []), ("items", []), ("fixes", []), ("mismatch", "")):
         if not isinstance(out.get(k), type(v)):
             out[k] = v
