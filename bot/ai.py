@@ -92,7 +92,7 @@ def _gemini(task, photo, item_names):
                                      "required": ["title", "lines", "items", "mismatch", "fixes"]}}}
     req = urllib.request.Request(GEMINI_URL.format(GEMINI_MODEL), data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json",
-                                          "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+                                          "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip().strip("\"'")})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
             data = json.load(r)
@@ -100,7 +100,7 @@ def _gemini(task, photo, item_names):
         return _check(json.loads(txt[txt.find("{"):txt.rfind("}") + 1]), item_names)
     except urllib.error.HTTPError as e:
         LAST_ERROR[0] = f"HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
-    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
+    except (OSError, KeyError, IndexError, ValueError) as e:
         LAST_ERROR[0] = repr(e)
     print("ИИ (Gemini):", LAST_ERROR[0])
     return None
