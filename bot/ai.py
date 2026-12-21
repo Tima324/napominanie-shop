@@ -108,7 +108,7 @@ def _gemini(task, photo, item_names):
                                      headers={"Content-Type": "application/json",
                                               "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip().strip("\"'")})
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.load(r)
             txt = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
             return _check(json.loads(txt[txt.find("{"):txt.rfind("}") + 1]), item_names)
@@ -118,7 +118,11 @@ def _gemini(task, photo, item_names):
                 print("ИИ (Gemini):", LAST_ERROR[0][:200])
                 continue
             break
-        except (OSError, KeyError, IndexError, ValueError) as e:
+        except OSError as e:  # таймаут/сеть — пробуем следующую модель
+            LAST_ERROR[0] = f"{model}: {e!r}"
+            print("ИИ (Gemini):", LAST_ERROR[0][:200])
+            continue
+        except (KeyError, IndexError, ValueError) as e:
             LAST_ERROR[0] = f"{model}: {e!r}"
             break
     print("ИИ (Gemini):", LAST_ERROR[0])
