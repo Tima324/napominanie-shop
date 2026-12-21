@@ -1,11 +1,16 @@
-"""Оформление постов поставщиков с помощью Claude (ИИ от Anthropic).
+"""Оформление постов поставщиков с помощью ИИ.
 
-Работает, только если в секретах репозитория есть ANTHROPIC_API_KEY. Без ключа (или при любой
-ошибке) бот оформляет посты как раньше — правилами. Цены ИИ не трогает: их считает бот.
+1) Бесплатно: GitHub Models (модели OpenAI GPT) — работает прямо в GitHub Actions по встроенному
+   GITHUB_TOKEN (в bot.yml нужно permissions: models: read). Есть дневной лимит запросов.
+2) Если в секретах есть ANTHROPIC_API_KEY — платно, через Claude.
+При любой ошибке или исчерпанном лимите бот оформляет посты как раньше — правилами.
+Цены ИИ не трогает: их считает бот.
 """
 import base64
 import json
 import os
+import urllib.error
+import urllib.request
 
 MODEL = "claude-opus-5-5"
 
@@ -48,8 +53,58 @@ SCHEMA = {
 _client = None
 
 
+GH_URL = "https://models.github.ai/inference/chat/completions"
+GH_MODELS = ["openai/gpt-4.1", "openai/gpt-4.1-mini"]   # вторая — если у первой кончился дневной лимит
+LAST_ERROR = [""]
+
+
 def enabled():
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GH_MODELS_TOKEN"))
+
+
+def _check(out, item_names):
+    if not isinstance(out, dict) or not str(out.get("title", "")).strip():
+        return None
+    for k, v in (("lines", []), ("items", []), ("fixes", []), ("mismatch", "")):
+        if not isinstance(out.get(k), type(v)):
+            out[k] = v
+    if item_names and len(out["items"]) != len(item_names):
+        out["items"] = []
+    return out
+
+
+def _github(task, photo, item_names):
+    """Бесплатный вызов GitHub Models (OpenAI-совместимый API)."""
+    content = [{"type": "text", "text": task}]
+    mt = _media_type(photo) if photo and len(photo) < 3_000_000 else None
+    if mt:
+        content.append({"type": "image_url", "image_url": {
+            "url": f"data:{mt};base64," + base64.standard_b64encode(photo).decode(), "detail": "low"}})
+    for model in GH_MODELS:
+        body = {"model": model, "temperature": 0.3,
+                "messages": [{"role": "system", "content": SYSTEM + "\nОтветь только JSON с полями: title (строка), "
+                              "lines (массив строк), items (массив строк), mismatch (строка), fixes (массив строк)."},
+                             {"role": "user", "content": content}],
+                "response_format": {"type": "json_object"}}
+        req = urllib.request.Request(GH_URL, data=json.dumps(body).encode(), method="POST", headers={
+            "Authorization": "Bearer " + os.environ["GH_MODELS_TOKEN"], "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = json.load(r)
+            out = json.loads(data["choices"][0]["message"]["content"])
+            return _check(out, item_names)
+        except urllib.error.HTTPError as e:
+            LAST_ERROR[0] = f"{model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+            print("ИИ (GitHub Models):", LAST_ERROR[0])
+            if e.code in (429, 413, 400) and model != GH_MODELS[-1]:
+                continue
+            return None
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
+            LAST_ERROR[0] = f"{model}: {e}"
+            print("ИИ (GitHub Models):", LAST_ERROR[0])
+            return None
+    return None
 
 
 def _media_type(data):
@@ -67,6 +122,12 @@ def format_post(text, item_names=None, photo=None):
     global _client
     if not enabled():
         return None
+    task = "Текст поставщика:\n<<<\n" + text.strip() + "\n>>>"
+    if item_names:
+        task += "\n\nТовары из поста (по порядку, верни для них items):\n" + "\n".join(
+            f"{i}. {n}" for i, n in enumerate(item_names, 1))
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return _github(task, photo, item_names)
     import anthropic
     if _client is None:
         _client = anthropic.Anthropic(timeout=90, max_retries=2)
@@ -75,10 +136,6 @@ def format_post(text, item_names=None, photo=None):
     if mt:
         content.append({"type": "image", "source": {"type": "base64", "media_type": mt,
                                                     "data": base64.standard_b64encode(photo).decode()}})
-    task = "Текст поставщика:\n<<<\n" + text.strip() + "\n>>>"
-    if item_names:
-        task += "\n\nТовары из поста (по порядку, верни для них items):\n" + "\n".join(
-            f"{i}. {n}" for i, n in enumerate(item_names, 1))
     content.append({"type": "text", "text": task})
     try:
         r = _client.beta.messages.create(
@@ -107,11 +164,6 @@ def format_post(text, item_names=None, photo=None):
         return None
     raw = next((b.text for b in r.content if b.type == "text"), "")
     try:
-        out = json.loads(raw)
+        return _check(json.loads(raw), item_names)
     except json.JSONDecodeError:
         return None
-    if not out.get("title", "").strip():
-        return None
-    if item_names and len(out.get("items") or []) != len(item_names):
-        out["items"] = []
-    return out

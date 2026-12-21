@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: write              # чтобы после публикации сразу обновить сайт
+  models: read                # бесплатный ИИ GitHub Models для оформления постов
 
 concurrency:
   group: shop-bot
@@ -37,7 +38,8 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
           FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # ИИ-оформление постов (необязательно)
+          GH_MODELS_TOKEN: ${{ github.token }}                  # бесплатный ИИ (GitHub Models)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # платный ИИ Claude (необязательно)
           RUN_SECONDS: "420"
           GH_TOKEN: ${{ github.token }}
         run: python3 bot/bot.py
