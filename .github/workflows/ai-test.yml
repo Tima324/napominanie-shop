@@ -1,21 +1,14 @@
 name: Проверка ИИ-оформления
-on: workflow_dispatch
+on: workflow_dispatch      # запуск вручную: Actions → «Проверка ИИ-оформления» → Run workflow
 permissions:
   contents: read
-  models: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: probe
+      - run: pip install --quiet anthropic
+      - run: python3 scripts/ai_test.py
         env:
-          GH_MODELS_TOKEN: ${{ github.token }}
-        run: |
-          r=$(curl -sS -i https://models.github.ai/catalog/models -H "Authorization: Bearer $GH_MODELS_TOKEN" | head -c 400 | tr '\r\n' '  ')
-          echo "::notice::catalog: $r"
-          r=$(curl -sS -i -X POST https://models.github.ai/inference/chat/completions \
-            -H "Authorization: Bearer $GH_MODELS_TOKEN" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" \
-            -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Say hi"}]}' | head -c 700 | tr '\r\n' '  ')
-          echo "::notice::chat: $r"
-          echo "::notice::proxy: ${HTTPS_PROXY:-none} ${https_proxy:-none}"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

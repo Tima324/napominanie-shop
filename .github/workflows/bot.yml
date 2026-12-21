@@ -8,7 +8,6 @@ on:
 permissions:
   contents: read
   actions: write              # чтобы после публикации сразу обновить сайт
-  models: read                # бесплатный ИИ GitHub Models для оформления постов
 
 concurrency:
   group: shop-bot
@@ -38,7 +37,7 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
           FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
-          GH_MODELS_TOKEN: ${{ github.token }}                  # бесплатный ИИ (GitHub Models)
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}         # бесплатный ИИ Gemini (необязательно)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # платный ИИ Claude (необязательно)
           RUN_SECONDS: "420"
           GH_TOKEN: ${{ github.token }}

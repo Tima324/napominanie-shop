@@ -10,3 +10,5 @@ for t, items, ph in ((T1, None, None), (T2, ["Почему нас постига
     r = ai.format_post(t, items, ph)
     msg = json.dumps(r, ensure_ascii=False) if r else "ОШИБКА: " + ai.LAST_ERROR[0]
     print("::notice::" + msg.replace("\n", " "))
+if not ai.enabled():
+    print("::warning::Нет ключа GEMINI_API_KEY (или ANTHROPIC_API_KEY) в секретах репозитория")
