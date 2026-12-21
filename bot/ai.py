@@ -53,7 +53,7 @@ SCHEMA = {
 _client = None
 
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # по очереди: если нет доступа/кончился лимит
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 LAST_ERROR = [""]
 
@@ -102,18 +102,24 @@ def _gemini(task, photo, item_names):
                                                     "mismatch": {"type": "STRING"},
                                                     "fixes": {"type": "ARRAY", "items": {"type": "STRING"}}},
                                      "required": ["title", "lines", "items", "mismatch", "fixes"]}}}
-    req = urllib.request.Request(GEMINI_URL.format(GEMINI_MODEL), data=json.dumps(body).encode(), method="POST",
-                                 headers={"Content-Type": "application/json",
-                                          "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip().strip("\"'")})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.load(r)
-        txt = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-        return _check(json.loads(txt[txt.find("{"):txt.rfind("}") + 1]), item_names)
-    except urllib.error.HTTPError as e:
-        LAST_ERROR[0] = f"HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
-    except (OSError, KeyError, IndexError, ValueError) as e:
-        LAST_ERROR[0] = repr(e)
+    for model in GEMINI_MODELS:
+        req = urllib.request.Request(GEMINI_URL.format(model), data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json",
+                                              "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip().strip("\"'")})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = json.load(r)
+            txt = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+            return _check(json.loads(txt[txt.find("{"):txt.rfind("}") + 1]), item_names)
+        except urllib.error.HTTPError as e:
+            LAST_ERROR[0] = f"{model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}"
+            if e.code in (404, 429, 500, 503):
+                print("ИИ (Gemini):", LAST_ERROR[0][:200])
+                continue
+            break
+        except (OSError, KeyError, IndexError, ValueError) as e:
+            LAST_ERROR[0] = f"{model}: {e!r}"
+            break
     print("ИИ (Gemini):", LAST_ERROR[0])
     return None
 
