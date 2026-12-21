@@ -29,14 +29,15 @@ jobs:
           key: bot-state-${{ github.run_id }}
           restore-keys: bot-state-
 
-      - name: Установить Pillow и OpenCV (сравнение фото, удаление логотипов)
-        run: pip install --quiet pillow opencv-python-headless pymorphy3
+      - name: Установить библиотеки (фото, логотипы, словарь, ИИ)
+        run: pip install --quiet pillow opencv-python-headless pymorphy3 anthropic
 
       - name: Запустить бота
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
           FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # ИИ-оформление постов (необязательно)
           RUN_SECONDS: "420"
           GH_TOKEN: ${{ github.token }}
         run: python3 bot/bot.py

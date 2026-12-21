@@ -160,7 +160,7 @@ PRICE_BITS = re.compile(r"(?:💰|цена|опт\w*|роз(?:н\w*|\.)?)\s*:?\s
 JUNK_LINE = re.compile(
     r"whats\s?app|ватсап|вотсап|телеграм|telegram|по всем вопросам|обращайтесь|пишите|для заказа|"
     r"оформля|оптом|минимал|wildberries|ozon|instagram|доставк|отправк|репост|подпис|акция|"
-    r"sold out|наличии ограничен|скидк|^\s*(новинка|новинки|новое поступление|поступление|снова в наличии|"
+    r"sold out|дилер|в большом количестве|не упустите|дорогие клиенты|наличии ограничен|скидк|^\s*(новинка|новинки|новое поступление|поступление|снова в наличии|"
     r"в наличии|у нас новинка)[\s!.,]*$", re.I)
 
 
@@ -225,8 +225,7 @@ def clean_text(text):
         if len(re.sub(r"[^A-Za-zА-Яа-яЁё0-9]", "", l)) < 2:
             continue
         l = re.sub(r"^([А-Яа-яЁёA-Za-z ]{2,20}):\s*(\S)", r"\1: \2", l)
-        if l.isupper() and len(l) > 3:
-            l = l[0] + l[1:].lower()
+        l = sentence_case(l)          # КАПС → обычный регистр, имена и «Названия» с заглавной
         out.append(l)
     out = [l[0].upper() + l[1:] for l in out]
     body = "\n".join(out)
@@ -424,8 +423,15 @@ def caption(d):
     t = d["text"].strip()
     if d.get("items"):
         lines = [f"{it['n']}: {fmt(it['price'])}" for it in d["items"]]
-        return (t + "\n\n" if t else "") + "\n".join(lines)
-    return (t + "\n" if t else "") + (f"Цена: {fmt(d['price'])}" if d.get("price") else "")
+        return ltr((t + "\n\n" if t else "") + "\n".join(lines))
+    sep = "\n\n" if d.get("ai") and "\n" in t else "\n"
+    return ltr((t + sep if t else "") + (f"Цена: {fmt(d['price'])}" if d.get("price") else ""))
+
+
+def ltr(s):
+    """После арабских знаков (ﷺ, «Аллах» вязью) ставим невидимую метку письма слева направо,
+    иначе Telegram переворачивает соседние «: 830 ₽»."""
+    return re.sub(r"([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)(?!\u200e)", "\\1\u200e", s)
 
 
 # ---------- состояние ----------
@@ -508,6 +514,10 @@ def control_text(d):
     if d.get("cost"):
         info.append(f"вы берёте за {fmt(d['cost'])}")
     wm = f"🧽 С фото убран логотип поставщика ({d['wm']} шт.)\n" if d.get("wm") else ""
+    if d.get("ai"):
+        wm += "🤖 Текст оформил ИИ" + (": " + e("; ".join(d["ai_fixes"])) if d.get("ai_fixes") else "") + "\n"
+    if d.get("ai_warn"):
+        wm += f"⚠️ <b>ИИ: фото и текст не совпадают?</b> {e(d['ai_warn'])}\n"
     head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n" + wm
     if d.get("items"):
         head = f"🆕 <b>Товар №{d['id']}</b> — {src}\n{wm}<b>В посте {len(d['items'])} товаров</b>, цена на каждый:\n"
@@ -616,11 +626,46 @@ def new_draft(st, text, photos, src=None, hashes=None, dup=None):
             it["price"] = item_price(it)
         d["items"] = items
         d["price"] = min(it["price"] for it in items)
+    ai_polish(d, text, photos)
     if src:
         mark_done(st, src)
     st["drafts"][did] = d
     send_draft(st, d)
     return d
+
+
+def first_photo(photos):
+    ph = (photos or [None])[0]
+    if not ph:
+        return None
+    if ph.get("url"):
+        return IMG_CACHE.get(ph["url"]) or safe(fetch, ph["url"], True)
+    return ph.get("file_id") and tg_file(ph["file_id"])
+
+
+def ai_polish(d, text, photos):
+    """ИИ оформляет пост: название, описание для покупателя, исправленные названия товаров."""
+    try:
+        import ai
+        if not ai.enabled():
+            return
+        r = ai.format_post(text, [it["n"] for it in d.get("items") or []], first_photo(photos))
+    except Exception as e:  # noqa: BLE001 — без ИИ просто оформим правилами
+        print("ИИ недоступен:", e)
+        return
+    if not r:
+        return
+    lines = [l.strip() for l in r["lines"] if l.strip()]
+    if d.get("items"):
+        lines = lines[:2]
+        for it, n in zip(d["items"], r["items"]):
+            if n.strip():
+                it["n"] = n.strip()
+    d["text"] = "\n".join([r["title"].strip()] + lines)
+    d["ai"] = 1
+    d["ai_fixes"] = [x for x in r["fixes"] if x.strip()][:3]
+    d["ai_warn"] = r["mismatch"].strip()
+    d["sim"] = [{"title": p["title"], "price": p["price"]} for p in similar_titles(first_line(d["text"]))]
 
 
 # ---------- отзывы ----------
@@ -2048,15 +2093,15 @@ def main_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML", disable_web_page_preview=True,
              text="🧾 Убрал из постов оптовую цену поставщика, поставил вашу цену по формуле:\n" + "\n".join(done)
                   + "\n\nЕсли хотите другую цену — отредактируйте пост в канале, сайт обновится сам.")
-    if not st.get("fix_4773_done"):          # один раз: исправить названия книг в посте 4773
-        st["fix_4773_done"] = True
+    if st.get("fix_4773_done") != 2:          # один раз: исправить названия книг в посте 4773
+        st["fix_4773_done"] = 2
         d = {"text": "", "items": [{"n": n, "price": p} for n, p in FIX_4773]}
         r = safe(api, "editMessageCaption", chat_id=CHANNEL, message_id=4773,
                  caption=caption_html(d), parse_mode="HTML")
         trigger_site_update()
         safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
              text=("✅" if r else "⚠️ Не вышло:") + " исправил названия книг в посте "
-                  f"t.me/{CHANNEL.lstrip('@')}/4773 и добавил пропавшую «12 прав…» (600 ₽).")
+                  f"t.me/{CHANNEL.lstrip('@')}/4773 (цена у «Детям о Пророке Мухаммаде ﷺ» больше не переворачивается).")
     if not st.get("skmei_draft_sent") and st.get("owner"):   # один раз: акция на часы SKMEI (фото от владельца)
         st["skmei_draft_sent"] = True
         photos = []

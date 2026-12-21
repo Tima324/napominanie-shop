@@ -77,6 +77,7 @@ def sentence_case(s):
     s = re.sub(r"[А-Яа-яЁё]+", lambda m: m.group(0).lower() if caps or m.group(0).isupper()
                else m.group(0), s)
     s = _proper(s)
+    s = re.sub(r"«([а-яё])", lambda m: "«" + m.group(1).upper(), s)   # «мать верующих…» → «Мать верующих…»
     i = next((k for k, c in enumerate(s) if c.isalnum()), None)   # «12 прав…» — цифру не трогаем
     return s if i is None else s[:i] + s[i].upper() + s[i + 1:]
 
