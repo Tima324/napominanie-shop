@@ -2130,6 +2130,16 @@ def main_tick(st):
                 open(os.path.join(ROOT, "img/posts/sufyan.html"), encoding="utf-8") as c:
             safe(api, "sendPhoto", files={"photo": f.read()}, chat_id=st["owner"],
                  parse_mode="HTML", caption=c.read().strip())
+    if not st.get("sufyan_published") and st.get("owner"):  # один раз: владелец одобрил — публикуем в основной канал
+        st["sufyan_published"] = True
+        with open(os.path.join(ROOT, "img/posts/sufyan_post2.jpg"), "rb") as f, \
+                open(os.path.join(ROOT, "img/posts/sufyan.html"), encoding="utf-8") as c:
+            m = safe(api, "sendPhoto", files={"photo": f.read()}, chat_id=MAIN_CHANNEL,
+                     parse_mode="HTML", caption=c.read().strip())
+        link = f"t.me/{MAIN_CHANNEL.lstrip('@')}/{m['message_id']}" if isinstance(m, dict) and m.get("message_id") else None
+        safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+             text=f"✅ Пост о Суфьяне ибн Уяйне опубликован: {link}" if link
+             else "⚠️ Не получилось опубликовать пост о Суфьяне в канал — проверьте права бота в канале.")
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
