@@ -2124,6 +2124,12 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("sufyan_post_sent") and st.get("owner"):  # один раз: пост-история о Суфьяне ибн Уяйне
+        st["sufyan_post_sent"] = True
+        with open(os.path.join(ROOT, "img/posts/sufyan_post.jpg"), "rb") as f, \
+                open(os.path.join(ROOT, "img/posts/sufyan.html"), encoding="utf-8") as c:
+            safe(api, "sendPhoto", files={"photo": f.read()}, chat_id=st["owner"],
+                 parse_mode="HTML", caption=c.read().strip())
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
