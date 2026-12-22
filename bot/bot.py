@@ -2536,6 +2536,25 @@ def handle_callback(st, cq):
         except Exception as e:  # noqa: BLE001
             safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
         return
+    if cq.get("data") in ("dc:pub", "dc:no"):   # ежедневная карточка (bot/daily/post.py)
+        msg = cq.get("message") or {}
+        safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=msg.get("message_id"),
+             reply_markup={"inline_keyboard": []})
+        if cq["data"] == "dc:no":
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Хорошо, не публикую")
+            return
+        r = safe(api, "copyMessage", chat_id=MAIN_CHANNEL, from_chat_id=st["owner"], message_id=msg.get("message_id"))
+        if r and r.get("message_id"):
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="✅ Опубликовано")
+            safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+                 reply_parameters={"message_id": msg.get("message_id"), "allow_sending_without_reply": True},
+                 text=f"✅ Опубликовано: t.me/{MAIN_CHANNEL.lstrip('@')}/{r['message_id']}")
+        else:
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="⚠️ Не получилось, попробуйте ещё раз")
+            safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=msg.get("message_id"),
+                 reply_markup={"inline_keyboard": [[{"text": "🚀 Опубликовать в канал", "callback_data": "dc:pub"},
+                                                    {"text": "❌ Не надо", "callback_data": "dc:no"}]]})
+        return
     if cq.get("data") == "vkfix":
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Исправляю цены в VK…")
         msg = cq.get("message") or {}

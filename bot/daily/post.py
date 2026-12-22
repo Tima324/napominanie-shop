@@ -32,10 +32,13 @@ _m = re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)
 TOKEN = _m.group(0) if _m else _raw
 
 
-def send_photo(chat_id, photo, caption):
+def send_photo(chat_id, photo, caption, kb=None):
     b = uuid.uuid4().hex
     parts = []
-    for k, v in (("chat_id", str(chat_id)), ("caption", caption), ("parse_mode", "HTML")):
+    fields = [("chat_id", str(chat_id)), ("caption", caption), ("parse_mode", "HTML")]
+    if kb:
+        fields.append(("reply_markup", json.dumps(kb, ensure_ascii=False)))
+    for k, v in fields:
         parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode())
     parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"card.jpg\"\r\n"
                  f"Content-Type: image/jpeg\r\n\r\n".encode() + photo + b"\r\n")
@@ -79,7 +82,11 @@ def main():
             chat = None
         if not chat:
             sys.exit("Не знаю ваш чат: напишите боту /start и запустите ещё раз.")
-    send_photo(chat, render(c, seed=i * 5 + 5), caption(c))
+    # владельцу — с кнопками: бот (bot.py) по нажатию копирует это сообщение в канал
+    kb = None if target == "channel" else {"inline_keyboard": [[
+        {"text": "🚀 Опубликовать в канал", "callback_data": "dc:pub"},
+        {"text": "❌ Не надо", "callback_data": "dc:no"}]]}
+    send_photo(chat, render(c, seed=i * 5 + 5), caption(c), kb)
     print(f"Отправлена карточка №{i + 1} «{c['head']}» → {target}")
 
 
