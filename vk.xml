@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T16:11+03:00">
+<yml_catalog date="2026-12-23T16:18+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,42 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4784" available="true">
+<name>Поднос с крышкой 28х13см W</name>
+<url>https://napominanie-shop.ru/tovar/4784.html</url>
+<price>2100</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4784-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4784-1.jpg</picture>
+<description>Поднос с крышкой 28х13см W
+Цена: 2 100 ₽</description>
+</offer>
+<offer id="4782" available="true">
+<name>Поднос с крышкой мини</name>
+<url>https://napominanie-shop.ru/tovar/4782.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4782-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4782-1.jpg</picture>
+<description>🗂 Поднос с крышкой мини
+📐 Размер: 9х9 см
+✨ Удобный и красивый аксессуар для дома
+
+Цена: 1 500 ₽</description>
+</offer>
+<offer id="4781" available="true">
+<name>Набор посуды «Серебро пальма»</name>
+<url>https://napominanie-shop.ru/tovar/4781.html</url>
+<price>1950</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4781-0.jpg</picture>
+<description>🍽 Набор посуды «Серебро пальма»
+✨ В комплект входит 6 чашек
+📏 Размер: 27х18х24 см
+Прекрасное украшение для вашего стола
+
+Цена: 1 950 ₽</description>
+</offer>
 <offer id="4780" available="true">
 <name>Набор посуды: кувшин с чашами</name>
 <url>https://napominanie-shop.ru/tovar/4780.html</url>
