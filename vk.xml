@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23T08:56+03:00">
+<yml_catalog date="2026-12-23T15:56+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,18 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4776" available="true">
+<name>Конфетница с крышкой</name>
+<url>https://napominanie-shop.ru/tovar/4776.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4776-0.jpg</picture>
+<description>🍬 Конфетница с крышкой
+Красивое украшение для вашего стола
+Прекрасно подойдет для сладостей
+
+Цена: 1 200 ₽</description>
+</offer>
 <offer id="4775" available="true">
 <name>Мини-горка</name>
 <url>https://napominanie-shop.ru/tovar/4775.html</url>
