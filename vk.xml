@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-24T15:52+03:00">
+<yml_catalog date="2026-12-24T20:47+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,32 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4802" available="true">
+<name>Портативная колонка в ретро-стиле</name>
+<url>https://napominanie-shop.ru/tovar/4802.html</url>
+<price>2100</price><currencyId>RUR</currencyId>
+<categoryId>9</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4802-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4802-1.jpg</picture>
+<description>📻 Портативная колонка в ретро-стиле
+✨ Эстетичный дизайн в популярном стиле Pinterest
+👜 Оснащена удобной ручкой-ремешком для переноски
+🌿 Отлично дополнит ваш интерьер и порадует близких
+
+Цена: 2 100 ₽</description>
+</offer>
+<offer id="4801" available="true">
+<name>⏰ Будильник</name>
+<url>https://napominanie-shop.ru/tovar/4801.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>4</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4801-0.jpg</picture>
+<description>⏰ Будильник
+🎨 Цвета: черный, белый, розовый
+⏰ Полезное и красивое дополнение для вашего интерьера
+
+Цена: 1 500 ₽</description>
+</offer>
 <offer id="4799" available="true">
 <name>Металлическая горка</name>
 <url>https://napominanie-shop.ru/tovar/4799.html</url>
