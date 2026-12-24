@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-24T13:15+03:00">
+<yml_catalog date="2026-12-24T15:52+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,138 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4799" available="true">
+<name>Металлическая горка</name>
+<url>https://napominanie-shop.ru/tovar/4799.html</url>
+<price>1500</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4799.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4799-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4799-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>✨ Металлическая горка 🛠 Материал: металл 📏 Размер: 20×25×50 см ✨ Красивое и изысканное украшение для праздничной сервировки Цена: 1 500 ₽</description>
+</offer>
+<offer id="4798" available="true">
+<name>Набор из 3 чаш с пальмой</name>
+<url>https://napominanie-shop.ru/tovar/4798.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4798.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4798-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌴 Набор из 3 чаш с пальмой ✨ Размеры: 23 см, 23 см, 28 см 🌿 Красивое украшение для вашего стола Цена: 1 350 ₽</description>
+</offer>
+<offer id="4797" available="true">
+<name>Сувенир «Луна на ножке»</name>
+<url>https://napominanie-shop.ru/tovar/4797.html</url>
+<price>990</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4797.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4797-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Сувенир «Луна на ножке» 📏 Размер: 14 × 5 × 27 см ✨ Изящное золотистое украшение с силуэтом мечети и полумесяцем 💫 Создаст тёплую и уютную атмосферу в вашем доме Цена: 990 ₽</description>
+</offer>
+<offer id="4796" available="true">
+<name>Бахурница «Луна и звезда»</name>
+<url>https://napominanie-shop.ru/tovar/4796.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>5</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4796.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4796-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Бахурница «Луна и звезда» 📏 Размер: 16 см ✨ Красивый дизайн с прорезями в виде полумесяца и звёзд 🪔 Наполнит ваш дом приятным ароматом и создаст атмосферам уюта Цена: 850 ₽</description>
+</offer>
+<offer id="4795" available="true">
+<name>Посуда люкс</name>
+<url>https://napominanie-shop.ru/tovar/4795.html</url>
+<price>2250</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4795.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4795-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🍽️ Посуда люкс 📏 Размер: 26×26×8 см ✨ Изящный элемент для сервировки вашего стола Цена: 2 250 ₽</description>
+</offer>
+<offer id="4794" available="true">
+<name>Чаша на светильнике с луной</name>
+<url>https://napominanie-shop.ru/tovar/4794.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4794.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4794-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Чаша на светильнике с луной ✨ Красивый светильник с чашей сверху 🕯 Прекрасное дополнение для домашнего уюта Цена: 1 650 ₽</description>
+</offer>
+<offer id="4793" available="true">
+<name>Чаша на светильнике с луной W-103</name>
+<url>https://napominanie-shop.ru/tovar/4793.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4793.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4793-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Чаша на светильнике с луной W-103 ✨ Декоративный светильник с прозрачной чашей-подставкой и фигурой полумесяца 🤍 Ажурные узоры создают мягкое и уютное свечение 🌙 Прекрасное украшение для интерьера Цена: 1 650 ₽</description>
+</offer>
+<offer id="4791" available="true">
+<name>Поднос с крышкой</name>
+<url>https://napominanie-shop.ru/tovar/4791.html</url>
+<price>2400</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4791.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4791-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4791-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🍽 Поднос с крышкой 📐 Размер: 22х22х22 см ✨ Удобный и красивый аксессуар для подачи угощений Прекрасно подойдет для праздничного стола Цена: 2 400 ₽</description>
+</offer>
+<offer id="4790" available="true">
+<name>Сахарница с пальмой</name>
+<url>https://napominanie-shop.ru/tovar/4790.html</url>
+<price>1300</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4790.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4790-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🫖 Сахарница с пальмой Красивое и изящное дополнение для вашего стола. Пусть чаепитие приносит вам радость! Цена: 1 300 ₽</description>
+</offer>
+<offer id="4789" available="true">
+<name>Поднос с пальмой</name>
+<url>https://napominanie-shop.ru/tovar/4789.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4789.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4789-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌴 Поднос с пальмой ✨ Изысканный и красивый аксессуар для вашего дома 💫 Прекрасно подойдет для сервировки или подарка Цена: 600 ₽</description>
+</offer>
+<offer id="4788" available="true">
+<name>Конфетница «Звезда» с ручкой</name>
+<url>https://napominanie-shop.ru/tovar/4788.html</url>
+<price>510</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4788.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4788-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>✨ Конфетница «Звезда» с ручкой ⭐ Красивая конфетница в форме звезды с удобной ручкой ✨ Отлично подойдёт для сладостей, фиников и орехов 🌙 Изящное украшение для вашего праздничного стола Цена: 510 ₽</description>
+</offer>
+<offer id="4787" available="true">
+<name>Поднос с крышкой</name>
+<url>https://napominanie-shop.ru/tovar/4787.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4787.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4787-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>✨ Поднос с крышкой 📏 Размер: 28×13×12 см ✨ Изящный поднос с прозрачной крышкой Прекрасно подойдет для сервировки стола и украшения интерьера Цена: 1 650 ₽</description>
+</offer>
+<offer id="4786" available="true">
+<name>Лукумница с крышкой и полумесяцем</name>
+<url>https://napominanie-shop.ru/tovar/4786.html</url>
+<price>1150</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4786.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4786-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Лукумница с крышкой и полумесяцем 📏 Размер: 28 × 29,5 × 22,5 см ✨ Красивая лукумница с прозрачной крышкой-куполом 🌙 Украшена подставкой с декоративным полумесяцем и звездой 🍬 Прекрасное дополнение к праздничному столу Цена: 1 150 ₽</description>
+</offer>
 <offer id="4784" available="true">
 <name>Поднос с крышкой 28х13см W</name>
 <url>https://napominanie-shop.ru/tovar/4784.html</url>
