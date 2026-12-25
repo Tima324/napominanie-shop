@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-25T13:25+03:00">
+<yml_catalog date="2026-12-25T15:21+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,73 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4811" available="true">
+<name>⌚ Часы-кольца</name>
+<url>https://napominanie-shop.ru/tovar/4811.html</url>
+<price>600</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4811-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4811-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4811-2.jpg</picture>
+<description>⌚ Часы-кольца
+✨ Элегантный аксессуар в форме клевера, украшенный стразами
+🎨 Разные цвета циферблатов в золотистом и серебристом корпусе
+🎁 Оригинальное украшение и замечательный подарок
+
+Цена: 600 ₽</description>
+</offer>
+<offer id="4808" available="true">
+<name>⌚ Часы с арабскими цифрами</name>
+<url>https://napominanie-shop.ru/tovar/4808.html</url>
+<price>680</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4808-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4808-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4808-2.jpg</picture>
+<description>⌚ Часы с арабскими цифрами
+✨ Оригинальный циферблат с арабскими цифрами.
+⚫ Чёрный корпус и браслет в лаконичном стиле.
+🎁 Прекрасный подарок для себя и близких.
+
+Цена: 680 ₽</description>
+</offer>
+<offer id="4807" available="true">
+<name>Поднос «Этно»</name>
+<url>https://napominanie-shop.ru/tovar/4807.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4807-0.jpg</picture>
+<description>🪵 Поднос «Этно»
+📐 Размер: 31х21 см
+✨ Красивый аксессуар для вашего дома
+
+Цена: 1 350 ₽</description>
+</offer>
+<offer id="4806" available="true">
+<name>Двухъярусная горка «Этно»</name>
+<url>https://napominanie-shop.ru/tovar/4806.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4806-0.jpg</picture>
+<description>🧺 Двухъярусная горка «Этно»
+🪵 Элегантная подставка в этническом стиле
+✨ 2 яруса с узорчатым дном для подачи фруктов, сладостей и закусок
+🌿 Уютное украшение для вашего праздничного и повседневного стола
+
+Цена: 2 200 ₽</description>
+</offer>
+<offer id="4805" available="true">
+<name>Декор-светильник «Рамадан»</name>
+<url>https://napominanie-shop.ru/tovar/4805.html</url>
+<price>1350</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4805-0.jpg</picture>
+<description>🌙 Декор-светильник «Рамадан»
+✨ Размер изделия: 50 х 20 х 2.5 см
+🕌 Прекрасное украшение для создания праздничной атмосферы в доме
+
+Цена: 1 350 ₽</description>
+</offer>
 <offer id="4804" available="true">
 <name>Подвесной декор с блеском</name>
 <url>https://napominanie-shop.ru/tovar/4804.html</url>
