@@ -2143,6 +2143,27 @@ def main_tick(st):
     if not st.get("rq_preview_sent") and st.get("owner"):   # один раз: серия «Рамадан» владельцу на проверку
         st["rq_preview_sent"] = True
         safe(rq_send_preview, st)
+    if not st.get("roman_watch_posted") and st.get("owner"):   # один раз: часы с римскими цифрами, 4000 ₽ — сразу в канал (по просьбе владельца)
+        st["roman_watch_posted"] = True
+        photos = []
+        for k in (1, 2):
+            key = f"local:roman/{k}"
+            with open(os.path.join(ROOT, f"img/promo/roman/{k}.jpg"), "rb") as fh:
+                IMG_CACHE[key] = fh.read()
+            photos.append({"url": key})
+        did = str(st["next"]); st["next"] += 1
+        d = {"id": did, "src": None, "v": 2, "photos": photos, "status": "new", "t": int(time.time()), "h": [],
+             "opt": None, "retail": None, "price": 4000, "sug": 4000, "why": "цена владельца", "sim": [], "dup": None,
+             "wm_checked": WM_VER, "ai": 1,
+             "text": "⌚ Женские часы с римскими цифрами\n"
+                     "✨ Квадратный корпус и стальной браслет\n"
+                     "🕰 Светлый циферблат с римскими цифрами\n"
+                     "🎨 Два цвета: золотистый и серебристый\n"
+                     "🎁 Элегантный подарок для себя и близких"}
+        st["drafts"][did] = d
+        send_draft(st, d)
+        if len(d["photos"]) == 2 and all(p.get("file_id") for p in d["photos"]):
+            safe(publish, st, d)
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
