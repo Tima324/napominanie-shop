@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-25T15:21+03:00">
+<yml_catalog date="2026-12-25T21:21+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,17 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4814" available="true">
+<name>⌚ Женские часы с римскими цифрами</name>
+<url>https://napominanie-shop.ru/tovar/4814.html</url>
+<price>4000</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4814.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4814-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4814-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>⌚ Женские часы с римскими цифрами ✨ Квадратный корпус и стальной браслет 🕰 Светлый циферблат с римскими цифрами 🎨 Два цвета: золотистый и серебристый 🎁 Элегантный подарок для себя и близких Цена: 4 000 ₽</description>
+</offer>
 <offer id="4811" available="true">
 <name>⌚ Часы-кольца</name>
 <url>https://napominanie-shop.ru/tovar/4811.html</url>
