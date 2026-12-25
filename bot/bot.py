@@ -2140,6 +2140,9 @@ def main_tick(st):
         safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
              text=f"✅ Пост о Суфьяне ибн Уяйне опубликован: {link}" if link
              else "⚠️ Не получилось опубликовать пост о Суфьяне в канал — проверьте права бота в канале.")
+    if not st.get("rq_preview_sent") and st.get("owner"):   # один раз: серия «Рамадан» владельцу на проверку
+        st["rq_preview_sent"] = True
+        safe(rq_send_preview, st)
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
@@ -2163,6 +2166,7 @@ def main_tick(st):
                  text="📚 <b>Основной канал:</b> на завтра в очереди не хватает:\n" + "\n".join("• " + m for m in miss) +
                       "\n\nПришлите посты и видео сюда (режим /kanal).")
     main_quiz_tick(st)
+    rq_tick(st)
 
 
 def main_queue_list(st):
@@ -2469,6 +2473,162 @@ def quiz_handle_cb(st, cq, act):
     ans()
 
 
+# ---------- Серия «Рамадан»: вступление + викторины; сразу после викторины — связанный пост, ответ — через 2 часа ----------
+RQ_ANSWER_DELAY = 2 * 3600
+RQ_IDK = "Не знаю, но очень хочу узнать ответ"
+
+
+def rq_bank():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ramadan
+    return ramadan
+
+
+def rq_kb(i, it):
+    if it["st"] != "new":
+        return {"inline_keyboard": []}
+    return {"inline_keyboard": [[{"text": "🚀 Выложить сейчас", "callback_data": f"rq:now:{i}"},
+                                 {"text": "❌ Не надо", "callback_data": f"rq:no:{i}"}]]}
+
+
+def rq_status(it):
+    return {"new": "", "no": "\n\n❌ Не публикуем",
+            "sched": f"\n\n📅 Выйдет {msk_fmt(it.get('at') or 0)}",
+            "posted": "\n\n✅ Опубликовано" + ("" if it.get("ans_done") or not it.get("ans") else f", ответ выйдет {msk_fmt(it['ans'])}")}[it["st"]]
+
+
+def rq_ctrl_text(i, it):
+    rb = rq_bank()
+    if i == 0:
+        return "🌙 <b>Рамадан · вступительный пост</b> (выше — как он будет выглядеть)" + rq_status(it)
+    e, q, c, w, story, ans = rb.QUIZ[i - 1]
+    return (f"🧩 <b>Рамадан · викторина {i} из {len(rb.QUIZ)}</b>\nВыше: викторина и пост, который выйдет сразу после неё.\n\n"
+            f"Через 2 часа выйдет ответ:\n<blockquote expandable>{ans}</blockquote>" + rq_status(it))
+
+
+def rq_refresh(st, i):
+    it = st["rq"]["items"][str(i)]
+    safe(api, "editMessageText", chat_id=st["owner"], message_id=it.get("ctrl"), text=rq_ctrl_text(i, it)[:4096],
+         parse_mode="HTML", disable_web_page_preview=True, reply_markup=rq_kb(i, it))
+
+
+def rq_poll(chat, i, silent=False):
+    import random
+    e, q, c, w, story, ans = rq_bank().QUIZ[i - 1]
+    opts = w[:] + [c]
+    random.shuffle(opts)
+    opts.append(RQ_IDK)
+    api("sendPoll", chat_id=chat, question=f"{e} {q}", options=[{"text": o} for o in opts],
+        type="quiz", correct_option_id=opts.index(c), is_anonymous=True, disable_notification=silent)
+
+
+def rq_send_preview(st):
+    rb = rq_bank()
+    st["rq"] = {"items": {}}
+    api("sendMessage", chat_id=st["owner"], parse_mode="HTML",
+        text=f"🌙 <b>Серия «Рамадан» для @napominanie444</b>\n\nВступительный пост и {len(rb.QUIZ)} викторин. "
+             "Сразу после каждой викторины выходит связанный пост (ответа в нём нет), а через 2 часа — ответ с доводом.\n\n"
+             "Ниже всё по порядку — так, как будет в канале. Под каждым — кнопки. "
+             "В самом конце — кнопки «выложить всё сразу» или «по одной в день».")
+    for i in range(len(rb.QUIZ) + 1):
+        it = {"st": "new"}
+        st["rq"]["items"][str(i)] = it
+        if i == 0:
+            first = api("sendMessage", chat_id=st["owner"], text=rb.INTRO, parse_mode="HTML", disable_notification=True)["message_id"]
+        else:
+            rq_poll(st["owner"], i, silent=True)
+            first = api("sendMessage", chat_id=st["owner"], text=rb.QUIZ[i - 1][4], parse_mode="HTML",
+                        disable_web_page_preview=True, disable_notification=True)["message_id"]
+        it["ctrl"] = api("sendMessage", chat_id=st["owner"], text=rq_ctrl_text(i, it)[:4096], parse_mode="HTML",
+                         disable_web_page_preview=True, reply_markup=rq_kb(i, it), disable_notification=True,
+                         reply_parameters={"message_id": first, "allow_sending_without_reply": True})["message_id"]
+        time.sleep(0.5)
+    st["rq"]["all_ctrl"] = api("sendMessage", chat_id=st["owner"], parse_mode="HTML",
+                               text="🌙 <b>Как выложить серию «Рамадан»?</b>\n\n"
+                                    "🚀 <b>Всё сейчас</b> — вступление и все викторины подряд, ответы через 2 часа.\n"
+                                    "📅 <b>По одной в день</b> — с завтрашнего дня в 19:00 по Москве (вступление — сейчас), "
+                                    "ответ каждый раз через 2 часа.\n\nИли выкладывайте по одной кнопками выше.",
+                               reply_markup={"inline_keyboard": [[{"text": "🚀 Всё сейчас", "callback_data": "rq:all:0"},
+                                                                  {"text": "📅 По одной в день", "callback_data": "rq:daily:0"}]]})["message_id"]
+
+
+def rq_publish(st, i):
+    rb = rq_bank()
+    it = st["rq"]["items"][str(i)]
+    if i == 0:
+        api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.INTRO, parse_mode="HTML", disable_web_page_preview=True)
+    else:
+        rq_poll(MAIN_CHANNEL, i)
+        time.sleep(1)
+        api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.QUIZ[i - 1][4], parse_mode="HTML", disable_web_page_preview=True)
+        it["ans"] = time.time() + RQ_ANSWER_DELAY
+    it["st"] = "posted"
+    rq_refresh(st, i)
+
+
+def rq_tick(st):
+    rq = st.get("rq")
+    if not rq:
+        return
+    rb = rq_bank()
+    for k in sorted(rq["items"], key=int):
+        it, i = rq["items"][k], int(k)
+        try:
+            if it["st"] == "sched" and time.time() >= it.get("at", 0):
+                rq_publish(st, i)
+            if it["st"] == "posted" and it.get("ans") and not it.get("ans_done") and time.time() >= it["ans"]:
+                api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.QUIZ[i - 1][5], parse_mode="HTML", disable_web_page_preview=True)
+                it["ans_done"] = True
+                rq_refresh(st, i)
+        except TgError as e:
+            safe(api, "sendMessage", chat_id=st["owner"], text=f"⚠️ Рамадан, пункт {i}: не вышло ({str(e)[:150]}). Повторю позже.")
+            if it["st"] == "sched":
+                it["at"] = time.time() + 1800
+            elif it.get("ans") and not it.get("ans_done"):
+                it["ans"] = time.time() + 1800
+            return
+
+
+def rq_handle_cb(st, cq, act, i):
+    ans = lambda t=None: safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text=t)
+    rq = st.get("rq")
+    if not rq:
+        return ans("Серия не найдена")
+    items = rq["items"]
+    if act in ("all", "daily"):
+        safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=rq.get("all_ctrl"), reply_markup={"inline_keyboard": []})
+        new = [int(k) for k, it in items.items() if it["st"] == "new"]
+        if not new:
+            return ans("Уже всё запланировано")
+        now = time.time()
+        y, mo, d = map(int, time.strftime("%Y-%m-%d", time.gmtime(now + MSK)).split("-"))
+        day = 0
+        for n, k in enumerate(sorted(new)):
+            it = items[str(k)]
+            it["st"] = "sched"
+            if act == "all" or k == 0:
+                it["at"] = now + n * 120          # по очереди, раз в ~2 минуты (за один круг бота)
+            else:
+                day += 1
+                it["at"] = msk_ts(y, mo, d, 19, 0) + day * 86400
+            rq_refresh(st, k)
+        ans("Готово")
+        when = "начну публиковать прямо сейчас" if act == "all" else "вступление — сейчас, викторины — каждый день в 19:00"
+        safe(api, "sendMessage", chat_id=st["owner"], text=f"🌙 Серия «Рамадан»: {when}. Ответы — через 2 часа после каждой викторины.")
+        rq_tick(st)
+        return
+    it = items.get(str(i))
+    if not it or it["st"] != "new":
+        return ans("Уже решено")
+    if act == "no":
+        it["st"] = "no"
+        rq_refresh(st, i)
+        return ans("Не публикую")
+    if act == "now":
+        ans("Публикую…")
+        rq_publish(st, i)
+
+
 HELP = ("Ассаляму алейкум! Я помогаю вести ваши каналы.\n\n"
         "🛍 <b>Магазин @napominanie_shop</b>\n"
         "• Сам слежу за каналами оптовиков и присылаю новые товары на проверку.\n"
@@ -2519,6 +2679,13 @@ def handle_callback(st, cq):
     if vm:
         try:
             review_call_cb(st, cq, vm.group(1))
+        except Exception as e:  # noqa: BLE001
+            safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
+        return
+    rqm = re.match(r"^rq:(now|no|all|daily):(\d+)$", cq.get("data") or "")
+    if rqm:
+        try:
+            rq_handle_cb(st, cq, rqm.group(1), int(rqm.group(2)))
         except Exception as e:  # noqa: BLE001
             safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
         return
