@@ -2036,9 +2036,55 @@ def lamp_drafts(st):
         time.sleep(2)
 
 
+# ---------- план постов на день (bot/plan.json) ----------
+PLAN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.json")
+PLAN_HOUR = 18      # во сколько (МСК) присылать владельцу посты на завтра
+
+
+def cap_key(h):
+    """Подпись без разметки и пробелов — чтобы узнать тот же самый пост."""
+    return re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", h or "")))
+
+
+def plan_tick(st):
+    """Берём из плана посты на сегодня, а после 18:00 — и на завтра: ставим в очередь и показываем владельцу с кнопками."""
+    try:
+        with open(PLAN_PATH, encoding="utf-8") as f:
+            items = json.load(f)
+    except (OSError, ValueError):
+        return
+    seen = st.setdefault("plan_seen", [])
+    now = time.time()
+    t = time.gmtime(now + MSK)
+    end = msk_ts(t.tm_year, t.tm_mon, t.tm_mday, 0, 0) + (2 if t.tm_hour >= PLAN_HOUR else 1) * 86400
+    for it in sorted(items, key=lambda x: x["at"]):
+        if it["id"] in seen:
+            continue
+        m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)", it["at"])
+        at = msk_ts(*map(int, m.groups()))
+        if at >= end:
+            continue
+        seen.append(it["id"])
+        del seen[:-400]
+        if at < now - 1800:       # время давно прошло — не публикуем вдогонку
+            continue
+        busy = main_busy(st)
+        if at in busy:            # место занял пост владельца — уступаем и берём следующее свободное
+            at = next((ts for ts, _ in main_slots(it["kind"], start=at) if ts not in busy), at)
+        i = str(st.get("mp_seq", 0) + 1)
+        st["mp_seq"] = int(i)
+        d = {"id": i, "media": it["media"], "html": it["html"], "orig": it["html"], "kind": it["kind"],
+             "status": "queued", "at": at, "prev": [], "plan": it["id"]}
+        st.setdefault("mp", {})[i] = d
+        save_state(st)
+        safe(main_preview, st, d)
+        time.sleep(1)
+
+
 def main_tick(st):
     if not st.get("owner"):
         return
+    safe(plan_tick, st)
     main_admin_check(st)
     if not st.get("quiz_demo_sent"):       # один раз показать владельцу пример викторины
         st["quiz_demo_sent"] = True
@@ -2194,6 +2240,10 @@ def main_tick(st):
                          "место для стикера-ссылки napominanie-shop.ru (в Telegram и ВК: стикер «Ссылка»)")
     for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
         if d["status"] == "queued" and d["at"] <= time.time():
+            if d.get("plan") and cap_key(d["html"]) in st.get("dc_caps", []):   # уже выложен кнопкой
+                d["status"] = "posted"
+                main_refresh(st, d)
+                continue
             main_publish(st, d)
     # вечером напоминаем, если на завтра не хватает постов
     t = time.gmtime(msk_now())
@@ -2755,6 +2805,9 @@ def handle_callback(st, cq):
             return
         r = safe(api, "copyMessage", chat_id=MAIN_CHANNEL, from_chat_id=st["owner"], message_id=msg.get("message_id"))
         if r and r.get("message_id"):
+            if msg.get("caption"):      # тот же пост из плана второй раз не выкладываем
+                st.setdefault("dc_caps", []).append(cap_key(html.escape(msg["caption"])))
+                del st["dc_caps"][:-100]
             safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="✅ Опубликовано")
             safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
                  reply_parameters={"message_id": msg.get("message_id"), "allow_sending_without_reply": True},

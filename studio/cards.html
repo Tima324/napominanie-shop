@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:CorI;src:url(fonts/CorI.ttf);font-weight:300 700}@font-face{font-family:Cor;src:url(../bot/daily/fonts/Cormorant.ttf);font-weight:300 700}@font-face{font-family:Mon;src:url(../bot/daily/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Sch;src:url(../bot/daily/fonts/ScheherazadeNew-Bold.ttf)}</style><canvas id=c width=2160 height=2700></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let sd=3;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const NI=new Image();NI.src='night.jpg';const P1=new Image(),P2=new Image();P1.src='p1.jpg';P2.src='p2.jpg';window.ready=Promise.all([P1.decode(),P2.decode(),NI.decode(),document.fonts.load('500 60px CorI','Аа'),document.fonts.load('600 60px Cor','Аа'),document.fonts.load('italic 600 60px Cor','Аа'),document.fonts.load('600 20px Mon','Аа'),document.fonts.load('40px Sch','تذكير')]);
+function marker(X,Y,w,h,k,seed){sd=seed;x.save();x.fillStyle=k;const n=26,T=[],B=[];for(let i=0;i<=n;i++){const p=i/n;T.push([X+w*p,Y-3*Math.sin(p*3+seed)+(r()-.5)*2.4-5*p]);B.push([X+w*p,Y+h+3*Math.sin(p*2.4+seed*2)+(r()-.5)*2.4-5*p])}
+ x.beginPath();x.moveTo(X-26,Y+h*.72);x.lineTo(...T[0]);T.forEach(q=>x.lineTo(...q));x.lineTo(X+w+30,Y+h*.24);x.lineTo(X+w+6,Y+h*.62);B.reverse().forEach(q=>x.lineTo(...q));x.closePath();x.fill();x.clip();for(let i=0;i<16;i++){x.fillStyle=`rgba(255,255,255,${r()*.07})`;x.fillRect(X-30,Y-6+r()*(h+10),w+70,1+r()*3)}x.restore()}
+function under(X,Y,w,k){x.save();x.strokeStyle=k;x.lineCap='round';for(const [d,lw] of [[0,5],[13,3]]){x.lineWidth=lw;x.beginPath();x.moveTo(X-6+d*2,Y+d);x.bezierCurveTo(X+w*.3,Y+d-9,X+w*.65,Y+d+7,X+w+8-d*3,Y+d-6);x.stroke()}x.restore()}
+function base(dark){x.setTransform(2,0,0,2,0,0);x.fillStyle=dark?'#2a0a11':'#fbf7f0';x.fillRect(0,0,1080,1350);if(dark){const g=x.createRadialGradient(480,600,50,540,640,1000);g.addColorStop(0,'#451019');g.addColorStop(1,'#1a070b');x.fillStyle=g;x.fillRect(0,0,1080,1350)}
+ x.textAlign='center';x.fillStyle=dark?'#d9b060':'#a67c35';x.font='38px Sch';x.direction='rtl';x.fillText('تذكير',540,1236);x.direction='ltr';x.font='600 16px Mon';x.letterSpacing='6px';x.fillText('NAPOMINANIE',543,1272);x.letterSpacing='0px';x.textAlign='left'}
+const L=84;function lines(A,y,ink,mk,ink2,seed){A.forEach((a,i)=>{const s=a[0],f=a[2]||'600 64px Cor',Y=y+i*82;x.font=f;if(a[1]==1)marker(L-4,Y-54,x.measureText(s).width+8,72,mk,seed+i);x.fillStyle=a[1]==1?ink2:ink;x.fillText(s,L,Y);if(a[1]==2)under(L,Y+18,x.measureText(s).width,mk)})}
+function ref(s,y,k){x.font='600 46px Cor';x.fillStyle=k;x.fillText(s,L,y)}
+window.d=n=>{base(n==2);
+ if(n==1){lines([['— Если Мои рабы спросят тебя'],['обо Мне, то ведь'],['Я близок и отвечаю на зов',1],['молящегося, когда он'],['взывает ко Мне…']],480,'#2b1216','#dfbd84','#2b1216',4);ref('Коран 2:186',958,'#2b1216')}
+ if(n==2){lines([['— Не отчаивайтесь'],['в милости Аллаха.'],['Воистину, Аллах прощает',1],['грехи полностью…',1]],520,'#fbf0dc','#d9b060','#2a0a11',9);ref('Коран 39:53',916,'#e3c58c')}
+ if(n==3){x.fillStyle='#5c1020';x.font='104px Sch';x.textAlign='right';x.direction='rtl';x.fillText('إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا',996,500);x.direction='ltr';x.textAlign='left';lines([['— За каждой тягостью'],['наступает облегчение.',2]],690,'#2b1216','#a3283c','#2b1216',5);ref('Коран 94:6',890,'#2b1216')}
+ if(n==4){lines([['Когда кажется,',0,'500 50px Cor'],['что ты совсем один:',0,'500 50px Cor']],470,'#8a6f68','','',1);x.save();x.restore();lines([['— Он с вами,'],['где бы вы ни были.',1]],690,'#2b1216','#e2b3ad','#2b1216',12);ref('Коран 57:4',890,'#2b1216')}
+ return c.toDataURL('image/jpeg',.95)};
+
+window.st=()=>{c.height=3840;x.setTransform(2,0,0,2,0,0);const g=x.createRadialGradient(480,860,50,540,900,1250);g.addColorStop(0,'#451019');g.addColorStop(1,'#16060a');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ sd=11;for(let i=0;i<70;i++){x.fillStyle=`rgba(255,220,160,${.05+.22*r()})`;x.beginPath();x.arc(r()*1080,r()*1920,.8+1.5*r(),0,7);x.fill()}
+ lines([['Когда на душе',0,'500 62px Cor'],['тяжело:',0,'500 62px Cor']],700,'#c9a79a','','',1);
+ const A=[['— Разве не'],['поминанием Аллаха',0],['утешаются сердца?',1]];A.forEach((a,i)=>{const Y=950+i*98;x.font='600 80px Cor';const w=x.measureText(a[0]).width;if(a[1]){marker(L-4,Y-68,w+8,88,'#d9b060',7)}x.fillStyle=a[1]?'#2a0a11':'#fbf0dc';x.fillText(a[0],L,Y)});
+ ref('Коран 13:28',1262,'#e3c58c');
+ x.textAlign='center';x.fillStyle='#d9b060';x.font='46px Sch';x.direction='rtl';x.fillText('تذكير',540,1600);x.direction='ltr';x.font='600 19px Mon';x.letterSpacing='7px';x.fillText('NAPOMINANIE',543.5,1642);x.letterSpacing='0px';return c.toDataURL('image/jpeg',.95)};
+
+const TX={1:['#281a12','Не грусти',['Ни одна твоя боль','не проходит даром.','Даже за укол шипа','Аллах прощает часть','твоих грехов.']],2:['#2a0c13','Не переставай просить',['Аллах слышал тебя','ещё в первый раз.','И знает лучше тебя, когда','и как тебе ответить.']],3:['#14201c','Потерпи',['Твой Господь знает','и о той слезе, которую ты','вытер, чтобы никто','не заметил.']]};
+function sg(y,a){x.save();x.globalAlpha=a;x.textAlign='center';x.fillStyle='#e8cfa0';x.font='34px Sch';x.direction='rtl';x.fillText('تذكير',540,y);x.direction='ltr';x.font='600 14px Mon';x.letterSpacing='5px';x.fillText('NAPOMINANIE',542.5,y+32);x.restore()}
+window.e=n=>{c.height=2700;x.setTransform(2,0,0,2,0,0);x.textAlign='center';
+ if(n<4){const [k,h,A]=TX[n];x.fillStyle=k;x.fillRect(0,0,1080,1350);x.fillStyle='#f0d9b0';x.font='500 66px CorI';const y=670-(A.length*76+110)/2+40;x.fillText(h,540,y);x.font='500 60px CorI';A.forEach((m,i)=>x.fillText(m,540,y+124+i*76));sg(1246,.55)}
+ else{const s=Math.max(1080/NI.width,1350/NI.height);x.drawImage(NI,540-NI.width*s/2,(1350-NI.height*s)*.12,NI.width*s,NI.height*s);x.fillStyle='rgba(12,6,14,.16)';x.fillRect(0,0,1080,1350);const g=x.createLinearGradient(0,640,0,1350);g.addColorStop(0,'rgba(9,5,10,0)');g.addColorStop(.55,'rgba(9,5,10,.82)');g.addColorStop(1,'rgba(9,5,10,.96)');x.fillStyle=g;x.fillRect(0,640,1080,710);
+  x.shadowColor='#000';x.shadowBlur=10;x.fillStyle='#fff6ea';x.font='500 36px Mon';['Если тревог больше, чем сил, помни:','Аллах не возлагает на человека','сверх его возможностей.'].forEach((m,i)=>x.fillText(m,540,1090+i*50));x.shadowBlur=0;sg(1272,.7)}
+ return c.toDataURL('image/jpeg',.95)};
+
+window.g=n=>{c.height=2700;x.setTransform(2,0,0,2,0,0);x.drawImage(n==1?P1:P2,0,0,1080,1350);x.textAlign='center';x.shadowColor='#000';x.shadowBlur=10;x.fillStyle='#fff6ea';x.font='500 38px Mon';
+ (n==1?['Если кажется, что все о тебе забыли,','помни: твой Господь не забывает.']:['Пока город спит, кто-то просит Того,','Кто никогда не спит.']).forEach((m,i)=>x.fillText(m,540,(n==1?1096:960)+i*54));x.shadowBlur=0;sg(1262,.7);return c.toDataURL('image/jpeg',.94)};
+</script>

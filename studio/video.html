@@ -1,0 +1,92 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Cor;src:url(../bot/daily/fonts/Cormorant.ttf);font-weight:300 700}@font-face{font-family:Mon;src:url(../bot/daily/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Sch;src:url(../bot/daily/fonts/ScheherazadeNew-Bold.ttf)}body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+window.ready=Promise.all([...['700 60px Cor','600 60px Cor','600 20px Mon'].map(f=>document.fonts.load(f,'Аа')),document.fonts.load('40px Sch','تذكير')]);
+const S=(t,a,b)=>{let v=Math.max(0,Math.min(1,(t-a)/(b-a)));return v*v*(3-2*v)},mix=(a,b,k)=>a+(b-a)*k,col=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)))})`;
+let sd=5;const r=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ST=[...Array(230)].map(()=>[r()*W,r()*1250,r()**3*1.5+.4,r()*6.3]),PA=[...Array(150)].map(()=>[r()*W,r()*H,r(),r()*6.3]);
+const nz=document.createElement('canvas');nz.width=nz.height=256;{const g=nz.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=12}g.putImageData(d,0,0)}
+function gl(X,Y,R,a,k,sy=1){if(a<=0)return;x.save();x.translate(X,Y);x.scale(1,sy);const g=x.createRadialGradient(0,0,0,0,0,R);for(let i=0;i<=10;i++)g.addColorStop(i/10,`rgba(${k},${a*Math.pow(1-i/10,2.3)})`);x.fillStyle=g;x.fillRect(-R,-R,2*R,2*R);x.restore()}
+function name(ar,ru){x.save();x.textAlign='right';x.shadowColor='rgba(2,4,8,.95)';x.shadowBlur=16;x.fillStyle='#f0cd85';x.font='56px Sch';x.direction='rtl';x.fillText(ar,1010,205);x.direction='ltr';x.font='600 22px Mon';x.letterSpacing='4px';x.fillText(ru,1014,252);x.restore()}
+function sign(){x.save();x.textAlign='center';x.shadowColor='#000';x.shadowBlur=12;x.fillStyle='#d9b060';x.font='42px Sch';x.direction='rtl';x.fillText('تذكير',540,1665);x.direction='ltr';x.font='600 19px Mon';x.letterSpacing='7px';x.fillText('NAPOMINANIE',543.5,1706);x.restore()}
+function cap(L,t,y0,end){L.forEach((l,i)=>{const n=L[i+1]?L[i+1][0]:end,a=S(t,l[0],l[0]+.45)*(1-S(t,n-.35,n));if(a<=.003)return;x.save();x.textAlign='center';x.globalAlpha=a;x.shadowColor='rgba(1,3,8,.92)';x.shadowBlur=26;let y=y0;
+  if(l[1]){const z=l[3]||112;const g=x.createLinearGradient(0,y-110,0,y+30);g.addColorStop(0,'#fbe6ae');g.addColorStop(1,'#d3a24c');x.fillStyle=g;x.font=z+'px Sch';x.direction='rtl';x.fillText(l[1],540,y);x.direction='ltr';y+=170}else y-=(l[2].length-2)*44-40;
+  x.fillStyle='#fdf5e6';x.font='700 74px Cor';l[2].forEach((m,j)=>x.fillText(m,540,y+j*86));x.restore()})}
+
+const CF={id:{i:[0,2.0,5.9,10.1,11.2,14.2,19.0,22.9],k:11.2,e:25.9},il:{i:[0,1.9,3.8,8.9,10.4,20.0,23.2,25.7],r:[15.1,16.7],k:10.4,e:30.35},yd:{y:[0,4.9,8.8,13.0,21.2,24.1,29.4,31.5,35.0],e:39.1},yl:{y:[0,3.7,9.4,11.6,18.1,20.6,26.1,27.7,30.5],e:35.45}},C=Object.assign({y:[0,4.75,9.05,13.2,19.45,20.8,26.5,28.55,32.05],i:[0,2.25,7.3,11.7,13.9,17.55,22.7,25.9],k:13.9,e:30},CF[new URLSearchParams(location.search).get('v')]||{});
+const R0=27,YS=[['وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَـٰضِبًا',['Помяни человека в рыбе','(Юнуса), который ушёл','в гневе'],100],['فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ',['и подумал, что Мы','не стесним его.'],108],['فَنَادَىٰ فِى ٱلظُّلُمَـٰتِ',['Он воззвал из мрака:'],116],['أَن لَّآ إِلَـٰهَ إِلَّآ أَنتَ',['«Нет божества,','кроме Тебя!'],124],['سُبْحَـٰنَكَ',['Пречист Ты!'],136],['إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ',['Воистину, я был одним','из беззаконников!»'],112],['فَٱسْتَجَبْنَا لَهُۥ',['Мы ответили','на его мольбу'],124],['وَنَجَّيْنَـٰهُ مِنَ ٱلْغَمِّ',['и спасли его','от печали.'],120],['وَكَذَٰلِكَ نُـۨجِى ٱلْمُؤْمِنِينَ',['Так Мы спасаем','верующих.'],114]].map((q,i)=>[R0+C.y[i],...q]);
+const Q0=22.5,IA=[['قَالُوا۟ حَرِّقُوهُ',['Они сказали:','«Сожгите его'],124],['وَٱنصُرُوٓا۟ ءَالِهَتَكُمْ',['и помогите','вашим богам,'],120],['إِن كُنتُمْ فَـٰعِلِينَ',['если вы будете','действовать!»'],120],['قُلْنَا يَـٰنَارُ',['Мы сказали: «О огонь!'],130],['كُونِى بَرْدًا وَسَلَـٰمًا',['Стань прохладой','и спасением'],120],['عَلَىٰٓ إِبْرَٰهِيمَ',['для Ибрахима!»'],130],['وَأَرَادُوا۟ بِهِۦ كَيْدًا',['Они хотели','навредить ему,'],120],['فَجَعَلْنَـٰهُمُ ٱلْأَخْسَرِينَ',['но Мы сделали так, что','они оказались в наибольшем','убытке.'],112]],IS=IA.map((q,i)=>[Q0+C.i[i],...q]);
+if(C.r)IS.push([Q0+C.r[0],...IA[3]],[Q0+C.r[1],...IA[4]]);IS.sort((a,b)=>a[0]-b[0]);
+// ---------- 1: al-Muminun
+const M=[[-9,'قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ',['Воистину, преуспели','верующие,']],[4,'ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَـٰشِعُونَ',['которые смиренны','во время своих намазов,'],96],[9.65,'وَٱلَّذِينَ هُمْ عَنِ ٱللَّغْوِ مُعْرِضُونَ',['которые отворачиваются','от всего праздного,'],92],[14.7,'وَٱلَّذِينَ هُمْ لِلزَّكَوٰةِ فَـٰعِلُونَ',['которые выплачивают','закят'],96]];
+function dome(X,B,w,h){x.beginPath();x.moveTo(X-w,B);x.bezierCurveTo(X-w*1.22,B-h*.55,X-w*.45,B-h*.82,X,B-h);x.bezierCurveTo(X+w*.45,B-h*.82,X+w*1.22,B-h*.55,X+w,B);x.fill();x.fillRect(X-2.5,B-h-44,5,50);x.beginPath();x.arc(X,B-h-55,13,.5,5.2);x.lineWidth=5;x.strokeStyle=x.fillStyle;x.stroke()}
+function minar(X,B,h){x.fillRect(X-17,B-h,34,h);x.fillRect(X-28,B-h,56,12);x.fillRect(X-26,B-h*.6,52,11);x.fillRect(X-12,B-h-62,24,64);x.beginPath();x.moveTo(X-18,B-h-60);x.quadraticCurveTo(X-14,B-h-92,X,B-h-128);x.quadraticCurveTo(X+14,B-h-92,X+18,B-h-60);x.fill()}
+window.f1=t=>{const p=t/21;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;let g=x.createLinearGradient(0,0,0,1560);[[0,[3,6,14],[4,9,20]],[.45,[6,16,30],[10,26,44]],[.75,[14,34,50],[42,56,72]],[1,[34,52,62],[150,104,72]]].forEach(k=>g.addColorStop(k[0],col(k[1],k[2],S(p,.05,1))));x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(const s of ST){x.fillStyle=`rgba(230,240,255,${(.15+.6*Math.abs(Math.sin(t*.6+s[3])))*(1-s[1]/1400)*(1-.45*p)})`;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()}
+ gl(540,1470,900,.2+.42*S(p,.05,1),'236,160,92',.62);
+ x.save();x.translate(0,-14*p);const B=1500;x.fillStyle='#0b1a26';dome(250,B,70,110);dome(830,B,70,110);x.fillRect(150,B-10,780,80);
+ x.fillStyle='#050c14';minar(178,B+60,560);minar(902,B+60,560);x.fillRect(250,B-80,580,180);dome(540,B-78,170,270);dome(330,B-78,58,92);dome(750,B-78,58,92);x.fillRect(110,B+30,860,200);
+ const w=.55+.3*S(p,0,.5)+.05*Math.sin(t*1.3);for(let i=0;i<9;i++){const X=300+i*60,big=i==4,h=big?104:62,b=big?25:14,Y=B+44;x.fillStyle=`rgba(255,196,104,${w*(big?1:.75)})`;x.beginPath();x.moveTo(X-b,Y);x.lineTo(X-b,Y-h*.62);x.quadraticCurveTo(X-b,Y-h*.86,X,Y-h);x.quadraticCurveTo(X+b,Y-h*.86,X+b,Y-h*.62);x.lineTo(X+b,Y);x.fill()}
+ gl(540,B+10,420,.26*w,'255,186,96',.6);x.restore();
+ g=x.createLinearGradient(0,B+10,0,H);g.addColorStop(0,'rgba(4,8,14,0)');g.addColorStop(.18,'rgba(4,8,14,.96)');g.addColorStop(1,'#03060b');x.fillStyle=g;x.fillRect(0,B+10,W,H-B);
+ for(const s of PA){const Y=((s[1]-t*(7+13*s[2]))%H+H)%H;x.fillStyle=`rgba(255,214,146,${(.05+.2*s[2])*(.5+.5*Math.sin(t+s[3]))})`;x.beginPath();x.arc(s[0]+Math.sin(t*.4+s[3])*14,Y,.7+1.3*s[2],0,7);x.fill()}
+ name('سورة المؤمنون','«АЛЬ-МУМИНУН» · 23:1–4');cap(M,t,620,99);sign();x.fillStyle=x.createPattern(nz,'repeat');x.fillRect(0,0,W,H);return c.toDataURL('image/jpeg',.96)};
+// ---------- 2: Yunus
+let Y=[[-9,'',['Пророк Юнус, мир ему,','призывал свой народ','к Аллаху']],[4.2,'',['Люди не уверовали,','и он ушёл от них','в гневе']],[8.6,'',['На переполненном корабле','бросили жребий.','Он выпал Юнусу']],[13.6,'',['И его проглотила','огромная рыба']],[17.8,'',['Мрак ночи.','Мрак моря.','Мрак чрева рыбы.']],[22.6,'',['И из этого мрака','он воззвал…']],...YS,[R0+C.e+.5,'',['Каким бы глубоким','ни был мрак,','Аллах слышит тебя.']]],LA=R0+C.y[3];
+function sea(t,top,k){for(let i=0;i<6;i++){const y=top+i*62+i*i*13,A=9+i*7;x.beginPath();x.moveTo(0,H);for(let X=0;X<=W;X+=6)x.lineTo(X,y+A*Math.sin(X*(.0085-i*.0008)+t*(.75+i*.13)+i*1.9)+A*.55*Math.sin(X*(.019-i*.0017)-t*(1.05+i*.1)+i*4.1)+A*.25*Math.sin(X*.041+t*1.7+i));x.lineTo(W,H);x.closePath();const g=x.createLinearGradient(0,y-A,0,y+230);g.addColorStop(0,`rgb(${30-i*3},${58-i*6},${78-i*8})`);g.addColorStop(.12,`rgb(${14-i},${32-i*3},${48-i*5})`);g.addColorStop(1,'#040b13');x.fillStyle=g;x.fill()}}
+function whale(X,Y0,s,a,t){x.save();x.globalAlpha=a;x.filter='blur(6px)';x.translate(X,Y0);x.scale(s,s);x.fillStyle='#010409';const f=Math.sin(t*1.1)*16;x.beginPath();x.moveTo(-400,10);x.bezierCurveTo(-390,-105,-180,-135,40,-104);x.bezierCurveTo(210,-80,330,-34,430,f-8);x.bezierCurveTo(480,f-40,520,f-82,566,f-84);x.bezierCurveTo(548,f-34,528,f-6,520,f+4);x.bezierCurveTo(540,f+22,560,f+52,572,f+92);x.bezierCurveTo(520,f+78,470,f+44,430,f+22);x.bezierCurveTo(280,62,120,112,-60,118);x.bezierCurveTo(-260,122,-392,90,-400,10);x.fill();x.beginPath();x.moveTo(-150,85);x.quadraticCurveTo(-95,190+f,10,215+f);x.quadraticCurveTo(-20,140,-60,90);x.fill();x.restore()}
+window.f2=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;const dn=S(t,12.3,16.2),li=S(t,LA,LA+9),up=S(t,R0+C.y[6],R0+C.y[6]+10),surf=1230-1900*dn;
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04070f');g.addColorStop(.5,'#0b1a2a');g.addColorStop(.68,'#1d3444');x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(dn<1){const o=surf-1230;for(const s of ST){x.fillStyle=`rgba(230,240,255,${(.12+.45*Math.abs(Math.sin(t*.7+s[3])))*(1-s[1]/1350)})`;x.beginPath();x.arc(s[0],s[1]+o*.6,s[2],0,7);x.fill()}
+  const my=1010+o*.75;gl(760,my,520,.4,'196,214,226');gl(760,my,150,.4,'240,240,226');x.fillStyle='#f2eeda';x.beginPath();x.arc(760,my,44,0,7);x.fill();
+  // clouds
+  for(let i=0;i<7;i++){gl(((i*263+t*11)%1500)-200,870+o*.7+60*Math.sin(i*2.2),330,.5,'5,10,18',.26)}
+  sea(t,surf,0);
+  x.save();for(let i=0;i<46;i++){const y=surf+18+i*9.5,wd=(16+i*2.1)*(.6+.4*Math.sin(t*2.1+i*1.7));x.fillStyle=`rgba(226,232,220,${.26*(1-i/46)*(.55+.45*Math.sin(t*1.7+i*2.3))})`;x.beginPath();x.ellipse(760+16*Math.sin(t*1.2+i*.9),y,Math.max(2,wd),1.8,0,0,7);x.fill()}x.restore();
+  // ship
+  const bx=330+t*7,by=surf+34+9*Math.sin(t*.9);x.save();x.translate(bx,by);x.rotate(.055*Math.sin(t*.9+.6));x.fillStyle='#02060b';x.beginPath();x.moveTo(-120,-22);x.quadraticCurveTo(-100,34,-40,38);x.lineTo(62,38);x.quadraticCurveTo(112,28,142,-42);x.quadraticCurveTo(60,-12,-120,-22);x.fill();x.fillRect(4,-228,6,214);x.beginPath();x.moveTo(-88,-52);x.quadraticCurveTo(-10,-120,34,-250);x.quadraticCurveTo(92,-130,84,-50);x.quadraticCurveTo(0,-76,-88,-52);x.fill();x.restore();gl(bx-84,by-34,70,.75,'255,186,96')}
+ {const k=S(t,12.6,13.7);if(k>0&&dn<1){x.fillStyle=`rgba(5,14,23,${k})`;x.fillRect(0,0,W,H)}}
+ // under water
+ if(dn>0){const a=S(t,12.7,14.6);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();g=x.createLinearGradient(0,0,0,H);const L=.34*(1-S(t,17.5,22.5))+.62*li+.38*up;g.addColorStop(0,col([4,14,24],[62,134,142],L));g.addColorStop(.45,col([2,7,14],[14,56,72],L));g.addColorStop(1,col([1,3,7],[3,14,24],L));x.globalAlpha=a;x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='screen';const q=a*(.2*(1-S(t,17.5,22))+.5*li+.4*up);if(q>.004){x.filter='blur(16px)';for(let i=0;i<9;i++){const b=540+(i-4)*62+26*Math.sin(t*.3+i*1.7),w=16+13*Math.sin(i*2.7+1),sp=(i-4)*105+34*Math.sin(t*.22+i),k=q*(.35+.3*Math.sin(t*.55+i*2.1));const G=x.createLinearGradient(0,-40,0,1500);G.addColorStop(0,`rgba(255,232,178,${Math.max(0,k)})`);G.addColorStop(1,'rgba(150,214,214,0)');x.fillStyle=G;x.beginPath();x.moveTo(b-w,-60);x.lineTo(b+w,-60);x.lineTo(b+sp+w*4.4,1550);x.lineTo(b+sp-w*4.4,1550);x.fill()}x.filter='none'}
+  gl(540,-60,900,.75*q,'255,226,170');x.globalCompositeOperation='source-over';
+  const wt=(t-13.4)/8.6;if(wt>0&&wt<1)whale(1500-1950*wt,1240,1.25+.25*wt,.95*Math.sin(Math.min(1,wt*1.2)*Math.PI)**.5*a||0,t);
+  for(const s of PA){const y=((s[1]-t*(12+26*s[2])-up*500*s[2])%H+H)%H;x.fillStyle=`rgba(190,226,226,${(.05+.22*s[2])*(.35+.65*li)*(.6+.4*Math.sin(t+s[3]))})`;x.beginPath();x.arc(s[0]+Math.sin(t*.5+s[3])*12,y,.8+2.1*s[2],0,7);x.fill()}
+  x.restore()}
+ g=x.createLinearGradient(0,330,0,1080);g.addColorStop(0,'rgba(2,5,10,0)');g.addColorStop(.5,'rgba(2,5,10,.42)');g.addColorStop(1,'rgba(2,5,10,0)');x.fillStyle=g;x.fillRect(0,330,W,750);
+ name('يونس عليه السلام',t<R0-.2||t>R0+C.e+.5?'ИСТОРИЯ ПРОРОКА ЮНУСА':'КОРАН · 21:87–88');cap(Y,t,600,999);sign();x.fillStyle=x.createPattern(nz,'repeat');x.fillRect(0,0,W,H);return c.toDataURL('image/jpeg',.95)};
+
+window.f3=()=>{const H3=1350;c.height=H3;x.setTransform(1,0,0,1,0,0);let g=x.createRadialGradient(540,560,60,540,620,1050);g.addColorStop(0,'#4a1019');g.addColorStop(.55,'#260a10');g.addColorStop(1,'#0e0507');x.fillStyle=g;x.fillRect(0,0,W,H3);
+ for(const s of PA){x.fillStyle=`rgba(255,214,146,${.04+.16*s[2]})`;x.beginPath();x.arc(s[0],s[1]*.7,.7+1.4*s[2],0,7);x.fill()}
+ x.strokeStyle='rgba(201,160,82,.75)';x.lineWidth=2;x.strokeRect(38,38,W-76,H3-76);x.strokeStyle='rgba(201,160,82,.35)';x.strokeRect(50,50,W-100,H3-100);x.textAlign='center';
+ g=x.createLinearGradient(0,190,0,440);g.addColorStop(0,'#fbe6ae');g.addColorStop(1,'#d3a24c');x.fillStyle=g;x.direction='rtl';x.font='88px Sch';x.fillText('عَجَبًا لِأَمْرِ الْمُؤْمِنِ',540,270);x.fillText('إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ',540,405);x.direction='ltr';
+ x.strokeStyle='#c9a052';x.beginPath();x.moveTo(340,492);x.lineTo(518,492);x.moveTo(562,492);x.lineTo(740,492);x.stroke();x.save();x.translate(540,492);x.rotate(Math.PI/4);x.fillStyle='#e6c07a';x.fillRect(-7,-7,14,14);x.restore();
+ x.fillStyle='#fdf5e6';x.font='700 62px Cor';['Как удивительно положение','верующего! Всё в нём','для него — благо'].forEach((m,j)=>x.fillText(m,540,592+j*70));
+ x.fillStyle='#ecdcc4';x.font='600 44px Cor';['Если что-то радует его, он благодарит,','и это становится для него благом.','Если его постигает беда, он терпит,','и это становится для него благом.'].forEach((m,j)=>x.fillText(m,540,824+j*56));
+ x.fillStyle='#d9b060';x.font='600 23px Mon';x.letterSpacing='4px';x.fillText('ПЕРЕДАЛ МУСЛИМ · 2999',542,1080);x.letterSpacing='0px';x.font='42px Sch';x.direction='rtl';x.fillText('تذكير',540,1202);x.direction='ltr';x.font='600 19px Mon';x.letterSpacing='7px';x.fillText('NAPOMINANIE',543.5,1242);x.letterSpacing='0px';
+ x.fillStyle=x.createPattern(nz,'repeat');x.fillRect(0,0,W,H3);const d=c.toDataURL('image/jpeg',.96);c.height=H;return d};
+
+// ---------- 4: Ibrahim
+const I4=[[-9,'',['Пророк Ибрахим, мир ему,','звал свой народ поклоняться','одному Аллаху']],[4.6,'',['Он разбил их идолов,','кроме самого большого']],[8.6,'',['И сказал:','«Спросите их самих, если','они способны говорить»']],[13.4,'',['Идолы молчали']],[16.4,'',['Тогда для него','разожгли огонь…']],
+...IS,[Q0+C.e+.5,'',['Даже огонь подчиняется','своему Господу.','Уповай на Аллаха.']]];
+function sp(st){const q=document.createElement('canvas');q.width=q.height=128;const g=q.getContext('2d'),G=g.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=10;i++)G.addColorStop(i/10,`rgba(${st},${Math.pow(1-i/10,2.1)})`);g.fillStyle=G;g.fillRect(0,0,128,128);return q}
+const HOT=['255,214,120','255,150,48','226,78,20','130,26,12'].map(sp),CO=['236,244,255','168,208,236','104,160,206','44,84,128'].map(sp);
+const FL=[...Array(420)].map(()=>[(r()+r()+r())/1.5-1,r(),r(),r()*6.3,r()]),EM=[...Array(120)].map(()=>[r(),r(),r(),r()*6.3]);
+window.f4=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ const k=S(t,Q0+C.k,Q0+C.k+5.6),fi=.3+.2*S(t,0,14)+.5*S(t,15.6,20),B=1560;
+ let g=x.createLinearGradient(0,0,0,B);[[0,[9,4,9],[4,9,22]],[.5,[24,8,13],[10,26,48]],[1,[62,18,14],[52,86,112]]].forEach(q=>g.addColorStop(q[0],col(q[1],q[2],k)));x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(const s of ST){x.fillStyle=`rgba(235,238,250,${(.12+.6*Math.abs(Math.sin(t*.6+s[3])))*(1-s[1]/1400)*(.4+.6*k)})`;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()}
+ const fk=1+.05*Math.sin(t*7.1)+.04*Math.sin(t*11.7+1);
+ gl(540,B-60,980,.5*fi*fk*(1-k),'255,104,36',.85);gl(540,B-60,980,.42*k,'150,200,232',.7);
+ x.fillStyle=col([20,7,8],[10,24,40],k);x.beginPath();x.moveTo(0,B-70);x.bezierCurveTo(260,B-150,420,B-60,640,B-86);x.bezierCurveTo(820,B-110,960,B-140,W,B-96);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+ x.globalCompositeOperation='lighter';
+ for(const f of FL){const sp=.36+.4*f[2],p=(t*sp*(1-.0*k)+f[1])%1,c0=1-Math.abs(f[0]),hh=(200+560*c0*(.5+.5*f[4]))*fi*(1-.5*k),wd=(400+160*k)*(.55+.45*fi);
+  const y=B-20-hh*p,X=540+f[0]*wd*(1-.62*p*c0)+Math.sin(t*2.3+f[3]+p*5)*26*p+Math.sin(t*1.1+p*3)*18*p,R=(34+58*c0)*(1-.72*p)*(.6+.4*fi),a=Math.min(1,p*7)*Math.pow(1-p,1.25);
+  const n=Math.min(3,Math.floor(p*2.6+(1-c0)*1.5));
+  if(k<1){x.globalAlpha=a*.125*(1-k);x.drawImage(HOT[n],X-R,y-R*1.75,R*2,R*3.5)}if(k>0){x.globalAlpha=a*.022*k;x.drawImage(CO[n],X-R*2,y-R*2.4,R*4,R*4.8)}}
+ for(const e of EM){const p=(t*(.07+.13*e[2])+e[1])%1,X=540+(e[0]-.5)*(420+760*p)+Math.sin(t*1.3+e[3]+p*6)*34,y=B-40-p*1420,z=1.2+2.4*e[2],a=Math.min(1,p*9)*(1-p)*(.55+.45*Math.sin(t*5*(1-.7*k)+e[3]));
+  if(p*1.1<fi+.25){x.globalAlpha=Math.max(0,a)*.95;x.fillStyle=col([255,160,70],[226,240,255],k);x.beginPath();x.arc(X,y,z,0,7);x.fill()}}
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ g=x.createLinearGradient(0,B-60,0,H);g.addColorStop(0,'rgba(8,4,8,0)');g.addColorStop(.32,'rgba(7,4,8,.9)');g.addColorStop(1,'rgba(4,3,6,1)');x.fillStyle=g;x.fillRect(0,B-60,W,H-B+60);
+ g=x.createLinearGradient(0,380,0,1000);g.addColorStop(0,'rgba(5,3,7,0)');g.addColorStop(.5,'rgba(5,3,7,.36)');g.addColorStop(1,'rgba(5,3,7,0)');x.fillStyle=g;x.fillRect(0,380,W,620);
+ name('إبراهيم عليه السلام',t<Q0-.2||t>Q0+C.e+.5?'ИСТОРИЯ ПРОРОКА ИБРАХИМА':'КОРАН · 21:68–70');cap(I4,t,600,999);sign();x.fillStyle=x.createPattern(nz,'repeat');x.fillRect(0,0,W,H);return c.toDataURL('image/jpeg',.95)};
+</script>

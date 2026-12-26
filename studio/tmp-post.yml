@@ -1,0 +1,19 @@
+name: Разовый пост владельцу
+on:
+  push:
+    branches: [tmp-post]
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/state.json
+          key: bot-state-tmp-${{ github.run_id }}
+          restore-keys: bot-state-
+      - env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python3 tmp_post/upload.py
