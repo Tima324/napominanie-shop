@@ -2038,7 +2038,9 @@ def lamp_drafts(st):
 
 # ---------- план постов на день (bot/plan.json) ----------
 PLAN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.json")
-PLAN_HOUR = 18      # во сколько (МСК) присылать владельцу посты на завтра
+PLAN_LATE = 6 * 3600      # если бот простаивал дольше — пост уже не присылаем
+PLAN_KB = {"inline_keyboard": [[{"text": "🚀 Опубликовать в канал", "callback_data": "dc:pub"},
+                                {"text": "❌ Не надо", "callback_data": "dc:no"}]]}
 
 
 def cap_key(h):
@@ -2046,39 +2048,49 @@ def cap_key(h):
     return re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", h or "")))
 
 
-def plan_tick(st):
-    """Берём из плана посты на сегодня, а после 18:00 — и на завтра: ставим в очередь и показываем владельцу с кнопками."""
+def plan_items():
     try:
         with open(PLAN_PATH, encoding="utf-8") as f:
             items = json.load(f)
     except (OSError, ValueError):
+        return []
+    for it in items:
+        it["ts"] = msk_ts(*map(int, re.fullmatch(r"(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)", it["at"]).groups()))
+    return sorted(items, key=lambda x: x["ts"])
+
+
+def plan_unbatch(st):
+    """Разово: убираем пачку, присланную заранее. Эти посты придут по одному, каждый в своё время."""
+    if st.get("plan_unbatched"):
         return
+    st["plan_unbatched"] = True
+    for i, d in list(st.get("mp", {}).items()):
+        if not d.get("plan") or d["status"] not in ("queued", "new"):
+            continue
+        for mid in d.get("prev", []) + ([d["ctrl"]] if d.get("ctrl") else []):
+            safe(api, "deleteMessage", chat_id=st["owner"], message_id=mid)
+        if d["plan"] in st.get("plan_seen", []):
+            st["plan_seen"].remove(d["plan"])
+        if d["html"] != d["orig"]:          # владелец успел поправить текст
+            st.setdefault("plan_text", {})[d["plan"]] = d["html"]
+        del st["mp"][i]
+
+
+def plan_tick(st):
+    """Когда подошло время поста из плана — присылаем его владельцу с кнопкой «Опубликовать»."""
+    plan_unbatch(st)
     seen = st.setdefault("plan_seen", [])
     now = time.time()
-    t = time.gmtime(now + MSK)
-    end = msk_ts(t.tm_year, t.tm_mon, t.tm_mday, 0, 0) + (2 if t.tm_hour >= PLAN_HOUR else 1) * 86400
-    for it in sorted(items, key=lambda x: x["at"]):
-        if it["id"] in seen:
+    for it in plan_items():
+        if it["id"] in seen or it["ts"] > now:
             continue
-        m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)", it["at"])
-        at = msk_ts(*map(int, m.groups()))
-        if at >= end:
-            continue
+        h = st.get("plan_text", {}).get(it["id"], it["html"])
+        if now - it["ts"] <= PLAN_LATE and cap_key(h) not in st.get("dc_caps", []):
+            mid = main_send(st["owner"], {"html": h, "media": it["media"]})[0]
+            safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=mid, reply_markup=PLAN_KB)
         seen.append(it["id"])
         del seen[:-400]
-        if at < now - 1800:       # время давно прошло — не публикуем вдогонку
-            continue
-        busy = main_busy(st)
-        if at in busy:            # место занял пост владельца — уступаем и берём следующее свободное
-            at = next((ts for ts, _ in main_slots(it["kind"], start=at) if ts not in busy), at)
-        i = str(st.get("mp_seq", 0) + 1)
-        st["mp_seq"] = int(i)
-        d = {"id": i, "media": it["media"], "html": it["html"], "orig": it["html"], "kind": it["kind"],
-             "status": "queued", "at": at, "prev": [], "plan": it["id"]}
-        st.setdefault("mp", {})[i] = d
         save_state(st)
-        safe(main_preview, st, d)
-        time.sleep(1)
 
 
 def main_tick(st):
@@ -2240,17 +2252,13 @@ def main_tick(st):
                          "место для стикера-ссылки napominanie-shop.ru (в Telegram и ВК: стикер «Ссылка»)")
     for d in sorted(st.get("mp", {}).values(), key=lambda x: x.get("at") or 0):
         if d["status"] == "queued" and d["at"] <= time.time():
-            if d.get("plan") and cap_key(d["html"]) in st.get("dc_caps", []):   # уже выложен кнопкой
-                d["status"] = "posted"
-                main_refresh(st, d)
-                continue
             main_publish(st, d)
     # вечером напоминаем, если на завтра не хватает постов
     t = time.gmtime(msk_now())
     day = time.strftime("%Y-%m-%d", t)
     if t.tm_hour == 21 and st.get("mp_remind") != day:
         st["mp_remind"] = day
-        busy = main_busy(st)
+        busy = main_busy(st) | {it["ts"] for it in plan_items()}
         tday = time.strftime("%Y-%m-%d", time.gmtime(msk_now() + 86400))
         tomorrow = [(ts, kk) for ts, kk in main_slots(days=3) if time.strftime("%Y-%m-%d", time.gmtime(ts + MSK)) == tday]
         miss = [f"{msk_fmt(ts, False)} — {KIND_RU[kk]}" for ts, kk in tomorrow if ts not in busy]
