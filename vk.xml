@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-26T16:23+03:00">
+<yml_catalog date="2026-12-26T16:30+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,18 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4849" available="true">
+<name>Книга «Мой любимый Рамадан»</name>
+<url>https://napominanie-shop.ru/tovar/4849.html</url>
+<price>990</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4849-0.jpg</picture>
+<description>🌙 Книга «Мой любимый Рамадан»
+📖 Первый виммельбух для юных мусульман
+✨ Прекрасный подарок для детей
+
+Цена: 990 ₽</description>
+</offer>
 <offer id="4848" available="true">
 <name>Книга «40 уроков тем, кто застал Рамадан»</name>
 <url>https://napominanie-shop.ru/tovar/4848.html</url>
