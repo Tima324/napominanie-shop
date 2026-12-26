@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-26T14:34+03:00">
+<yml_catalog date="2026-12-26T16:23+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,101 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4848" available="true">
+<name>Книга «40 уроков тем, кто застал Рамадан»</name>
+<url>https://napominanie-shop.ru/tovar/4848.html</url>
+<price>930</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4848.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4848-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 Книга «40 уроков тем, кто застал Рамадан» ✍️ Автор: &#x27;Абдуль-Малик аль-Касим 📚 Издательство: Hikma 🌙 Полезное чтение для подготовки и проведения месяца Рамадан. Цена: 930 ₽</description>
+</offer>
+<offer id="4847" available="true">
+<name>Книга «Собрания в месяц Рамадан»</name>
+<url>https://napominanie-shop.ru/tovar/4847.html</url>
+<price>1100</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4847.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4847-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📚 Книга «Собрания в месяц Рамадан» 📖 Автор: шейх Мухаммад ибн Салих аль-Усаймин 🌙 Прекрасное полезное чтение для благословенного месяца Цена: 1 100 ₽</description>
+</offer>
+<offer id="4839" available="true">
+<name>«Тафсир Корана»</name>
+<url>https://napominanie-shop.ru/tovar/4839.html</url>
+<price>2800</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4839.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4839-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4839-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4839-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4839-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 «Тафсир Корана» 📖 Толкование Священного Корана. ✨ Важное издание для каждого, кто стремится глубже понимать смыслы Книги Аллаха. Цена: 2 800 ₽</description>
+</offer>
+<offer id="4833" available="true">
+<name>Детские исламские раскраски</name>
+<url>https://napominanie-shop.ru/tovar/4833.html</url>
+<price>200</price><currencyId>RUR</currencyId>
+<categoryId>7</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4833.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4833-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4833-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4833-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4833-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🎨 Детские исламские раскраски 🎨 Увлекательные раскраски с добрыми стихами и картинками для детей 📖 Помогают провести досуг с пользой и развивают творческое мышление 🌿 Отличный подарок для маленьких мусульман Цена: 200 ₽</description>
+</offer>
+<offer id="4829" available="true">
+<name>Книга «Большая книга Рамадана»</name>
+<url>https://napominanie-shop.ru/tovar/4829.html</url>
+<price>1450</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4829.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4829-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4829-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4829-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4829-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🌙 Книга «Большая книга Рамадана» 📖 Издательство: Umma Land ✨ Твёрдый переплёт и яркая иллюстрированная обложка 🌙 Замечательное издание к священному месяцу Рамадан Цена: 1 450 ₽</description>
+</offer>
+<offer id="4827" available="true">
+<name>Книга «Мусульманин среди пиратов»</name>
+<url>https://napominanie-shop.ru/tovar/4827.html</url>
+<price>1900</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4827.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4827-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4827-1.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📚 Книга «Мусульманин среди пиратов» 📖 Автор: Хайдар Булгари ✨ Увлекательное произведение для чтения Цена: 1 900 ₽</description>
+</offer>
+<offer id="4824" available="true">
+<name>Я люблю ислам</name>
+<url>https://napominanie-shop.ru/tovar/4824.html</url>
+<price>1700</price><currencyId>RUR</currencyId>
+<categoryId>10</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4824.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4824-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4824-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4824-2.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Я люблю ислам Цена: 1 700 ₽</description>
+</offer>
+<offer id="4820" available="true">
+<name>Книга «Я люблю намаз»</name>
+<url>https://napominanie-shop.ru/tovar/4820.html</url>
+<price>1650</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4820.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4820-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4820-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4820-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4820-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 Книга «Я люблю намаз» 🤲 Полезная книга для изучения намаза ✨ Прекрасный выбор для каждого читателя Цена: 1 650 ₽</description>
+</offer>
 <offer id="4818" available="true">
 <name>⌚ Часы Al-Harameen</name>
 <url>https://napominanie-shop.ru/tovar/4818.html</url>
