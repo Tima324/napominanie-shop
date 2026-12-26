@@ -112,8 +112,9 @@ def multipart(fields, files):
             v = json.dumps(v, ensure_ascii=False)
         out.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode())
     for name, data in files.items():
-        out.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{name}.jpg\"\r\n"
-                   f"Content-Type: image/jpeg\r\n\r\n".encode() + data + b"\r\n")
+        ext, ct = ("mp4", "video/mp4") if data[4:8] == b"ftyp" else ("jpg", "image/jpeg")
+        out.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{name}.{ext}\"\r\n"
+                   f"Content-Type: {ct}\r\n\r\n".encode() + data + b"\r\n")
     out.append(f"--{b}--\r\n".encode())
     return b"".join(out), f"multipart/form-data; boundary={b}"
 
@@ -2164,6 +2165,27 @@ def main_tick(st):
         send_draft(st, d)
         if len(d["photos"]) == 2 and all(p.get("file_id") for p in d["photos"]):
             safe(publish, st, d)
+    if not st.get("harameen_posted") and st.get("owner"):   # один раз: часы Al-Harameen, 7500 ₽ — фото + видео в канал магазина
+        st["harameen_posted"] = True
+        cap = ("⌚ <b>Часы Al-Harameen</b>\n"
+               "✨ Золотистый корпус и стальной браслет\n"
+               "🕰 Арабские цифры на циферблате\n"
+               "📟 Двойной дисплей: стрелки и электронное табло с датой\n"
+               "🎁 Достойный подарок для себя и близких\n\n"
+               "Цена: 7 500 ₽")
+        with open(os.path.join(ROOT, "img/promo/harameen/cover.jpg"), "rb") as a, \
+                open(os.path.join(ROOT, "img/promo/harameen/video.mp4"), "rb") as b:
+            files = {"p0": a.read(), "v0": b.read()}
+        res = safe(api, "sendMediaGroup", files=files, chat_id=CHANNEL,
+                   media=[{"type": "photo", "media": "attach://p0", "caption": cap, "parse_mode": "HTML"},
+                          {"type": "video", "media": "attach://v0", "width": 1072, "height": 1920,
+                           "supports_streaming": True}])
+        ch = CHANNEL.lstrip("@")
+        safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+             text=f"✅ Часы Al-Harameen (7 500 ₽) выложены: t.me/{ch}/{res[0]['message_id']}\nНа сайте появятся через несколько минут."
+             if res else "⚠️ Не получилось выложить часы Al-Harameen — напишите Claude.")
+        if res:
+            st["publish_happened"] = True
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
