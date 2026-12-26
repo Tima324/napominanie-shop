@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-26T12:51+03:00">
+<yml_catalog date="2026-12-26T14:34+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,16 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4818" available="true">
+<name>⌚ Часы Al-Harameen</name>
+<url>https://napominanie-shop.ru/tovar/4818.html</url>
+<price>7500</price><currencyId>RUR</currencyId>
+<categoryId>6</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4818.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4818-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>⌚ Часы Al-Harameen ✨ Золотистый корпус и стальной браслет 🕰 Арабские цифры на циферблате 📟 Двойной дисплей: стрелки и электронное табло с датой 🎁 Достойный подарок для себя и близких Цена: 7 500 ₽</description>
+</offer>
 <offer id="4814" available="true">
 <name>⌚ Женские часы с римскими цифрами</name>
 <url>https://napominanie-shop.ru/tovar/4814.html</url>
