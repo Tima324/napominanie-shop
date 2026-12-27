@@ -46,16 +46,18 @@ if not owner:
 chat = api("getChat", chat_id=CH)
 print("::notice::getChat:", json.dumps({k: chat.get("result", {}).get(k) for k in ("title", "has_protected_content")} if chat.get("ok") else chat, ensure_ascii=False))
 items, miss = [], 0
-for mid in range(1, 400):
+for mid in range(1, int(os.environ.get('LAST', '400')) + 1):
     r = api("forwardMessage", chat_id=owner, from_chat_id=CH, message_id=mid, disable_notification=True)
     if not r.get("ok"):
         d = r.get("description", "")
         if "protected" in d.lower() or "can't be forwarded" in d.lower():
             print("::notice::канал защищён от пересылки:", d); break
+        if mid <= 5:
+            print(f"::notice::forward {mid}: {d}")
         if d == "network":
             continue
         miss += 1
-        if miss > 40:
+        if miss > 400:
             break
         continue
     miss = 0
