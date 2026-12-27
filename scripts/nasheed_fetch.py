@@ -46,7 +46,8 @@ if not owner:
 chat = api("getChat", chat_id=CH)
 print("::notice::getChat:", json.dumps({k: chat.get("result", {}).get(k) for k in ("title", "has_protected_content")} if chat.get("ok") else chat, ensure_ascii=False))
 items, miss = [], 0
-for mid in range(1, int(os.environ.get('LAST', '400')) + 1):
+IDS = [int(x) for x in os.environ.get('IDS', '').split()]
+for mid in (IDS or range(1, int(os.environ.get('LAST', '400')) + 1)):
     r = api("forwardMessage", chat_id=owner, from_chat_id=CH, message_id=mid, disable_notification=True)
     if not r.get("ok"):
         d = r.get("description", "")

@@ -1,7 +1,12 @@
 name: Скачать нашиды из канала
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Номера постов через пробел (пусто — только список)"
+        default: ""
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -16,8 +21,20 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           LAST: "130"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nasheeds
-          path: nasheeds/
-          retention-days: 3
+          IDS: ${{ inputs.ids }}
+      - name: Первая минута каждого нашида → posts/nasheeds
+        if: ${{ inputs.ids != '' }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          mkdir -p posts/nasheeds
+          for f in nasheeds/*; do
+            case "$f" in *.json) continue;; esac
+            n=$(basename "${f%.*}")
+            ffmpeg -v error -i "$f" -t 60 -vn -c:a aac -b:a 128k -y "posts/nasheeds/$n.m4a"
+          done
+          cp nasheeds/list.json posts/nasheeds/list.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts/nasheeds
+          git commit -qm "Нашиды для видео (первая минута)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
