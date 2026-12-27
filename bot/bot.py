@@ -2264,6 +2264,22 @@ def main_tick(st):
         d["price"] = d["sug"]
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("quiz_dedup_v1") and st.get("owner"):   # один раз: перепроверить запланированную викторину на повторы
+        st["quiz_dedup_v1"] = True
+        qz = st.setdefault("quiz", {})
+        p = qz.get("plan")
+        bank = quiz_bank()
+        skipped = []
+        while p and not p.get("posted") and quiz_dup(st, bank[p["q"]][1], bank[p["q"]][2], ):
+            skipped.append(bank[p["q"]][1])
+            qz.setdefault("used", []).append(p["q"])
+            quiz_next(st, p["day"])
+            p = qz.get("plan")
+        safe(api, "sendMessage", chat_id=st["owner"], parse_mode="HTML",
+             text="🧩 <b>Проверка викторин на повторы включена.</b>\nТеперь перед каждой викториной я сверяю вопрос со всеми, "
+                  "что уже выходили в @napominanie444, и похожие пропускаю."
+                  + (("\n\nПропустил запланированные (уже были похожие):\n" + "\n".join("• " + html.escape(x) for x in skipped))
+                     if skipped else ""))
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
@@ -2437,6 +2453,52 @@ def main_on_message(st, msg):
 
 
 # ---------- викторины ----------
+def channel_polls(st, force=False):
+    """Вопросы всех викторин, которые уже выходили в @napominanie444 (с публичной страницы канала; кэш на 6 часов)."""
+    c = st.get("chan_polls") or {}
+    if not force and c.get("t", 0) > time.time() - 6 * 3600 and c.get("q"):
+        return c["q"]
+    found, before = {}, None
+    for _ in range(60):
+        try:
+            page = fetch(f"https://t.me/s/{MAIN_CHANNEL.lstrip('@')}" + (f"?before={before}" if before else ""))
+        except Exception:  # noqa: BLE001
+            break
+        ids = [int(x) for x in re.findall(r'data-post="[^/"]+/(\d+)"', page)]
+        if not ids:
+            break
+        for m in re.finditer(r'data-post="[^/"]+/(\d+)"(.*?)(?=data-post=|\Z)', page, re.S):
+            q = re.search(r'tgme_widget_message_poll_question">(.*?)</div>', m.group(2), re.S)
+            if q:
+                found[m.group(1)] = html.unescape(re.sub(r"<[^>]+>", "", q.group(1))).strip()
+        nb = min(ids)
+        if before and nb >= before:
+            break
+        before = nb
+    if found:
+        st["chan_polls"] = {"t": time.time(), "q": found}
+    return found or c.get("q") or {}
+
+
+def quiz_taken(st, skip_q=None):
+    """Уже звучавшие вопросы: из канала + серия «Рамадан» (опубликованные и запланированные)."""
+    qs = list(channel_polls(st).values())
+    rq = st.get("rq") or {}
+    for k, it in (rq.get("items") or {}).items():
+        if int(k) > 0 and it.get("st") in ("posted", "sched"):
+            try:
+                qs.append(rq_bank().QUIZ[int(k) - 1][1])
+            except IndexError:
+                pass
+    return [q for q in qs if q != skip_q]
+
+
+def quiz_dup(st, q, ans, skip_q=None):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from quiz_sim import quiz_similar
+    return next((t for t in quiz_taken(st, skip_q) if quiz_similar(q, t, ans)), None)
+
+
 def quiz_bank():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from quiz_bank import QUIZ
@@ -2462,10 +2524,19 @@ def quiz_next(st, day=None):
     used = qs.setdefault("used", [])
     bank = quiz_bank()
     free = [i for i in range(len(bank)) if i not in used]
+    for i in list(free):                    # похожие на уже выходившие — не публикуем
+        if quiz_dup(st, bank[i][1], bank[i][2]):
+            used.append(i)
+            free.remove(i)
     if not free:
-        used.clear()
-        free = list(range(len(bank)))
-        safe(api, "sendMessage", chat_id=st["owner"], text="🧩 Все викторины из банка уже были — начинаю по кругу. Напишите мне, если нужны новые вопросы.")
+        qs["plan"] = None
+        if not qs.get("empty_note"):
+            qs["empty_note"] = True
+            safe(api, "sendMessage", chat_id=st["owner"],
+                 text="🧩 Новых викторин не осталось: все вопросы банка уже выходили или похожи на вышедшие. "
+                      "Попросите Claude добавить новые вопросы.")
+        return
+    qs["empty_note"] = False
     q = free[0]
     day = day or qs.get("next_day") or QUIZ_START_DAY
     at, fol = quiz_pick_time(day)
@@ -2510,6 +2581,18 @@ def quiz_post(st):
     import random
     p = st["quiz"]["plan"]
     e, q, c, w, f = quiz_bank()[p["q"]]
+    dup = quiz_dup(st, q, c)
+    if dup:                                  # за это время в канале вышла похожая — берём другую
+        st["quiz"]["used"].append(p["q"])
+        safe(api, "sendMessage", chat_id=st["owner"],
+             text=f"🧩 Пропустил викторину «{q}» — в канале уже была похожая: «{dup}». Беру другой вопрос.")
+        day, at, fol = p["day"], p["at"], p["fol"]
+        quiz_next(st, day)
+        if st["quiz"].get("plan"):
+            st["quiz"]["plan"]["at"], st["quiz"]["plan"]["fol"] = at, fol
+            return quiz_post(st)
+        return
+    p = st["quiz"]["plan"]
     opts = w[:] + [c]
     random.shuffle(opts)
     opts.append("Не знаю, но очень хочу узнать ответ")
@@ -2576,7 +2659,7 @@ def quiz_handle_cb(st, cq, act):
     if act == "swap":
         bank = quiz_bank()
         used = set(st["quiz"].get("used", []))
-        free = [i for i in range(len(bank)) if i not in used and i != p["q"]]
+        free = [i for i in range(len(bank)) if i not in used and i != p["q"] and not quiz_dup(st, bank[i][1], bank[i][2])]
         if free:
             p["q"] = ([i for i in free if i > p["q"]] or free)[0]
         quiz_preview(st)
@@ -2679,6 +2762,14 @@ def rq_publish(st, i):
     if i == 0:
         api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.INTRO, parse_mode="HTML", disable_web_page_preview=True)
     else:
+        q, c = rb.QUIZ[i - 1][1], rb.QUIZ[i - 1][2]
+        dup = quiz_dup(st, q, c, skip_q=q)
+        if dup:
+            it["st"] = "no"
+            rq_refresh(st, i)
+            safe(api, "sendMessage", chat_id=st["owner"],
+                 text=f"🧩 Рамадан, викторина {i}: не публикую — в канале уже была похожая «{dup}».")
+            return
         rq_poll(MAIN_CHANNEL, i)
         time.sleep(1)
         api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.QUIZ[i - 1][4], parse_mode="HTML", disable_web_page_preview=True)
