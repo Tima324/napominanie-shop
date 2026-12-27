@@ -2244,6 +2244,26 @@ def main_tick(st):
              if res else "⚠️ Не получилось выложить часы Al-Harameen — напишите Claude.")
         if res:
             st["publish_happened"] = True
+    if not st.get("surprise_box_draft") and st.get("owner"):   # один раз: коробка «Сюрприз» (опт 64 / розница 80) — черновик на проверку
+        st["surprise_box_draft"] = True
+        photos = []
+        for k in range(1, 7):
+            key = f"local:surprise/{k}"
+            with open(os.path.join(ROOT, f"img/promo/surprise/{k}.jpg"), "rb") as fh:
+                IMG_CACHE[key] = fh.read()
+            photos.append({"url": key})
+        did = str(st["next"]); st["next"] += 1
+        d = {"id": did, "src": None, "v": 2, "photos": photos, "status": "new", "t": int(time.time()), "h": [],
+             "opt": 64, "retail": 80, "sim": [], "dup": None, "wm_checked": WM_VER, "ai": 1,
+             "text": "🎁 Коробка «Сюрприз» к Рамадану и Иду\n"
+                     "📐 Размер: 11×6×25 см\n"
+                     "⚖️ Вмещает до 550 г сладостей и подарков\n"
+                     "🎨 Несколько дизайнов на выбор\n"
+                     "✨ Красивая упаковка для детских подарков к празднику"}
+        d["sug"], d["why"] = suggest_for(d)
+        d["price"] = d["sug"]
+        st["drafts"][did] = d
+        send_draft(st, d)
     if not st.get("site_link_story_sent"):  # один раз: история «каталог на сайте» с местом под ссылку
         st["site_link_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/site-link-story.jpg"), "rb") as f:
