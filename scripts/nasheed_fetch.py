@@ -13,13 +13,31 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def api(method, **p):
-    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/{method}", data=json.dumps(p).encode(),
-                                 headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        return json.loads(e.read() or b"{}")
+    for k in range(5):
+        req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/{method}", data=json.dumps(p).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            d = json.loads(e.read() or b"{}")
+            if e.code == 429:
+                time.sleep(d.get("parameters", {}).get("retry_after", 5) + 1)
+                continue
+            return d
+        except OSError:
+            time.sleep(3 * (k + 1))
+    return {"ok": False, "description": "network"}
+
+
+def download(url, path):
+    for k in range(5):
+        try:
+            urllib.request.urlretrieve(url, path)
+            return True
+        except OSError:
+            time.sleep(3 * (k + 1))
+    return False
 
 
 owner = json.load(open("bot/state.json", encoding="utf-8")).get("owner")
@@ -34,6 +52,8 @@ for mid in range(1, 400):
         d = r.get("description", "")
         if "protected" in d.lower() or "can't be forwarded" in d.lower():
             print("::notice::канал защищён от пересылки:", d); break
+        if d == "network":
+            continue
         miss += 1
         if miss > 40:
             break
@@ -52,8 +72,8 @@ for mid in range(1, 400):
         if f.get("ok"):
             ext = os.path.splitext(f["result"]["file_path"])[1] or ".bin"
             path = f"{OUT}/{mid:03d}{ext}"
-            urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{TOKEN}/{f['result']['file_path']}", path)
-            it["file"] = path
+            if download(f"https://api.telegram.org/file/bot{TOKEN}/{f['result']['file_path']}", path):
+                it["file"] = path
     items.append(it)
     time.sleep(0.4)
 json.dump(items, open(f"{OUT}/list.json", "w"), ensure_ascii=False, indent=1)
