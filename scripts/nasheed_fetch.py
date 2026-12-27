@@ -50,8 +50,10 @@ for mid in range(1, int(os.environ.get('LAST', '400')) + 1):
     r = api("forwardMessage", chat_id=owner, from_chat_id=CH, message_id=mid, disable_notification=True)
     if not r.get("ok"):
         d = r.get("description", "")
-        if "protected" in d.lower() or "can't be forwarded" in d.lower():
-            print("::notice::канал защищён от пересылки:", d); break
+        if "can't be forwarded" in d.lower():
+            prot = locals().get("prot", 0) + 1
+            if prot in (1, 10, 50):
+                print(f"::notice::{mid}: нельзя переслать ({prot})")
         if mid <= 5:
             print(f"::notice::forward {mid}: {d}")
         if d == "network":
