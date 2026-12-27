@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-27T12:48+03:00">
+<yml_catalog date="2026-12-27T15:22+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,18 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4861" available="true">
+<name>Сервировочные салфетки 6в1</name>
+<url>https://napominanie-shop.ru/tovar/4861.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4861-0.jpg</picture>
+<description>🍽 Сервировочные салфетки 6в1
+✨ Набор сервировочных салфеток для красивой подачи
+🌙 Прекрасное украшение для праздничного стола
+
+Цена: 850 ₽</description>
+</offer>
 <offer id="4855" available="true">
 <name>Коробка «Сюрприз» к Рамадану и Иду</name>
 <url>https://napominanie-shop.ru/tovar/4855.html</url>
