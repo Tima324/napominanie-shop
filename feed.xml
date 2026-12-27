@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-27T08:39+03:00">
+<yml_catalog date="2026-12-27T10:39+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,29 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4851" available="true">
+<name>Книга «Различие в поклонении мусульман и язычников»</name>
+<url>https://napominanie-shop.ru/tovar/4851.html</url>
+<price>1200</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4851.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4851-0.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4851-1.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4851-2.webp</picture>
+<picture>https://napominanie-shop.ru/img/p/4851-3.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 Книга «Различие в поклонении мусульман и язычников» ✍️ Автор: Шейхуль-Ислам Ибн Таймийя 📖 Объём: 336 страниц 💡 В труде подробно разбираются основы единобожия, отличие искренней веры от многобожия и путь сподвижников ✨ Ценное руководство для каждого, кто стремится искренне очистить свою веру Цена: 1 200 ₽</description>
+</offer>
+<offer id="4850" available="true">
+<name>Книга «Расскажите мне про Рамадан»</name>
+<url>https://napominanie-shop.ru/tovar/4850.html</url>
+<price>380</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4850.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4850-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 Книга «Расскажите мне про Рамадан» ✨ Автор: Амина Исраилова 🌙 Прекрасное издание для детей 📚 Полезная и увлекательная книга Цена: 380 ₽</description>
+</offer>
 <offer id="4849" available="true">
 <name>Книга «Мой любимый Рамадан»</name>
 <url>https://napominanie-shop.ru/tovar/4849.html</url>
