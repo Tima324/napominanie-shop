@@ -61,13 +61,13 @@ def make(name, kind, src, html, dur, shade="bottom", pre=""):
     ins, bgf = bg_filter(kind, src, dur)
     grade = "eq=contrast=1.05:saturation=1.05,colorbalance=rs=0.04:gs=0.0:bs=-0.04,vignette=PI/4.5"
     if shade == "full":
-        sh = f"drawbox=x=0:y=0:w={W}:h={H}:color=0x140508@0.55:t=fill"
+        sh = f"drawbox=x=0:y=0:w={W}:h={H}:color=0x140508@0.42:t=fill"
     elif shade == "bottom":
         sh = f"drawbox=x=0:y=0:w={W}:h={H}:color=0x140508@0.25:t=fill"
     else:
         sh = "null"
     f = (f"{bgf};[bg]{pre}{grade},{sh}[g];[1:v]format=rgba,fade=t=in:st=0.6:d=1.0:alpha=1[o];"
-         f"[g][o]overlay=0:0:shortest=0,fade=t=in:st=0:d=0.6,fade=t=out:st={dur-0.7}:d=0.7,format=yuv420p[v]")
+         f"[g][o]overlay=0:0:shortest=0,format=yuv420p[v]")
     cmd = ["ffmpeg", "-v", "error", *ins, "-loop", "1", "-i", png, "-filter_complex", f, "-map", "[v]",
            "-t", str(dur), "-an", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-movflags", "+faststart", "-y", f"{OUT}/{name}.mp4"]
     subprocess.run(cmd, check=True)
