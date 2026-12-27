@@ -1,0 +1,22 @@
+name: Скачать нашиды из канала
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: bot/state.json
+          key: bot-state-nasheed-${{ github.run_id }}
+          restore-keys: bot-state-
+      - run: python3 scripts/nasheed_fetch.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nasheeds
+          path: nasheeds/
+          retention-days: 3
