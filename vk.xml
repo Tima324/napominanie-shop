@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-27T10:39+03:00">
+<yml_catalog date="2026-12-27T12:48+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,22 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4855" available="true">
+<name>Коробка «Сюрприз» к Рамадану и Иду</name>
+<url>https://napominanie-shop.ru/tovar/4855.html</url>
+<price>160</price><currencyId>RUR</currencyId>
+<categoryId>8</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4855-0.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4855-1.jpg</picture>
+<picture>https://napominanie-shop.ru/img/vk/4855-2.jpg</picture>
+<description>🎁 Коробка «Сюрприз» к Рамадану и Иду
+📐 Размер: 11×6×25 см
+⚖️ Вмещает до 550 г сладостей и подарков
+🎨 Несколько дизайнов на выбор
+✨ Красивая упаковка для детских подарков к празднику
+
+Цена: 160 ₽</description>
+</offer>
 <offer id="4851" available="true">
 <name>Книга «Различие в поклонении мусульман и язычников»</name>
 <url>https://napominanie-shop.ru/tovar/4851.html</url>
