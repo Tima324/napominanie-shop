@@ -1,8 +1,11 @@
-import json, sys
+import json, subprocess, sys
+import numpy as np
 from faster_whisper import WhisperModel
 src, out = sys.argv[1], sys.argv[2]
 m = WhisperModel("large-v3", device="cpu", compute_type="int8")
-segs, info = m.transcribe(src, language="ru", word_timestamps=True, vad_filter=False, beam_size=5)
+pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+segs, info = m.transcribe(audio, language="ru", word_timestamps=True, vad_filter=False, beam_size=5)
 res = []
 for s in segs:
     res.append({"start": s.start, "end": s.end, "text": s.text.strip(),
