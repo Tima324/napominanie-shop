@@ -5,6 +5,9 @@ on:
       file:
         description: "Аудио в репозитории"
         default: "posts/src/qadar.m4a"
+      lang:
+        description: "Язык (auto, ru, ar)"
+        default: "auto"
 permissions:
   contents: write
 jobs:
@@ -16,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install --quiet faster-whisper
-      - run: python3 scripts/transcribe.py "${{ inputs.file }}" "${{ inputs.file }}.json"
+      - run: python3 scripts/transcribe.py "${{ inputs.file }}" "${{ inputs.file }}.json" "${{ inputs.lang }}"
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
