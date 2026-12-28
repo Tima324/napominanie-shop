@@ -1,0 +1,22 @@
+name: Распознать речь
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Аудио в репозитории"
+        default: "posts/src/qadar.m4a"
+permissions:
+  contents: write
+jobs:
+  stt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet faster-whisper
+      - run: python3 scripts/transcribe.py "${{ inputs.file }}" "${{ inputs.file }}.json"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.file }}.json"
+          git commit -qm "Распознанная речь: ${{ inputs.file }}" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
