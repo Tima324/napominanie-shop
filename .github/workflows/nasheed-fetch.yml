@@ -5,6 +5,9 @@ on:
       ids:
         description: "Номера постов через пробел (пусто — только список)"
         default: ""
+      secs:
+        description: "Сколько секунд сохранить"
+        default: "60"
 permissions:
   contents: write
 jobs:
@@ -30,7 +33,7 @@ jobs:
           for f in nasheeds/*; do
             case "$f" in *.json) continue;; esac
             n=$(basename "${f%.*}")
-            ffmpeg -v error -i "$f" -t 60 -vn -c:a aac -b:a 128k -y "posts/nasheeds/$n.m4a"
+            ffmpeg -v error -i "$f" -t "${{ inputs.secs }}" -vn -c:a aac -b:a 128k -y "posts/nasheeds/$n.m4a"
           done
           cp nasheeds/list.json posts/nasheeds/list.json
           git config user.name "github-actions[bot]"
