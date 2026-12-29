@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-29T10:01+03:00">
+<yml_catalog date="2026-12-29T13:34+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,46 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4868" available="true">
+<name>Посуда гипсовая</name>
+<url>https://napominanie-shop.ru/tovar/4868.html</url>
+<price>3400</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4868.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4868-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🍽️ Посуда гипсовая ✨ Изделие выполнено из гипса 🎁 Прекрасный выбор для вашего дома Цена: 3 400 ₽</description>
+</offer>
+<offer id="4867" available="true">
+<name>Посуда из гипса</name>
+<url>https://napominanie-shop.ru/tovar/4867.html</url>
+<price>2350</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4867.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4867-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🥣 Посуда из гипса ✨ Изготовлена из качественного гипса 🕌 Красивое оформление с узорами Цена: 2 350 ₽</description>
+</offer>
+<offer id="4866" available="true">
+<name>Посуда из гипса</name>
+<url>https://napominanie-shop.ru/tovar/4866.html</url>
+<price>2200</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4866.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4866-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🏺 Посуда из гипса ✨ Изделие выполнено из гипса. 🌿 Пусть эта посуда украсит ваш дом. Цена: 2 200 ₽</description>
+</offer>
+<offer id="4865" available="true">
+<name>Посуда из гипса</name>
+<url>https://napominanie-shop.ru/tovar/4865.html</url>
+<price>2050</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4865.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4865-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>🥣 Посуда из гипса ✨ Изготовлена из качественного гипса 🕌 Красивый дизайн в восточном стиле 🤲 Прекрасно подойдет для вашего дома Цена: 2 050 ₽</description>
+</offer>
 <offer id="4864" available="true">
 <name>Сподвижники</name>
 <url>https://napominanie-shop.ru/tovar/4864.html</url>
