@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-29T13:34+03:00">
+<yml_catalog date="2026-12-29T19:04+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,20 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4869" available="true">
+<name>Книга «Месяц Рамадан — это время, относящееся к последней жизни»</name>
+<url>https://napominanie-shop.ru/tovar/4869.html</url>
+<price>850</price><currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4869-0.jpg</picture>
+<description>📖 Книга «Месяц Рамадан — это время, относящееся к последней жизни»
+✍️ Автор: шейх &#x27;Абдур-Раззак аль-Бадр.
+🌙 Рассказывает о ценности и дарах благословенного месяца Рамадан.
+🤲 Раскрывает влияние шариатских поминаний (азкаров) на избавление от тревоги и грусти.
+✨ Полезное духовное наставление для каждого мусульманина.
+
+Цена: 850 ₽</description>
+</offer>
 <offer id="4868" available="true">
 <name>Посуда гипсовая</name>
 <url>https://napominanie-shop.ru/tovar/4868.html</url>
