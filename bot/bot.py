@@ -2183,6 +2183,15 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("donate_post2_sent") and st.get("owner"):  # один раз: новый вариант поста о поддержке — владельцу на проверку
+        st["donate_post2_sent"] = True
+        st["donate_post_sent"] = True
+        with open(os.path.join(ROOT, "img/posts/donate2.jpg"), "rb") as f, \
+                open(os.path.join(ROOT, "img/posts/donate2.html"), encoding="utf-8") as c:
+            safe(api, "sendMessage", chat_id=st["owner"],
+                 text="🤍 Новый вариант поста о поддержке 👇 Прежний можно отклонить кнопкой «Не надо».")
+            safe(api, "sendPhoto", files={"photo": f.read()}, chat_id=st["owner"], parse_mode="HTML",
+                 caption=c.read().strip(), reply_markup=PLAN_KB)
     if not st.get("donate_post_sent") and st.get("owner"):  # один раз: пост о поддержке канала — владельцу на проверку
         st["donate_post_sent"] = True
         with open(os.path.join(ROOT, "img/posts/donate.jpg"), "rb") as f, \
