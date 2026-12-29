@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('http://localhost:8804/p.html');await p.evaluate(()=>window.ready);const a=process.argv.slice(2),sv=async(t,f)=>fs.writeFileSync(f,Buffer.from((await p.evaluate(t=>window.f(t),t)).split(',')[1],'base64'));
+if(a[0]=='part'){for(let i=+a[1];i<+a[2];i+=4)await sv(i/30,`o/${String(i).padStart(5,'0')}.jpg`)}else for(const t of a)await sv(+t,`t_${t}.jpg`);await b.close()})()

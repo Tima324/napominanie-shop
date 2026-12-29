@@ -1,0 +1,2 @@
+for i in 0 1 2 3; do node r.js part $i 1818 & done; wait
+ffmpeg -v error -y -framerate 30 -i o/%05d.jpg -i c.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af "volume=3.5dB,alimiter=limit=0.84:level=false" -c:v libx264 -preset veryfast -crf 21 -maxrate 5500k -bufsize 11M -c:a aac -b:a 192k -ar 44100 -shortest -movflags +faststart nuh.mp4; echo done
