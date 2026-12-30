@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-30T10:08+03:00">
+<yml_catalog date="2026-12-30T10:42+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,18 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4880" available="true">
+<name>Посуда из гипса</name>
+<url>https://napominanie-shop.ru/tovar/4880.html</url>
+<price>2100</price><currencyId>RUR</currencyId>
+<categoryId>2</categoryId>
+<picture>https://napominanie-shop.ru/img/vk/4880-0.jpg</picture>
+<description>🍽️ Посуда из гипса
+🤍 Материал: гипс
+✨ Прекрасное дополнение для вашего интерьера
+
+Цена: 2 100 ₽</description>
+</offer>
 <offer id="4870" available="true">
 <name>Руководство для супругов</name>
 <url>https://napominanie-shop.ru/tovar/4870.html</url>
