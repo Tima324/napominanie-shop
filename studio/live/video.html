@@ -15,7 +15,7 @@ window.f=async t=>{const n=Math.round(t*30),im=new Image();im.src='bg_'+K.v+'/'+
  // дождь
  const rn=0;if(rn>0)for(let k=0;k<2;k++)for(const q of RN){const v=1900+1200*q[2],y=(((q[1]+k*.37)*2200+t*v)%2200)-150,X=((q[0]+k*.51)%1)*1400-60-y*.16;x.strokeStyle=`rgba(214,228,240,${(.07+.24*q[2])*rn})`;x.lineWidth=1+1.8*q[2];x.beginPath();x.moveTo(X,y);x.lineTo(X-12,y+70+60*q[2]);x.stroke()}
  if(i>0&&!K.soft&&K.fl.includes(i)&&dt<.12){x.fillStyle=`rgba(236,242,255,${.34*(1-dt/.12)})`;x.fillRect(0,0,W,H)}
- const br=K.br[i];let g=x.createLinearGradient(0,240,0,1120);g.addColorStop(0,'rgba(3,6,12,0)');g.addColorStop(.35,`rgba(3,6,12,${br})`);g.addColorStop(.7,`rgba(3,6,12,${br})`);g.addColorStop(1,'rgba(3,6,12,0)');x.fillStyle=g;x.fillRect(0,240,W,880);
+ const br=K.br[i];let g=x.createLinearGradient(0,240,0,1120);g.addColorStop(0,'rgba(3,6,12,0)');g.addColorStop(.35,`rgba(3,6,12,${br})`);g.addColorStop(.76,`rgba(3,6,12,${br})`);g.addColorStop(1,'rgba(3,6,12,0)');x.fillStyle=g;x.fillRect(0,240,W,880);
  g=x.createLinearGradient(0,0,0,340);g.addColorStop(0,'rgba(3,6,12,.82)');g.addColorStop(1,'rgba(3,6,12,0)');x.fillStyle=g;x.fillRect(0,0,W,340);
  g=x.createLinearGradient(0,1420,0,1760);g.addColorStop(0,'rgba(3,6,12,0)');g.addColorStop(1,'rgba(3,6,12,.9)');x.fillStyle=g;x.fillRect(0,1420,W,500);
  name(K.ar,K.sub);sign();
