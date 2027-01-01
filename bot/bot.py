@@ -2183,6 +2183,9 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("promo3_sent") and st.get("owner"):   # один раз: акция — 2 альбома с кнопкой в оба канала + сторис
+        st["promo3_sent"] = st["ozon_promo2_sent"] = st["ozon_promo_sent"] = True
+        send_promo_pack(st)
     if not st.get("ozon_promo2_sent") and st.get("owner"):   # один раз: акция «доставка от 5000 ₽» — альбом владельцу
         st["ozon_promo2_sent"] = st["ozon_promo_sent"] = True
         if st.get("owner"):
@@ -2927,6 +2930,94 @@ def draft_by_ctrl(st, mid):
     return None
 
 
+PROMO_TAIL = ("Доставка через Ozon, 7–10 дней.\n"
+              "Каталог: napominanie-shop.ru\n\n"
+              "Заказ: @timaev_e · WhatsApp +7 988 092-96-96")
+PROMOS = {
+    "dom": ("img/promo/dostavka",
+            "Бесплатная доставка от 5 000 ₽\n"
+            "Акция 3 дня — до понедельника, 4 января\n\n"
+            "Рамадан уже через несколько недель, ин шаа Аллах. Время подготовить дом и подарки для близких заранее.\n\n"
+            "Коврик плюшевый, 70×130 см — 3 000 ₽\n"
+            "Бахурница люкс — 1 500 ₽\n"
+            "Аромакомплект 3 в 1, подарочная коробка — 1 300 ₽\n"
+            "Светильник «Рамадан» — 1 350 ₽\n"
+            "Чаша на светильнике с луной — 1 650 ₽\n"
+            "Лукумница с полумесяцем — 1 150 ₽\n\n" + PROMO_TAIL),
+    "knigi": ("img/promo/knigi",
+              "Книги с бесплатной доставкой от 5 000 ₽\n"
+              "Акция 3 дня — до понедельника, 4 января\n\n"
+              "Хорошая книга — лучший подарок себе и близким, особенно перед Рамаданом.\n\n"
+              "Завет с Авраамом — 2 050 ₽\n"
+              "Сподвижницы. Сотворившие историю, но забытые уммой — 1 350 ₽\n"
+              "Мусульманин среди пиратов — 1 900 ₽\n"
+              "Большая книга Рамадана — 1 450 ₽\n"
+              "Тени Аль-Андалуса — 1 300 ₽\n"
+              "Путь двух переселений — 2 200 ₽\n\n" + PROMO_TAIL.replace("Каталог:", "Все книги:")),
+}
+
+
+def promo_caption(text):
+    first, _, rest = text.partition("\n")
+    return f"<b>{html.escape(first)}</b>\n" + html.escape(rest)
+
+
+def send_promo_pack(st):
+    """Акция: альбомы владельцу с кнопкой «в оба канала», затем сторис файлами для скачивания."""
+    owner = st["owner"]
+    safe(api, "sendMessage", chat_id=owner,
+         text="🛍 Акция «бесплатная доставка от 5 000 ₽» — всё готово 👇\n\n"
+              "1) Два поста-альбома: под каждым кнопка «Опубликовать в оба канала» (магазин и @napominanie444).\n"
+              "2) Ниже — сторис файлами: скачайте и выложите в сторис Telegram, ВК и статус WhatsApp.\n\n"
+              "Прежние варианты поста акции, если приходили, отклоните.")
+    st.setdefault("promo", {})
+    for key, (folder, text) in PROMOS.items():
+        cap = promo_caption(text)
+        files, media = {}, []
+        for k in range(1, 7):
+            with open(os.path.join(ROOT, folder, f"{k}.jpg"), "rb") as fh:
+                files[f"p{k}"] = fh.read()
+            m = {"type": "photo", "media": f"attach://p{k}"}
+            if k == 1:
+                m.update(caption=cap, parse_mode="HTML")
+            media.append(m)
+        msgs = safe(api, "sendMediaGroup", files=files, chat_id=owner, media=media) or []
+        ids = [m["photo"][-1]["file_id"] for m in msgs if m.get("photo")]
+        if not ids:
+            continue
+        st["promo"][key] = {"ids": ids, "cap": cap}
+        safe(api, "sendMessage", chat_id=owner, text="☝️ " + ("Товары для дома" if key == "dom" else "Книги"),
+             reply_parameters={"message_id": msgs[0]["message_id"], "allow_sending_without_reply": True},
+             reply_markup={"inline_keyboard": [[{"text": "🚀 Опубликовать в оба канала", "callback_data": f"pr:pub:{key}"},
+                                                {"text": "❌ Не надо", "callback_data": f"pr:no:{key}"}]]})
+    for folder, name in (("img/promo/dostavka", "Сторис — товары для дома"), ("img/promo/knigi", "Сторис — книги")):
+        with open(os.path.join(ROOT, folder, "story.jpg"), "rb") as fh:
+            data = fh.read()
+        safe(api, "sendPhoto", files={"photo": data}, chat_id=owner, caption=name)
+        safe(api, "sendDocument", files={"document": data}, chat_id=owner,
+             caption=name + " — файл в полном качестве, для скачивания")
+
+
+def promo_cb(st, cq):
+    _, act, key = cq["data"].split(":", 2)
+    msg = cq.get("message") or {}
+    safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=msg.get("message_id"),
+         reply_markup={"inline_keyboard": []})
+    p = (st.get("promo") or {}).get(key)
+    if act == "no" or not p:
+        safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Хорошо, не публикую")
+        return
+    links = []
+    for ch in (CHANNEL, MAIN_CHANNEL):
+        media = [{"type": "photo", "media": fid} for fid in p["ids"]]
+        media[0].update(caption=p["cap"], parse_mode="HTML")
+        r = safe(api, "sendMediaGroup", chat_id=ch, media=media)
+        links.append(f"✅ t.me/{ch.lstrip('@')}/{r[0]['message_id']}" if r else f"⚠️ {ch}: не получилось")
+    safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Готово")
+    safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+         text="Опубликовано:\n" + "\n".join(links))
+
+
 def handle_callback(st, cq):
     if not is_owner(st, cq.get("from")):
         safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Нет доступа")
@@ -2965,6 +3056,9 @@ def handle_callback(st, cq):
             handle_review_cb(st, cq, rm.group(1), rm.group(2))
         except Exception as e:  # noqa: BLE001
             safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Ошибка: " + str(e)[:150])
+        return
+    if (cq.get("data") or "").startswith("pr:"):
+        promo_cb(st, cq)
         return
     if cq.get("data") in ("dc:pub", "dc:no"):   # ежедневная карточка (bot/daily/post.py)
         msg = cq.get("message") or {}
