@@ -2183,6 +2183,14 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("sait_story_sent") and st.get("owner"):   # один раз: сторис «ещё больше на сайте»
+        st["sait_story_sent"] = True
+        with open(os.path.join(ROOT, "img/promo/sait/story.jpg"), "rb") as fh:
+            data = fh.read()
+        safe(api, "sendPhoto", files={"photo": data}, chat_id=st["owner"],
+             caption="Сторис «Ещё больше — на нашем сайте» — выложите после сторис акции, прикрепите ссылку napominanie-shop.ru")
+        safe(api, "sendDocument", files={"document": data}, chat_id=st["owner"],
+             caption="То же — файл в полном качестве, для скачивания")
     if not st.get("promo3_sent") and st.get("owner"):   # один раз: акция — 2 альбома с кнопкой в оба канала + сторис
         st["promo3_sent"] = st["ozon_promo2_sent"] = st["ozon_promo_sent"] = True
         send_promo_pack(st)
