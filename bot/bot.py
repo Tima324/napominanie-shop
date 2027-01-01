@@ -2183,6 +2183,32 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("ozon_promo_sent") and st.get("owner"):   # один раз: акция «доставка от 5000 ₽» — альбом владельцу
+        st["ozon_promo_sent"] = True
+        photos = []
+        for k in range(1, 7):
+            key = f"local:dostavka/{k}"
+            with open(os.path.join(ROOT, f"img/promo/dostavka/{k}.jpg"), "rb") as fh:
+                IMG_CACHE[key] = fh.read()
+            photos.append({"url": key})
+        did = str(st["next"]); st["next"] += 1
+        d = {"id": did, "src": None, "v": 2, "photos": photos, "status": "new", "t": int(time.time()), "h": [],
+             "opt": None, "retail": None, "price": None, "sug": None, "why": "акция", "sim": [], "dup": None,
+             "wm_checked": WM_VER,
+             "text": "🤍 Бесплатная доставка от 5 000 ₽ — до воскресенья\n\n"
+                     "Рамадан уже через несколько недель, ин шаа Аллах. Самое время собрать всё для дома "
+                     "и для близких заранее 🌙\n\n"
+                     "🕌 Плюшевый коврик 70×130 — 3 000 ₽\n"
+                     "🪔 Бахурница люкс — 1 500 ₽\n"
+                     "🌿 Аромакомплект 3в1 в подарочной коробке — 1 300 ₽\n"
+                     "✨ Светильник «Рамадан» — 1 350 ₽\n"
+                     "🌙 Чаша на светильнике с луной — 1 650 ₽\n"
+                     "🍬 Лукумница с полумесяцем — 1 150 ₽\n\n"
+                     "📦 Отправляем через Ozon, доставка около 3 дней\n"
+                     "🛍 Весь каталог: napominanie-shop.ru\n\n"
+                     "Заказать: @timaev_e или WhatsApp +7 988 092-96-96 🤍"}
+        st["drafts"][did] = d
+        send_draft(st, d)
     if not st.get("donate_post3_sent") and st.get("owner"):  # один раз: пост о поддержке с упоминанием кнопки — владельцу на проверку
         st["donate_post3_sent"] = st["donate_post2_sent"] = st["donate_post_sent"] = True
         with open(os.path.join(ROOT, "img/posts/donate3.jpg"), "rb") as f, \
