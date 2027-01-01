@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2027-01-01T20:02+03:00">
+<yml_catalog date="2027-01-01T20:10+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,16 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4903" available="true">
+<name>Книга «Жизнь Пророка Мухаммада»</name>
+<url>https://napominanie-shop.ru/tovar/4903.html</url>
+<price>1150</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4903.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4903-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>📖 Книга «Жизнь Пророка Мухаммада» 👤 Автор: Абуль-Хасан ан-Надви 📄 Количество страниц: 552 ✨ Полезное и глубокое издание для каждого читателя Цена: 1 150 ₽</description>
+</offer>
 <offer id="4902" available="true">
 <name>«Путь хадиса от Пророка до аль-Бухари»</name>
 <url>https://napominanie-shop.ru/tovar/4902.html</url>
