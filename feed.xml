@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2027-01-02T13:46+03:00">
+<yml_catalog date="2027-01-02T13:52+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -3906,7 +3906,7 @@
 <offer id="4003" available="true">
 <name>Серия «Я люблю…»</name>
 <url>https://napominanie-shop.ru/tovar/4003.html</url>
-<price>1200</price><currencyId>RUR</currencyId>
+<price>1450</price><currencyId>RUR</currencyId>
 <categoryId>3</categoryId>
 <picture>https://napominanie-shop.ru/img/og/4003.jpg</picture>
 <picture>https://napominanie-shop.ru/img/p/4003-0.webp</picture>
@@ -3914,7 +3914,7 @@
 <picture>https://napominanie-shop.ru/img/p/4003-2.webp</picture>
 <picture>https://napominanie-shop.ru/img/p/4003-3.webp</picture>
 <delivery>true</delivery><pickup>false</pickup>
-<description>Несколько вариантов, цена от 1 200 ₽. - Я люблю Аллаха - 1850₽ - Я люблю Пророка (мир ему и благословение Аллаха) - 1200₽ - Я люблю полезное знание - 1850₽ - Я люблю Намаз - 1650₽ - Я люблю Ислам - 1700₽ - Женщины - хранительницы сунны - 1450₽</description>
+<description>Несколько вариантов, цена от 1 450 ₽. - Я люблю Аллаха - 1850₽ - Я люблю Пророка (мир ему и благословение Аллаха) - 1500₽ - Я люблю полезное знание - 1850₽ - Я люблю Намаз - 1650₽ - Я люблю Ислам - 1700₽ - Женщины - хранительницы сунны - 1450₽</description>
 </offer>
 <offer id="3997" available="true">
 <name>Ар-Рахик аль-Махтум</name>
