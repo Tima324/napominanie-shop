@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2027-01-02T13:52+03:00">
+<yml_catalog date="2027-01-02T14:06+03:00">
 <shop>
 <name>Napominanie Shop</name>
 <company>Napominanie Shop</company>
@@ -18,6 +18,16 @@
 <category id="10">Разное</category>
 </categories>
 <offers>
+<offer id="4904" available="true">
+<name>Книги о великих женщинах ислама</name>
+<url>https://napominanie-shop.ru/tovar/4904.html</url>
+<price>750</price><currencyId>RUR</currencyId>
+<categoryId>3</categoryId>
+<picture>https://napominanie-shop.ru/img/og/4904.jpg</picture>
+<picture>https://napominanie-shop.ru/img/p/4904-0.webp</picture>
+<delivery>true</delivery><pickup>false</pickup>
+<description>Несколько вариантов, цена от 750 ₽. 📚 Книги о великих женщинах ислама 📕 «100 избранных хадисов о женщине» О правах, достоинстве и роли женщины в исламе Цена: 950 ₽ 📖 «Аиша, мать верующих» Жизнь, знания и характер одной из самых образованных жён Пророка ﷺ‎ Цена: 1 450 ₽ 📖 «Пречистые, матери верующих» О жёнах Пророка ﷺ‎, их терпении и месте в истории Цена: 1 800 ₽ 📖 «Хадиджа, мать верующих» О первой жене Пророка ﷺ‎, её верности и щедрости Цена: 850 ₽ 📖 «Картинки из жизни сподвижниц» Короткие яркие истории, которые легко читаются Цена: 750 ₽ Хороший подарок маме, сестре, подруге или жене 🎁</description>
+</offer>
 <offer id="4903" available="true">
 <name>Книга «Жизнь Пророка Мухаммада»</name>
 <url>https://napominanie-shop.ru/tovar/4903.html</url>
