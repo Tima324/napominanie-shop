@@ -2183,6 +2183,17 @@ def main_tick(st):
                      "napominanie-shop.ru"}
         st["drafts"][did] = d
         send_draft(st, d)
+    if not st.get("set4_sent") and st.get("owner"):   # один раз: набор 4 (4 картинки + 2 видео) — владельцу, кнопка «в канал»
+        st["set4_sent"] = True
+        safe(api, "sendMessage", chat_id=st["owner"],
+             text="🤍 Новые посты для @napominanie444 — 4 картинки и 2 видео. Под каждым кнопка «Опубликовать в канал».")
+        for name, cap in SET4:
+            with open(os.path.join(ROOT, "posts/styled-4", name), "rb") as fh:
+                data = fh.read()
+            kind = "video" if name.endswith(".mp4") else "photo"
+            safe(api, "sendVideo" if kind == "video" else "sendPhoto", files={kind: data}, chat_id=st["owner"],
+                 parse_mode="HTML", caption=cap, reply_markup=PLAN_KB,
+                 **({"supports_streaming": True} if kind == "video" else {}))
     if not st.get("sait_story_sent") and st.get("owner"):   # один раз: сторис «ещё больше на сайте»
         st["sait_story_sent"] = True
         with open(os.path.join(ROOT, "img/promo/sait/story.jpg"), "rb") as fh:
@@ -3063,6 +3074,31 @@ def promo_cb(st, cq):
     safe(api, "answerCallbackQuery", callback_query_id=cq["id"], text="Готово")
     safe(api, "sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
          text="Опубликовано:\n" + "\n".join(links))
+
+SET4 = [
+    ("01_serdce.jpg", "Так много в сердце, а сказать не смог 🤍"),
+    ("02_temnota.jpg", "<b>Можно ли совершать намаз в темноте?</b>\n\n"
+                       "Шейха Ибн ʼУсаймина спросили о словах, будто молитва в темноте нежелательна. Он ответил: "
+                       "«Я не знаю такого хадиса, и тот, кто его передаёт, должен это проверить. Во времена Пророка ﷺ "
+                       "молились в основном именно в темноте, ведь в мечетях тогда не было светильников. "
+                       "ʼАиша сказала: „В те времена в домах не было светильников“»\n\n"
+                       "📚 аль-Бухари, 382; Муслим, 512; Ибн ʼУсаймин, «аль-Маджму'», 13/301"),
+    ("03_zamena.jpg", "Когда ты оставляешь что-то ради Аллаха, Он даёт взамен лучшее — и по качеству, и по количеству. "
+                      "Нужно лишь немного доверия и терпения 🤍\n\n"
+                      "«Вот возвестил ваш Господь: если вы будете благодарны, Я дам вам ещё больше, "
+                      "а если будете неблагодарны, то наказание Моё сурово»\n"
+                      "Сура «Ибрахим», 14:7"),
+    ("04_prednaznacheno.jpg", "То, что предназначено тебе, не обойдёт тебя стороной 🤍\n\n"
+                              "«Знай, что то, что постигло тебя, не могло тебя миновать, "
+                              "а то, что миновало тебя, не могло тебя постичь»\n"
+                              "Абу Дауд, 4699"),
+    ("05_kiyama.mp4", "«Нет! Вы любите жизнь ближнюю и пренебрегаете Последней жизнью. "
+                      "Одни лица в тот день будут сиять и взирать на своего Господа. "
+                      "Другие же лица в тот день будут омрачены…»\n\n"
+                      "Сура «Аль-Кияма», 75:20–25"),
+    ("06_ghashiya.mp4", "Сура «Аль-Гашия» («Покрывающее»), 88 🤍\n\n"
+                        "«К Нам они вернутся, и затем Мы потребуем у них отчёта» (88:25–26)"),
+]
 
 
 def handle_callback(st, cq):
