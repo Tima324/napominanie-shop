@@ -4,9 +4,11 @@ A='/home/user/tima324/napominanie-shop/assets/fragments/';C,S,L,R=A+'clip6_campf
 Z='eq=contrast=1.12:brightness=.02:saturation=1.2:gamma=1.15';N='eq=contrast=1.12:brightness=.03:saturation=1.2:gamma=1.3';D='eq=contrast=1.1:brightness=-.12:saturation=.85';E='eq=contrast=1.1:brightness=-.02:saturation=1.05'
 # начало, файл, секунда, скорость, кроп w:h:x:y, цвет
 H,G,B,FL,LM=A+'clip9_cavebeach.mp4',A+'clip2.mp4',A+'clip3.mp4',A+'clip4.mp4',A+'clip5.mp4'
-BN=A+'clip10_seabench.mp4';SEA=A+'clip11_seatable.mp4'
-V=dict(rd=(16.8,[(0,SEA,.4,.75,'330:586:20:0',D),(3.6,B,1,1,'232:414:20:0',Z),(7.05,G,2,.8,'232:414:60:0',D),(9.62,FL,5,.8,'222:396:240:0',D),(13.3,B,5,.8,'232:414:200:0',Z)]),
-ya=(32.0,[(0,S,27.6,1,'405:720:540:0',N),(2.7,SEA,.3,.8,'330:586:200:0',D),(5.5,BN,30,1,'405:720:430:0',E),(8.2,S,20.4,1,'405:720:480:0',N),(11.0,C,0,.9,'600:1066:0:214',Z),(15.0,S,44,1,'405:720:0:0',N),(20.25,C,6,.9,'428:760:20:500',Z),(24.75,H,2,.9,'320:568:60:240',E),(28.1,G,3.5,.8,'232:414:330:0',E)]))
+BN=A+'clip10_seabench.mp4';SEA='/root/.claude/uploads/97b721a1-4511-5447-82df-53661a17ecbd/b67e4456-4347523808737554873.mp4'
+K=lambda n:A+n+'.mp4'
+Y='eq=contrast=1.08:brightness=-.01:saturation=1.1';W='eq=contrast=1.08:brightness=.02:saturation=1.05:gamma=1.15'
+V=dict(rd=(15.4,[(0,K('clip26_lilac_fog'),.3,.8,'232:414:330:0',Y),(2.5,K('clip28_pink_bush'),5,.7,'222:396:180:0',Y),(6.55,K('clip25_petals_water'),.5,.8,'232:414:200:0',W),(10.3,K('clip26_lilac_fog'),12.3,.85,'232:414:300:0',Y)]),
+ya=(34.3,[(0,K('clip23_foggy_lake'),1,.8,'720:1280:0:0',W),(2.7,K('clip14_rain_leaves'),2,.8,'720:1280:0:0',Y),(5.5,K('clip19_night_bench'),2,.8,'720:1280:0:0',W),(8.3,K('clip32_sea_sunset'),2,.7,'232:414:460:0',W),(12.9,K('clip29_gulls_storm'),1,.7,'232:414:250:0',Y),(17.15,K('clip14_rain_leaves'),14,.7,'720:1280:0:0',Y),(21.5,K('clip32_sea_sunset'),16,.7,'232:414:430:0',W),(26.9,K('clip20_mountain_stream'),1,.8,'720:1280:0:0',W),(30.3,K('clip12_forest_stream'),2,.8,'720:1280:0:0',W)]))
 def go(q):
     v,i=q;T,SH=V[v];a,f,s,sp,cr,c=SH[i];b=SH[i+1][0] if i+1<len(SH) else T;n0,n1=round(a*30),round(b*30)
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s),'-i',f,'-an','-vf',f'crop={cr},setpts=(PTS-STARTPTS)/{sp},fps=30,hqdn3d=2:2:4:4,scale=1080:1920:flags=lanczos,unsharp=5:5:.6,{c}','-frames:v',str(n1-n0),'-start_number',str(n0),'-q:v','3',f'bg_{v}/%05d.jpg'],check=True)
