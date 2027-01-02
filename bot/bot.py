@@ -2567,6 +2567,45 @@ def quiz_bank():
     return QUIZ
 
 
+QUIZ_ANSWER_DELAY = 3600        # ответ — всегда ровно через час после викторины
+COMMENT_HELP = ("Чтобы я писал ответы в комментарии, добавьте меня в группу обсуждений канала администратором:\n"
+                "группа с комментариями → название → Изменить → Администраторы → Добавить → @napominanie_shop_helper_bot. "
+                "Хватит любых прав.")
+
+
+def note_channel_forward(st, msg):
+    """Пост канала, который Telegram сам переслал в группу обсуждений: ответ на него = комментарий под постом."""
+    o = msg.get("forward_origin") or {}
+    ch = o.get("chat") or msg.get("forward_from_chat") or {}
+    mid = o.get("message_id") or msg.get("forward_from_message_id")
+    if msg.get("is_automatic_forward") and mid and (ch.get("username") or "").lower() == MAIN_CHANNEL[1:].lower():
+        d = st.setdefault("disc", {})
+        d[str(mid)] = [msg["chat"]["id"], msg["message_id"]]
+        for k in sorted(d, key=int)[:-60]:
+            del d[k]
+        if not st.get("disc_ok") and st.get("owner"):
+            st["disc_ok"] = True
+            safe(api, "sendMessage", chat_id=st["owner"],
+                 text="✅ Вижу комментарии канала. Ответы на викторины буду писать туда через час.")
+
+
+def send_answer(st, holder, text):
+    """Ответ викторины — комментарием под ней. Не вышло — готовый ответ владельцу (в канал постом не выкладываем)."""
+    mid = holder.get("mid")
+    g = st.get("disc", {}).get(str(mid)) if mid else None
+    err = "бот не видит группу с комментариями"
+    if g:
+        try:
+            return api("sendMessage", chat_id=g[0], text=text, parse_mode="HTML", disable_web_page_preview=True,
+                       reply_parameters={"message_id": g[1]})
+        except TgError as e:
+            err = str(e)[:150]
+    link = f"https://t.me/{MAIN_CHANNEL[1:]}/{mid}" if mid else f"https://t.me/{MAIN_CHANNEL[1:]}"
+    api("sendMessage", chat_id=st["owner"], disable_web_page_preview=True,
+        text=f"⚠️ Не смог написать ответ в комментарии ({err}). Ответ ниже — вставьте его сами под викториной: {link}\n\n{COMMENT_HELP}")
+    return api("sendMessage", chat_id=st["owner"], text=text, parse_mode="HTML", disable_web_page_preview=True)
+
+
 def quiz_pick_time(day):
     import random
     y, mo, d = map(int, day.split("-"))
@@ -2575,10 +2614,10 @@ def quiz_pick_time(day):
     slots = [msk_ts(y, mo, d, h, mi) for h, mi, _ in MAIN_SLOTS]
     for _ in range(200):
         ts = random.randint(lo, hi) // 60 * 60
-        fol = ts + random.randint(40, 60) * 60
+        fol = ts + QUIZ_ANSWER_DELAY
         if all(abs(ts - s) > 40 * 60 and abs(fol - s) > 25 * 60 for s in slots):
             return ts, fol
-    return lo, lo + 45 * 60
+    return lo, lo + QUIZ_ANSWER_DELAY
 
 
 def quiz_next(st, day=None):
@@ -2617,7 +2656,7 @@ def quiz_preview(st):
         safe(api, "deleteMessage", chat_id=st["owner"], message_id=p["ctrl"])
     txt = (f"🧩 <b>Следующая викторина — {msk_fmt(p['at'])}</b>\n\n{html.escape(e + ' ' + q)}\n"
            f"✅ {html.escape(c)}\n" + "".join(f"▫️ {html.escape(x)}\n" for x in w) + "▫️ Не знаю, но очень хочу узнать ответ\n\n"
-           f"Через ~{(p['fol'] - p['at']) // 60} мин выйдет пост с ответом и доводом:\n<blockquote expandable>{f}</blockquote>")
+           f"Через час в комментариях под викториной выйдет ответ с доводом:\n<blockquote expandable>{f}</blockquote>")
     kb = {"inline_keyboard": [[{"text": "🔄 Другой вопрос", "callback_data": "qz:swap"}, {"text": "🚀 Выложить сейчас", "callback_data": "qz:now"}],
                               [{"text": "⏭ Пропустить этот день", "callback_data": "qz:skip"}]]}
     p["ctrl"] = api("sendMessage", chat_id=st["owner"], text=txt[:4000], parse_mode="HTML", reply_markup=kb, disable_notification=True)["message_id"]
@@ -2658,13 +2697,14 @@ def quiz_post(st):
     opts = w[:] + [c]
     random.shuffle(opts)
     opts.append("Не знаю, но очень хочу узнать ответ")
-    api("sendPoll", chat_id=MAIN_CHANNEL, question=f"{e} {q}", options=[{"text": o} for o in opts],
-        type="quiz", correct_option_id=opts.index(c), is_anonymous=True)
+    p["mid"] = api("sendPoll", chat_id=MAIN_CHANNEL, question=f"{e} {q}", options=[{"text": o} for o in opts],
+                   type="quiz", correct_option_id=opts.index(c), is_anonymous=True)["message_id"]
     p["posted"] = time.time()
+    p["fol"] = p["posted"] + QUIZ_ANSWER_DELAY
     st["quiz"]["used"].append(p["q"])
     safe(quiz_vk, st, f"{e} {q}", opts, f)
     safe(api, "editMessageReplyMarkup", chat_id=st["owner"], message_id=p.get("ctrl"), reply_markup={"inline_keyboard": []})
-    safe(api, "sendMessage", chat_id=st["owner"], text=f"🧩 Викторина опубликована. Ответ с доводом выйдет {msk_fmt(p['fol'])}.", disable_notification=True)
+    safe(api, "sendMessage", chat_id=st["owner"], text=f"🧩 Викторина опубликована. Ответ с доводом выйдет в комментариях {msk_fmt(p['fol'])}.", disable_notification=True)
 
 
 def quiz_done(st):
@@ -2690,7 +2730,7 @@ def main_quiz_tick(st):
         return
     if p.get("posted") and not p.get("fol_done") and time.time() >= p["fol"]:
         f = quiz_bank()[p["q"]][4]
-        api("sendMessage", chat_id=MAIN_CHANNEL, text=f, parse_mode="HTML", disable_web_page_preview=True)
+        send_answer(st, p, f)
         p["fol_done"] = True
         quiz_done(st)
 
@@ -2710,7 +2750,7 @@ def quiz_demo(st):
     api("sendPoll", chat_id=st["owner"], question=f"{e} {q}", options=[{"text": o} for o in opts],
         type="quiz", correct_option_id=opts.index(c), is_anonymous=True)
     api("sendMessage", chat_id=st["owner"], text=f, parse_mode="HTML", disable_web_page_preview=True)
-    api("sendMessage", chat_id=st["owner"], text="☝️ А это пост с ответом — он выйдет через 40–60 минут после викторины.")
+    api("sendMessage", chat_id=st["owner"], text="☝️ А это ответ — он выйдет в комментариях под викториной ровно через час.")
 
 
 def quiz_handle_cb(st, cq, act):
@@ -2728,7 +2768,6 @@ def quiz_handle_cb(st, cq, act):
         return ans("Заменил вопрос")
     if act == "now":
         ans("Публикую…")
-        p["fol"] = time.time() + 45 * 60
         quiz_post(st)
         return
     if act == "skip":
@@ -2739,8 +2778,8 @@ def quiz_handle_cb(st, cq, act):
     ans()
 
 
-# ---------- Серия «Рамадан»: вступление + викторины; сразу после викторины — связанный пост, ответ — через 2 часа ----------
-RQ_ANSWER_DELAY = 2 * 3600
+# ---------- Серия «Рамадан»: вступление + викторины; сразу после викторины — связанный пост, ответ — через час в комментариях ----------
+RQ_ANSWER_DELAY = QUIZ_ANSWER_DELAY
 RQ_IDK = "Не знаю, но очень хочу узнать ответ"
 
 
@@ -2769,7 +2808,7 @@ def rq_ctrl_text(i, it):
         return "🌙 <b>Рамадан · вступительный пост</b> (выше — как он будет выглядеть)" + rq_status(it)
     e, q, c, w, story, ans = rb.QUIZ[i - 1]
     return (f"🧩 <b>Рамадан · викторина {i} из {len(rb.QUIZ)}</b>\nВыше: викторина и пост, который выйдет сразу после неё.\n\n"
-            f"Через 2 часа выйдет ответ:\n<blockquote expandable>{ans}</blockquote>" + rq_status(it))
+            f"Через час в комментариях выйдет ответ:\n<blockquote expandable>{ans}</blockquote>" + rq_status(it))
 
 
 def rq_refresh(st, i):
@@ -2784,8 +2823,8 @@ def rq_poll(chat, i, silent=False):
     opts = w[:] + [c]
     random.shuffle(opts)
     opts.append(RQ_IDK)
-    api("sendPoll", chat_id=chat, question=f"{e} {q}", options=[{"text": o} for o in opts],
-        type="quiz", correct_option_id=opts.index(c), is_anonymous=True, disable_notification=silent)
+    return api("sendPoll", chat_id=chat, question=f"{e} {q}", options=[{"text": o} for o in opts],
+        type="quiz", correct_option_id=opts.index(c), is_anonymous=True, disable_notification=silent)["message_id"]
 
 
 def rq_send_preview(st):
@@ -2793,7 +2832,7 @@ def rq_send_preview(st):
     st["rq"] = {"items": {}}
     api("sendMessage", chat_id=st["owner"], parse_mode="HTML",
         text=f"🌙 <b>Серия «Рамадан» для @napominanie444</b>\n\nВступительный пост и {len(rb.QUIZ)} викторин. "
-             "Сразу после каждой викторины выходит связанный пост (ответа в нём нет), а через 2 часа — ответ с доводом.\n\n"
+             "Сразу после каждой викторины выходит связанный пост (ответа в нём нет), а через час — ответ с доводом в комментариях.\n\n"
              "Ниже всё по порядку — так, как будет в канале. Под каждым — кнопки. "
              "В самом конце — кнопки «выложить всё сразу» или «по одной в день».")
     for i in range(len(rb.QUIZ) + 1):
@@ -2811,9 +2850,9 @@ def rq_send_preview(st):
         time.sleep(0.5)
     st["rq"]["all_ctrl"] = api("sendMessage", chat_id=st["owner"], parse_mode="HTML",
                                text="🌙 <b>Как выложить серию «Рамадан»?</b>\n\n"
-                                    "🚀 <b>Всё сейчас</b> — вступление и все викторины подряд, ответы через 2 часа.\n"
+                                    "🚀 <b>Всё сейчас</b> — вступление и все викторины подряд, ответы через час в комментариях.\n"
                                     "📅 <b>По одной в день</b> — с завтрашнего дня в 19:00 по Москве (вступление — сейчас), "
-                                    "ответ каждый раз через 2 часа.\n\nИли выкладывайте по одной кнопками выше.",
+                                    "ответ каждый раз через час в комментариях.\n\nИли выкладывайте по одной кнопками выше.",
                                reply_markup={"inline_keyboard": [[{"text": "🚀 Всё сейчас", "callback_data": "rq:all:0"},
                                                                   {"text": "📅 По одной в день", "callback_data": "rq:daily:0"}]]})["message_id"]
 
@@ -2832,7 +2871,7 @@ def rq_publish(st, i):
             safe(api, "sendMessage", chat_id=st["owner"],
                  text=f"🧩 Рамадан, викторина {i}: не публикую — в канале уже была похожая «{dup}».")
             return
-        rq_poll(MAIN_CHANNEL, i)
+        it["mid"] = rq_poll(MAIN_CHANNEL, i)
         time.sleep(1)
         api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.QUIZ[i - 1][4], parse_mode="HTML", disable_web_page_preview=True)
         it["ans"] = time.time() + RQ_ANSWER_DELAY
@@ -2851,7 +2890,7 @@ def rq_tick(st):
             if it["st"] == "sched" and time.time() >= it.get("at", 0):
                 rq_publish(st, i)
             if it["st"] == "posted" and it.get("ans") and not it.get("ans_done") and time.time() >= it["ans"]:
-                api("sendMessage", chat_id=MAIN_CHANNEL, text=rb.QUIZ[i - 1][5], parse_mode="HTML", disable_web_page_preview=True)
+                send_answer(st, it, rb.QUIZ[i - 1][5])
                 it["ans_done"] = True
                 rq_refresh(st, i)
         except TgError as e:
@@ -2888,7 +2927,7 @@ def rq_handle_cb(st, cq, act, i):
             rq_refresh(st, k)
         ans("Готово")
         when = "начну публиковать прямо сейчас" if act == "all" else "вступление — сейчас, викторины — каждый день в 19:00"
-        safe(api, "sendMessage", chat_id=st["owner"], text=f"🌙 Серия «Рамадан»: {when}. Ответы — через 2 часа после каждой викторины.")
+        safe(api, "sendMessage", chat_id=st["owner"], text=f"🌙 Серия «Рамадан»: {when}. Ответы — в комментариях через час после каждой викторины.")
         rq_tick(st)
         return
     it = items.get(str(i))
@@ -3153,6 +3192,7 @@ def handle_callback(st, cq):
 def handle_message(st, msg):
     user = msg.get("from")
     if msg.get("chat", {}).get("type") != "private":
+        note_channel_forward(st, msg)
         return
     if not is_owner(st, user):
         safe(api, "sendMessage", chat_id=msg["chat"]["id"],
