@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Cor;src:url(../../bot/daily/fonts/Cormorant.ttf);font-weight:300 700}@font-face{font-family:Mon;src:url(../../bot/daily/fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Sch;src:url(../../bot/daily/fonts/ScheherazadeNew-Bold.ttf)}</style><canvas id=c width=1080 height=1920></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d'),cl=v=>Math.min(1,Math.max(0,v)),S=(t,a,b)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)};
+window.ready=Promise.all(['600 60px Cor','500 60px Mon','60px Sch'].map(f=>document.fonts.load(f,'Ааتذ')));
+window.f=async t=>{const im=new Image();im.src='bg/'+String(Math.round(t*30)).padStart(5,'0')+'.jpg';await im.decode();x.globalAlpha=1;x.shadowBlur=0;x.imageSmoothingQuality='high';const z=1.01+.05*t/9.7;x.drawImage(im,540-540*z,1000-1000*z,1080*z,1920*z);
+ const d=.9-.38*S(t,2.7,4.1);x.fillStyle=`rgba(5,4,4,${d})`;x.fillRect(0,0,1080,1920);
+ let g=x.createRadialGradient(540,850,60,540,850,560);g.addColorStop(0,'rgba(5,4,4,.45)');g.addColorStop(1,'rgba(5,4,4,0)');x.fillStyle=g;x.fillRect(0,250,1080,1200);
+ g=x.createLinearGradient(0,0,0,340);g.addColorStop(0,'rgba(5,4,4,.7)');g.addColorStop(1,'rgba(5,4,4,0)');x.fillStyle=g;x.fillRect(0,0,1080,340);g=x.createLinearGradient(0,1350,0,1750);g.addColorStop(0,'rgba(5,4,4,0)');g.addColorStop(1,'rgba(5,4,4,.88)');x.fillStyle=g;x.fillRect(0,1350,1080,570);
+ x.save();x.textAlign='center';x.shadowColor='#000';x.shadowBlur=10;x.fillStyle='#cfc0a6';x.font='42px Sch';x.direction='rtl';x.fillText('تذكير',540,1665);x.direction='ltr';x.font='600 19px Mon';x.letterSpacing='7px';x.fillText('NAPOMINANIE',543.5,1706);
+ x.globalAlpha=S(t,3.1,3.8);x.textAlign='right';x.fillStyle='#e6d9c2';x.font='50px Sch';x.direction='rtl';x.fillText('سورة الزخرف',1010,205);x.direction='ltr';x.font='600 20px Mon';x.letterSpacing='4px';x.fillText('«АЗ-ЗУХРУФ» · 43:70',1014,248);x.restore();
+ x.textAlign='center';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=14;x.direction='ltr';
+ if(t<3){x.globalAlpha=1-S(t,2.6,3);x.fillStyle='#fff8ec';x.font='600 54px Cor';x.fillText('— какой конец ты хочешь?',540,870)}
+ for(const [a,b] of [[3.3,6.3],[6.5,99]]){if(t<a-.1||t>=b)continue;x.globalAlpha=b>90?1:1-S(t,b-.5,b);
+  // слова проявляются справа налево вслед за чтецом
+  const rv=(l,r,p)=>{const q=r-(r-l+160)*p,gr=x.createLinearGradient(q,0,q+160,0);gr.addColorStop(0,'rgba(255,248,236,0)');gr.addColorStop(1,'rgba(255,248,236,1)');return gr};
+  const p=S(t,a-.1,a+1.5);x.direction='rtl';x.font='104px Sch';x.fillStyle=rv(300,780,p);x.fillText('ٱدْخُلُوا۟ ٱلْجَنَّةَ',540,850);
+  x.direction='ltr';x.font='500 30px Mon';x.letterSpacing='2px';const k=S(t,a,a+1.1),lr=x.createLinearGradient(300+640*k-160,0,300+640*k,0);lr.addColorStop(0,'rgba(255,248,236,1)');lr.addColorStop(1,'rgba(255,248,236,0)');x.fillStyle=lr;x.fillText('ВОЙДИТЕ ЖЕ В РАЙ',541,930);x.letterSpacing='0px'}
+ x.globalAlpha=1;return c.toDataURL('image/jpeg',.95)};</script>
